@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "一条 Reddit 帖子在 last30days 里的一生",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "viewBox": [
+      980,
+      566
+    ]
+  },
+  "lanes": [
+    {
+      "id": "main",
+      "label": "主线：一路往报告走"
+    },
+    {
+      "id": "side",
+      "label": "被降级 / 被淘汰"
+    }
+  ],
+  "states": [
+    {
+      "id": "found",
+      "type": "start",
+      "label": "搜到了",
+      "sublabel": "OpenAI 返回的候选",
+      "lane": "main",
+      "col": 0,
+      "step": "01",
+      "tag": "标题·链接·日期"
+    },
+    {
+      "id": "enriched",
+      "type": "active",
+      "label": "补过数据",
+      "sublabel": "reddit_enrich",
+      "lane": "main",
+      "col": 1,
+      "step": "02",
+      "tag": "赞数·评论·热评"
+    },
+    {
+      "id": "normalized",
+      "type": "decision",
+      "label": "统一格式并判日期",
+      "sublabel": "normalize + dates",
+      "lane": "main",
+      "col": 2,
+      "step": "03",
+      "tag": "判日期"
+    },
+    {
+      "id": "scored",
+      "type": "decision",
+      "label": "打完分、排好序",
+      "sublabel": "score",
+      "lane": "main",
+      "col": 3,
+      "step": "04",
+      "tag": "相关·新鲜·互动"
+    },
+    {
+      "id": "reported",
+      "type": "success",
+      "label": "进入报告",
+      "sublabel": "render",
+      "lane": "main",
+      "col": 4,
+      "step": "05",
+      "tag": "终点"
+    },
+    {
+      "id": "lowconf",
+      "type": "failure",
+      "label": "被降级：可信度 low",
+      "sublabel": "新鲜分记 0，不删",
+      "lane": "side",
+      "col": 0,
+      "tag": "降级"
+    },
+    {
+      "id": "deduped",
+      "type": "failure",
+      "label": "被去重删掉",
+      "sublabel": "淘汰终点",
+      "lane": "side",
+      "col": 2,
+      "tag": "终点"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t-enrich-ok",
+      "from": "found",
+      "to": "enriched",
+      "label": "取到公开 .json",
+      "labelDy": -25
+    },
+    {
+      "id": "t-enrich-skip",
+      "from": "found",
+      "to": "normalized",
+      "label": "取不到，原样往下走",
+      "variant": "dashed",
+      "route": "top-channel",
+      "fromSide": "top",
+      "toSide": "top",
+      "channelY": 78
+    },
+    {
+      "id": "t-normalize",
+      "from": "enriched",
+      "to": "normalized",
+      "label": "统一字段",
+      "labelDy": -25
+    },
+    {
+      "id": "t-date-high",
+      "from": "normalized",
+      "to": "scored",
+      "label": "30 天内：high",
+      "labelDy": -25
+    },
+    {
+      "id": "t-date-low",
+      "from": "normalized",
+      "to": "lowconf",
+      "label": "窗口外或没日期",
+      "variant": "security",
+      "labelDy": 24
+    },
+    {
+      "id": "t-low-continue",
+      "from": "lowconf",
+      "to": "scored",
+      "label": "标 low，不删",
+      "variant": "emphasis",
+      "fromSide": "right",
+      "toSide": "bottom",
+      "labelSegment": 0
+    },
+    {
+      "id": "t-keep",
+      "from": "scored",
+      "to": "reported",
+      "label": "不重复，保留",
+      "labelDy": -25
+    },
+    {
+      "id": "t-dedup",
+      "from": "scored",
+      "to": "deduped",
+      "label": "标题相似 ≥ 0.7",
+      "variant": "security",
+      "fromSide": "bottom",
+      "toSide": "left"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "主线五步",
+      "items": [
+        "搜到 → 补数据 → 统一格式 → 打分排序 → 进报告",
+        "打分：相关 0.45 + 新鲜 0.25 + 互动 0.30"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "降级不淘汰",
+      "items": [
+        "补数据取不到：保持原样继续",
+        "判日期用 dates.get_date_confidence：30 天外或没日期 → 可信度 low、新鲜分 0，但不删",
+        "规格说严格 30 天，v1 代码没做到"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "唯一淘汰点",
+      "items": [
+        "与分更高的帖子标题相似度 ≥ 0.7 就删掉",
+        "否则保留，进入报告"
+      ]
+    }
+  ]
+}

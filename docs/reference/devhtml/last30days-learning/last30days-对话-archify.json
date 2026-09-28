@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "last30days 一次调研：谁跟谁说话",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "viewBox": [
+      1080,
+      530
+    ],
+    "column_fit": "spread"
+  },
+  "participants": [
+    {
+      "id": "you",
+      "type": "external",
+      "label": "你",
+      "sublabel": "提问的人"
+    },
+    {
+      "id": "cc",
+      "type": "frontend",
+      "label": "Claude Code",
+      "sublabel": "AI 助手"
+    },
+    {
+      "id": "py",
+      "type": "backend",
+      "label": "last30days.py",
+      "sublabel": "总指挥脚本"
+    },
+    {
+      "id": "openai",
+      "type": "cloud",
+      "label": "OpenAI",
+      "sublabel": "帮忙搜帖子"
+    },
+    {
+      "id": "reddit",
+      "type": "external",
+      "label": "Reddit",
+      "sublabel": "论坛原站"
+    },
+    {
+      "id": "xai",
+      "type": "cloud",
+      "label": "xAI",
+      "sublabel": "帮忙搜推文"
+    }
+  ],
+  "segments": [
+    {
+      "from": 164,
+      "to": 218,
+      "label": "准备"
+    },
+    {
+      "from": 226,
+      "to": 330,
+      "label": "先问 Reddit"
+    },
+    {
+      "from": 338,
+      "to": 388,
+      "label": "再问 X"
+    },
+    {
+      "from": 396,
+      "to": 450,
+      "label": "汇总交付"
+    }
+  ],
+  "messages": [
+    {
+      "id": "ask",
+      "from": "you",
+      "to": "cc",
+      "y": 176,
+      "label": "/last30days 话题",
+      "variant": "emphasis"
+    },
+    {
+      "id": "run-script",
+      "from": "cc",
+      "to": "py",
+      "y": 206,
+      "label": "读完 SKILL.md，运行 last30days.py",
+      "variant": "emphasis",
+      "note": "先读说明书 SKILL.md，查 ~/.config/last30days/.env 在不在"
+    },
+    {
+      "id": "ask-openai",
+      "from": "py",
+      "to": "openai",
+      "y": 236,
+      "label": "POST /v1/responses：找最近 Reddit 帖子",
+      "variant": "default",
+      "note": "带 web_search 工具，只允许 reddit.com"
+    },
+    {
+      "id": "post-list",
+      "from": "openai",
+      "to": "py",
+      "y": 264,
+      "label": "帖子列表 JSON（标题·链接·版块·日期）",
+      "variant": "return"
+    },
+    {
+      "id": "get-json",
+      "from": "py",
+      "to": "reddit",
+      "y": 292,
+      "label": "逐条 GET 帖子公开 .json（免 key）",
+      "variant": "default",
+      "note": "取不到就保留原条目，继续往下"
+    },
+    {
+      "id": "real-stats",
+      "from": "reddit",
+      "to": "py",
+      "y": 320,
+      "label": "真实赞数·评论数·热评",
+      "variant": "return"
+    },
+    {
+      "id": "ask-xai",
+      "from": "py",
+      "to": "xai",
+      "y": 350,
+      "label": "POST /v1/chat/completions：找最近 X 推文",
+      "variant": "default",
+      "note": "search_parameters：sources=x + 日期范围"
+    },
+    {
+      "id": "tweets",
+      "from": "xai",
+      "to": "py",
+      "y": 378,
+      "label": "推文 JSON（正文·作者·点赞转发）",
+      "variant": "return"
+    },
+    {
+      "id": "compact",
+      "from": "py",
+      "to": "cc",
+      "y": 410,
+      "label": "打分·去重后，打印精简报告",
+      "variant": "return",
+      "note": "打印前：统一格式→打分排序→去重→写报告文件"
+    },
+    {
+      "id": "brief",
+      "from": "cc",
+      "to": "you",
+      "y": 440,
+      "label": "写成简报：最佳实践、提示词包等",
+      "variant": "return"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "cc",
+      "from": 172,
+      "to": 444
+    },
+    {
+      "participant": "py",
+      "from": 202,
+      "to": 414
+    },
+    {
+      "participant": "openai",
+      "from": 232,
+      "to": 268
+    },
+    {
+      "participant": "reddit",
+      "from": 288,
+      "to": 324
+    },
+    {
+      "participant": "xai",
+      "from": 346,
+      "to": 382
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "一问一答",
+      "items": [
+        "实线箭头 = 去问",
+        "虚线回头箭头 = 回答",
+        "竖条 = 这一方正在忙"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "排队问，不是同时问",
+      "items": [
+        "先问完 Reddit，再问 X",
+        "Reddit 取不到数据也不丢帖子，保留原条目继续"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "最后谁来说人话",
+      "items": [
+        "脚本只打印精简报告",
+        "Claude Code 按说明书写成给你看的简报"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,286 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "敲下 /last30days 话题 之后，程序按什么顺序做事",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "最终产出"
+        },
+        "backend": {
+          "label": "本地处理"
+        },
+        "security": {
+          "label": "判断岔口"
+        },
+        "database": {
+          "label": "缓存 / 假数据"
+        },
+        "cloud": {
+          "label": "联网搜索"
+        },
+        "external": {
+          "label": "报错退出"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "early_exit",
+      "label": "提前结束（两个岔口）",
+      "variant": "exception"
+    },
+    {
+      "id": "prep",
+      "label": "① 开工前准备"
+    },
+    {
+      "id": "gather",
+      "label": "② 搜集 → 整理 → 出报告"
+    },
+    {
+      "id": "mock_lane",
+      "label": "演练模式 --mock",
+      "variant": "exception"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "no_key_exit",
+      "lane": "early_exit",
+      "col": 1,
+      "type": "external",
+      "label": "报错退出",
+      "sublabel": "提示去配置 key",
+      "width": 132
+    },
+    {
+      "id": "cache_exit",
+      "lane": "early_exit",
+      "col": 3,
+      "type": "database",
+      "label": "直接输出缓存结果",
+      "sublabel": "不再联网搜",
+      "width": 132
+    },
+    {
+      "id": "read_keys",
+      "lane": "prep",
+      "col": 0,
+      "type": "backend",
+      "label": "读钥匙",
+      "sublabel": "env.get_config",
+      "width": 132
+    },
+    {
+      "id": "key_check",
+      "lane": "prep",
+      "col": 1,
+      "type": "security",
+      "label": "有可用的 key 吗？",
+      "sublabel": "判断",
+      "width": 132
+    },
+    {
+      "id": "date_window",
+      "lane": "prep",
+      "col": 2,
+      "type": "backend",
+      "label": "定时间窗口",
+      "sublabel": "dates.get_date_range(30)",
+      "width": 132
+    },
+    {
+      "id": "cache_check",
+      "lane": "prep",
+      "col": 3,
+      "type": "security",
+      "label": "24 小时内有缓存吗？",
+      "sublabel": "判断",
+      "width": 132
+    },
+    {
+      "id": "pick_model",
+      "lane": "prep",
+      "col": 4,
+      "type": "backend",
+      "label": "自动挑模型",
+      "sublabel": "models.get_models",
+      "width": 132
+    },
+    {
+      "id": "search_reddit",
+      "lane": "gather",
+      "col": 0,
+      "type": "cloud",
+      "label": "搜 Reddit",
+      "sublabel": "openai_reddit.search_reddit",
+      "width": 132
+    },
+    {
+      "id": "enrich",
+      "lane": "gather",
+      "col": 1,
+      "type": "cloud",
+      "label": "补真实赞数评论",
+      "sublabel": "reddit_enrich",
+      "width": 132
+    },
+    {
+      "id": "search_x",
+      "lane": "gather",
+      "col": 2,
+      "type": "cloud",
+      "label": "搜 X 推文",
+      "sublabel": "xai_x.search_x",
+      "width": 132
+    },
+    {
+      "id": "normalize",
+      "lane": "gather",
+      "col": 3,
+      "type": "backend",
+      "label": "统一格式",
+      "sublabel": "normalize",
+      "width": 132
+    },
+    {
+      "id": "score_dedupe",
+      "lane": "gather",
+      "col": 4,
+      "type": "backend",
+      "label": "打分排序再去重",
+      "sublabel": "score · dedupe",
+      "width": 132
+    },
+    {
+      "id": "report",
+      "lane": "gather",
+      "col": 5,
+      "type": "frontend",
+      "label": "出报告",
+      "sublabel": "写文件 · 存缓存",
+      "width": 132
+    },
+    {
+      "id": "mock_fixtures",
+      "lane": "mock_lane",
+      "col": 0,
+      "type": "database",
+      "label": "全读假数据",
+      "sublabel": "fixtures/ · 不联网",
+      "width": 132
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-read-check",
+      "from": "read_keys",
+      "to": "key_check"
+    },
+    {
+      "id": "e-key-ok",
+      "from": "key_check",
+      "to": "date_window",
+      "label": "有"
+    },
+    {
+      "id": "e-key-missing",
+      "from": "key_check",
+      "to": "no_key_exit",
+      "label": "没有",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "id": "e-window-cache",
+      "from": "date_window",
+      "to": "cache_check"
+    },
+    {
+      "id": "e-cache-hit",
+      "from": "cache_check",
+      "to": "cache_exit",
+      "label": "命中",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "id": "e-cache-miss",
+      "from": "cache_check",
+      "to": "pick_model",
+      "label": "没有"
+    },
+    {
+      "id": "e-model-search",
+      "from": "pick_model",
+      "to": "search_reddit",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e-reddit-enrich",
+      "from": "search_reddit",
+      "to": "enrich"
+    },
+    {
+      "id": "e-enrich-x",
+      "from": "enrich",
+      "to": "search_x",
+      "label": "再搜"
+    },
+    {
+      "id": "e-x-normalize",
+      "from": "search_x",
+      "to": "normalize"
+    },
+    {
+      "id": "e-normalize-score",
+      "from": "normalize",
+      "to": "score_dedupe"
+    },
+    {
+      "id": "e-score-report",
+      "from": "score_dedupe",
+      "to": "report",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e-mock",
+      "from": "search_reddit",
+      "to": "mock_fixtures",
+      "label": "加了 --mock",
+      "variant": "dashed",
+      "role": "branch"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "两个岔口",
+      "items": [
+        "没 key 且没加 --mock：直接报错退出",
+        "24 小时内查过同一话题：直接拿缓存（加 --refresh 或 --mock 时不查）"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "演练模式 --mock",
+      "items": [
+        "key 检查放行，跳过缓存检查",
+        "搜索与补数据改读 fixtures/ 假数据，最后不存缓存"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "打分公式",
+      "items": [
+        "相关 0.45 + 新鲜 0.25 + 互动 0.30",
+        "先 Reddit 后 X，一个接一个做，不是同时"
+      ]
+    }
+  ]
+}

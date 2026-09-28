@@ -117,4 +117,5 @@
 | [知识飞轮路线-思维导图.md](reference/知识飞轮路线-思维导图.md) | 路线图的思维导图形态（配套同名 `.opml`，可导入脑图工具） |
 | [reference/supabase_schema.sql](reference/supabase_schema.sql) | Supabase 表结构 DDL |
 | [reference/devhtml/](reference/devhtml/) | 生成的 html 产物：架构评审（`architecture-review/` 按日期留档）、产品评分卡、jev 原理图解与两张 archify 交互图、运行时架构交互版、各 archify 图等、hypit 小白图解（`hypit-explainer/` 含实操清单）；`.json` 为可重渲图源 |
+| [reference/devhtml/last30days-learning/](reference/devhtml/last30days-learning/) | last30days-skill 考古式学习路线（六阶段 + v1 实跑 + 决策卡 + 仿写施工说明）与 5 张 archify 图（组成/流程/对话/数据变形/帖子一生，`.json` 为图源） |
 | [reference/devhtml/distill-explainer/](reference/devhtml/distill-explainer/) | 内容蒸馏小白图解（explain-concept-plainly v2 提示词实跑产物）：md 配 mermaid + diagram-render 渲染的自包含 html |
