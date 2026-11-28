@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>last30days 考古学习路线</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --bg:#EEF2F0; --surface:#FFFFFF; --sunk:#E3E9E6; --ink:#17211E; --muted:#56635F; --line:#CBD5D1;
+  --accent:#0F6B66; --accent-soft:#D6EEEA;
+  --ochre:#9A5B0E; --ochre-soft:#F6E6CC;
+  --bad:#A8323B; --bad-soft:#F7DCDD;
+  --good:#2E7D3E; --good-soft:#DCEFDC;
+  --s1:#D9E3DF; --s2:#CFDCD7; --s3:#C3D4CE; --s4:#B5CBC4; --s5:#A6C1B9; --s6:#95B5AC;
+  --strata-ink:#17211E;
+  --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+  --sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --mono:"JetBrains Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111715; --surface:#18201E; --sunk:#0C1110; --ink:#E2E9E6; --muted:#98A6A1; --line:#2C3835;
+    --accent:#56B8AE; --accent-soft:#16312E;
+    --ochre:#E0A94F; --ochre-soft:#34270F;
+    --bad:#EE7C84; --bad-soft:#3A1A1D;
+    --good:#7CCB8A; --good-soft:#15301B;
+    --s1:#1D2926; --s2:#22302C; --s3:#283833; --s4:#2E413B; --s5:#354B44; --s6:#3D564E;
+    --strata-ink:#E2E9E6;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111715; --surface:#18201E; --sunk:#0C1110; --ink:#E2E9E6; --muted:#98A6A1; --line:#2C3835;
+  --accent:#56B8AE; --accent-soft:#16312E;
+  --ochre:#E0A94F; --ochre-soft:#34270F;
+  --bad:#EE7C84; --bad-soft:#3A1A1D;
+  --good:#7CCB8A; --good-soft:#15301B;
+  --s1:#1D2926; --s2:#22302C; --s3:#283833; --s4:#2E413B; --s5:#354B44; --s6:#3D564E;
+  --strata-ink:#E2E9E6;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--sans);padding-inline:16px;padding-block:0 64px}
+.wrap{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:56px}
+.wrap > *{min-width:0}
+h1,h2,h3{font-family:var(--serif);text-wrap:balance;line-height:1.3;margin:0}
+h1{font-size:clamp(30px,6vw,46px);font-weight:900;letter-spacing:.01em}
+h2{font-size:clamp(22px,4vw,28px);font-weight:900}
+h3{font-size:18px;font-weight:600}
+p{margin:0;max-width:68ch}
+a{color:var(--accent)}
+code,kbd{font-family:var(--mono);font-size:.88em;background:var(--sunk);padding:1px 5px;border-radius:4px;word-break:break-all}
+.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;font-weight:600}
+.sec{display:flex;flex-direction:column;gap:18px}
+.sec > *{min-width:0}
+.lede{font-size:18px;color:var(--ink)}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+
+/* header */
+header{padding-block:48px 0;display:flex;flex-direction:column;gap:16px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted);font-family:var(--mono)}
+
+/* three sentences */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.three > *{min-width:0}
+.three div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.three b{font-family:var(--serif);font-size:16px}
+.three p{font-size:15px}
+
+/* strata */
+.dig{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dig > *{min-width:0}
+.cmp{border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.cmp.old{background:var(--accent-soft)}
+.cmp.new{background:var(--sunk)}
+.cmp ul{margin:0;padding-left:1.2em;font-size:15px}
+.cmp .num{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:600}
+.strata{display:flex;flex-direction:column;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.layer{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:10px 16px;color:var(--strata-ink);align-items:baseline}
+.layer > *{min-width:0}
+.layer .d{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums}
+.layer .t{font-size:15px}
+.layer .t code{background:transparent;padding:0;font-size:12px;color:var(--muted)}
+.l8{background:var(--s1)} .l7{background:var(--s2)} .l6{background:var(--s3)} .l5{background:var(--s3)}
+.l4{background:var(--s4)} .l3{background:var(--s4)} .l2{background:var(--s5)}
+.l1{background:var(--s6);padding-block:18px;border-top:2px dashed var(--accent)}
+.l1 .t{font-weight:600}
+.cap{font-size:13px;color:var(--muted)}
+
+/* stages */
+.stages{display:flex;flex-direction:column;gap:14px;counter-reset:none;padding:0;margin:0;list-style:none}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:grid;grid-template-columns:52px 1fr;gap:4px 16px}
+.stage > *{min-width:0}
+.stage .no{font-family:var(--serif);font-size:34px;font-weight:900;color:var(--accent);line-height:1;grid-row:span 5}
+.stage.done{border-color:var(--accent)}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;margin-left:8px;vertical-align:2px;font-family:var(--sans);font-weight:600}
+.tag.ok{background:var(--good-soft);color:var(--good)}
+.tag.todo{background:var(--sunk);color:var(--muted)}
+.row{display:flex;flex-direction:column;gap:2px;margin-top:8px}
+.row .k{font-size:12px;letter-spacing:.1em;color:var(--muted);font-weight:600}
+.prompt{position:relative;background:var(--sunk);border-radius:8px;padding:10px 64px 10px 12px;font-size:14.5px;line-height:1.65}
+.copy{position:absolute;top:8px;right:8px;font:600 12px var(--sans);color:var(--accent);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:3px 8px;cursor:pointer}
+.copy:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pass{font-size:15px}
+
+/* code */
+pre{margin:0;background:var(--sunk);border-radius:8px;padding:14px 16px;overflow-x:auto;font:13px/1.6 var(--mono);color:var(--ink)}
+pre .c{color:var(--muted)}
+pre .hl{color:var(--accent);font-weight:600}
+pre .bad{color:var(--bad);font-weight:600}
+
+/* findings */
+.finds{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.finds > *{min-width:0}
+.find{border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.find b{font-family:var(--serif)}
+.find.g{background:var(--good-soft)} .find.b{background:var(--bad-soft)} .find.o{background:var(--ochre-soft)}
+
+/* pipeline */
+.pipe{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.pipe li{flex:1 1 150px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;position:relative;display:flex;flex-direction:column;gap:2px}
+.pipe .st{font-family:var(--mono);font-size:12px;color:var(--accent);font-weight:600}
+.pipe .nm{font-family:var(--serif);font-weight:600}
+.pipe .fs{font-family:var(--mono);font-size:12px;color:var(--muted);word-break:break-all}
+
+/* tables */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:640px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.08em;color:var(--muted);font-weight:600;background:var(--sunk)}
+tr:last-child td{border-bottom:0}
+td code{font-size:12.5px}
+td.red{color:var(--bad);font-weight:600}
+
+/* quiz */
+.quiz{display:flex;flex-direction:column;gap:8px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 16px}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:8px;font-size:15px}
+.ans{font-family:var(--mono);font-weight:600;margin-right:6px}
+.ans.f{color:var(--bad)} .ans.t{color:var(--good)}
+
+/* tiers */
+.tiers{display:grid;grid-template-columns:1.3fr 1fr .8fr;gap:10px;align-items:stretch}
+.tiers > *{min-width:0}
+.tier{border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.tier b{font-family:var(--serif);font-size:17px}
+.tier .w{font-family:var(--mono);font-size:12px;letter-spacing:.06em;font-weight:600}
+.tier.t1{background:var(--accent);color:var(--surface)}
+.tier.t1 .w{color:var(--accent-soft)}
+.tier.t2{background:var(--accent-soft)}
+.tier.t2 .w,.tier.t3 .w{color:var(--accent)}
+.tier.t3{background:var(--sunk)}
+.pull{font-family:var(--serif);font-size:19px;line-height:1.6;border-left:3px solid var(--accent);padding-left:16px;max-width:60ch}
+
+/* decision cards */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.cards > *{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:17px}
+.card dl{margin:0;display:grid;grid-template-columns:4.5em 1fr;gap:6px 10px;font-size:14.5px}
+.card dl > *{min-width:0}
+.card dt{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.06em;padding-top:2px}
+.card dd{margin:0}
+.card .ev{font-family:var(--mono);font-size:12px;color:var(--muted);word-break:break-all}
+.verdict{align-self:flex-start;font-size:12.5px;font-weight:600;padding:2px 10px;border-radius:999px}
+.verdict.y{background:var(--good-soft);color:var(--good)}
+.verdict.m{background:var(--ochre-soft);color:var(--ochre)}
+.skip{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.skip li{background:var(--bad-soft);border-radius:10px;padding:12px 16px;font-size:15px;display:flex;flex-direction:column;gap:4px}
+.skip b{font-family:var(--serif)}
+
+/* diagram gallery */
+.gallery{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.gallery > *{min-width:0}
+.gallery a{display:flex;flex-direction:column;gap:4px;height:100%;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--ink);font-size:14.5px;transition:border-color .15s}
+.gallery a:hover{border-color:var(--accent)}
+.gallery a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gallery b{font-family:var(--serif);font-size:17px;color:var(--accent)}
+.gallery .gk{font-size:12px;letter-spacing:.08em;color:var(--muted);font-weight:600}
+
+.note{border-left:3px solid var(--ochre);background:var(--ochre-soft);padding:12px 16px;border-radius:0 8px 8px 0;font-size:15px}
+.rules{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+
+@media (max-width:720px){
+  .three,.finds,.dig,.tiers,.cards{grid-template-columns:1fr}
+  .stage{grid-template-columns:1fr}
+  .stage .no{grid-row:auto;font-size:28px}
+  .layer{grid-template-columns:1fr;gap:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="eyebrow">学习路线 · 读者：零基础</span>
+  <h1>考古式拆解 last30days</h1>
+  <p class="lede">不从最新版读起，从作者的第一次提交挖起。先把 116KB 的 v1 跑通、画出地图、逐个模块改坏再修好，再顺着提交历史看它怎么长到 494 个文件，最后照同样的施工流程写出你自己的 <code>last7days-cn</code>。</p>
+  <div class="meta">
+    <span>仓库 mvanhorn/last30days-skill</span>
+    <span>MIT 许可</span>
+    <span>起点提交 5ca4829 · 2026-01-23</span>
+    <span>现状 v3.2.0 · 2026-09-27</span>
+    <span>本页核实于 2026-09-28</span>
+  </div>
+</header>
+
+<section class="sec" id="what">
+  <span class="eyebrow">第 0 阶段预习</span>
+  <h2>三句话讲明白</h2>
+  <div class="three">
+    <div><b>它是什么</b><p>一个装进 Claude Code 的「调研技能」。你给一个话题，它去 Reddit、X、YouTube、Hacker News、Polymarket 等平台搜最近 30 天真实用户在说什么，按点赞、评论数打分，再让 AI 汇总成简报。</p></div>
+    <div><b>打个比方</b><p>雇一个跑腿员，去十几个菜市场听大家这个月在议论什么，按「围观人数」排好序，回来递给你一张摘要纸条。</p></div>
+    <div><b>什么时候别用</b><p>要权威结论时（它量的是热度，不是真相）；话题太冷门、30 天里没人讨论；不愿把 API key 或浏览器登录状态交给它（免费抓 X 要读浏览器会话，见 <code>CONCEPTS.md</code>「X backend chain」）。</p></div>
+  </div>
+  <p class="small muted">「每个平台都是围墙花园、单个 AI 搜不全」是 README「为什么要做这个项目」一节的说法，属于项目自称。63K 星只说明关注度高，不代表质量。</p>
+</section>
+
+<section class="sec" id="why-v1">
+  <span class="eyebrow">核心抓手</span>
+  <h2>为什么从第一次提交学</h2>
+  <div class="dig">
+    <div class="cmp old">
+      <h3>v1 · 5ca4829</h3>
+      <ul>
+        <li><span class="num">31</span> 个文件，共 <span class="num">116KB</span></li>
+        <li>只接 Reddit、X 两个源</li>
+        <li><span class="num">13</span> 个模块，一个模块管一件事</li>
+        <li>自带 <code>SPEC.md</code> 规格和 <code>TASKS.md</code> 任务清单</li>
+        <li><code>--mock</code> 读假数据，不用任何 key</li>
+      </ul>
+    </div>
+    <div class="cmp new">
+      <h3>v3.2.0 · 今天</h3>
+      <ul>
+        <li><span class="num">494</span> 个文件，<span class="num">1268</span> 次提交</li>
+        <li>单个 <code>pipeline.py</code> 就有 <span class="num">245KB</span></li>
+        <li><code>SKILL.md</code> 说明书 <span class="num">258KB</span></li>
+        <li><code>lib/</code> 下 <span class="num">98</span> 个模块，40 多个数据源</li>
+        <li>多平台插件、发版流水线、安全扫描</li>
+      </ul>
+    </div>
+  </div>
+  <p>最底下那一层就是作者本人「先写规格、列任务清单、再让 AI 逐项实现」留下的施工图。<code>TASKS.md</code> 里 34 项全部打了勾，这正是你第 5 阶段要照做的流程。</p>
+
+  <div class="strata" role="list" aria-label="提交历史地层，越往下越早">
+    <div class="layer l8" role="listitem"><span class="d">2026-09-27</span><span class="t">v3.2.0 现状：98 个模块 <code>HEAD</code></span></div>
+    <div class="layer l7" role="listitem"><span class="d">2026-04-19</span><span class="t">实体校验扩到字幕和热评，防止跑题内容靠热度混进来 <code>a7d6ef0</code></span></div>
+    <div class="layer l6" role="listitem"><span class="d">2026-04-08</span><span class="t">v3.0.0：智能拆分检索词（planner）、13 个以上的源 <code>0a9ff16</code></span></div>
+    <div class="layer l5" role="listitem"><span class="d">2026-02-25</span><span class="t">第 6 源 Polymarket 预测市场 <code>994a4ab</code></span></div>
+    <div class="layer l4" role="listitem"><span class="d">2026-02-24</span><span class="t">第 5 源 Hacker News <code>38a7ea2</code></span></div>
+    <div class="layer l3" role="listitem"><span class="d">2026-02-14</span><span class="t">第 4 源 YouTube；次日发现视频不适合硬卡 30 天 <code>c66ca7f</code> <code>c364093</code></span></div>
+    <div class="layer l2" role="listitem"><span class="d">2026-02-03</span><span class="t">免费抓 X（Bird）：先写设计和计划，再按函数一个一个提交，当天 18 次 <code>950810b</code></span></div>
+    <div class="layer l1" role="listitem"><span class="d">2026-01-23</span><span class="t">初始提交：Reddit + X，两个付费 key，从这里开挖 <code>5ca4829</code></span></div>
+  </div>
+  <p class="cap">越往下越早。每层右侧是真实提交号，在克隆下来的仓库里用 <code>git show 提交号</code> 就能看到当天改了什么。</p>
+</section>
+
+<section class="sec" id="layers">
+  <span class="eyebrow">学什么</span>
+  <h2>三层，按值钱程度排</h2>
+  <p class="pull">用 Claude Code 时，写代码的是 AI，你的活是定规格、做决策、验收。所以学作者，主要是学他怎么当 AI 的甲方。</p>
+  <div class="tiers">
+    <div class="tier t1"><span class="w">第一层 · 最值钱</span><b>工作流</b><span>他怎么给 AI 派活、怎么验收、踩坑后怎么记。换一个项目照样能用。</span></div>
+    <div class="tier t2"><span class="w">第二层</span><b>设计决策</b><span>为什么这样拆、这样打分、出错时这样兜底。下面的决策卡逐条拆开。</span></div>
+    <div class="tier t3"><span class="w">第三层 · 够用就停</span><b>代码细节</b><span>学到能看出 AI 写得对不对就够了，不用学到自己能从头写。</span></div>
+  </div>
+  <p>学每一条都守两个规矩。第一，要有证据：能指到一个提交号、文件或测试。找不到证据的"作者思想"，多半是你自己脑补的。第二，要落成动作：能写成 last7days-cn 里的一项任务。落不下去的，读完也只剩"有道理"。</p>
+
+  <h3>第一层：作者的工作流，和你手上已有的</h3>
+  <p>1268 个提交里有 395 个标着与 Claude 合写。他的日常做法，在 DailyWorkbench 里大多已经有对应物：</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>作者的做法</th><th>证据</th><th>DailyWorkbench 的对应物</th></tr></thead>
+      <tbody>
+        <tr><td>先写设计，批准后再写计划，然后按函数逐个提交</td><td><code>950810b</code> 设计文档标 <code>Status: Approved</code> → <code>8ae00ea</code> 实施计划 → 当天 18 次提交</td><td><code>.claude/plan/</code> 作战板和实施计划、<code>docs/adr/</code></td></tr>
+        <tr><td>第一天就有规格和任务清单</td><td>初始提交里的 <code>SPEC.md</code> 和 <code>TASKS.md</code></td><td>作战板 §② 勾选</td></tr>
+        <tr><td>踩坑写成复盘，开头写明以后什么时候该翻出来</td><td><code>docs/solutions/</code> 12 篇，每篇有 <code>symptoms</code>、<code>root_cause</code>、<code>applies_when</code></td><td><code>docs/开发测试规范.md</code> §3.1 踩坑台账（计复发次数，<strong>没有</strong> applies_when）</td></tr>
+        <tr><td>给 AI 立规矩</td><td><code>AGENTS.md</code></td><td><code>CLAUDE.md</code></td></tr>
+        <tr><td>项目术语表</td><td><code>CONCEPTS.md</code></td><td><code>CONTEXT.md</code></td></tr>
+        <tr><td>用测试锁住约定，覆盖率只许升</td><td><code>AGENTS.md</code> 的 <code>fail_under</code> 规则、<code>test_onboarding_contract.py</code></td><td><code>check_all.py</code> + Stop hook + pre-commit</td></tr>
+        <tr><td>每个 PR 写清 AI 审了什么</td><td><code>.github/PULL_REQUEST_TEMPLATE.md</code> 的 AI review 一栏</td><td><strong>没有固定环节</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">对照下来，你已经有一大半。真正缺的是两样：复盘时写明"下次什么情况该翻出来"，以及提交前固定走一次 AI 审查。这里只记录差距，不改本仓。</p>
+</section>
+
+<section class="sec" id="cards">
+  <span class="eyebrow">第二层</span>
+  <h2>决策卡：他为什么这么设计</h2>
+  <p>每张卡回答四个问题：当时遇到了什么问题，他怎么选，付出了什么代价，你要不要学。第 3、4 阶段请照这个格式写你自己的卡。</p>
+  <div class="cards">
+    <article class="card">
+      <h3>一个模块只管一件事，所有来源统一成一种格式</h3>
+      <dl>
+        <dt>问题</dt><dd>要接的平台会越来越多，而每家的数据格式都不一样。</dd>
+        <dt>怎么选</dt><dd>v1 就拆成 13 个模块，<code>normalize.py</code> 把各家数据翻成同一种结构。之后每接一个源，就加一个 <code>lib/&lt;平台&gt;.py</code>。</dd>
+        <dt>代价</dt><dd>统一格式成了牵一发动全身的地方：<code>schema.py</code> 从 5KB 长到了 40KB。</dd>
+        <dt>证据</dt><dd class="ev">5ca4829:scripts/lib/ · main:lib/hackernews.py, polymarket.py …</dd>
+      </dl>
+      <span class="verdict y">学。这是它能从 2 个源长到 40 个的根本原因</span>
+    </article>
+    <article class="card">
+      <h3>第一天就做假数据模式</h3>
+      <dl>
+        <dt>问题</dt><dd>真接口要钱、要 key、结果每次都不一样，没法稳定地测试。</dd>
+        <dt>怎么选</dt><dd>用 <code>fixtures/</code> 存假数据，加 <code>--mock</code> 开关，整条流程离线就能跑。</dd>
+        <dt>代价</dt><dd>假数据会和现实脱节：实跑时 5 条帖子的热评一模一样，日期还停在 2024 年。</dd>
+        <dt>证据</dt><dd class="ev">5ca4829:fixtures/ · last30days.py load_fixture()</dd>
+      </dl>
+      <span class="verdict y">学。last7days-cn 的第一项任务就是它</span>
+    </article>
+    <article class="card">
+      <h3>互动数先取对数再打分</h3>
+      <dl>
+        <dt>问题</dt><dd>一万赞和一百赞差了 100 倍，直接相加的话，一个爆款就能盖住所有内容。</dd>
+        <dt>怎么选</dt><dd>先 <code>log1p</code> 压缩，再按 相关 0.45、新鲜 0.25、互动 0.30 加权。</dd>
+        <dt>代价</dt><dd>这三个权重是写死的常量，仓库里没有说明是怎么定出来的。</dd>
+        <dt>证据</dt><dd class="ev">5ca4829:scripts/lib/score.py</dd>
+      </dl>
+      <span class="verdict y">学。权重也写成常量，方便做改坏实验</span>
+    </article>
+    <article class="card">
+      <h3>一条路不通就换下一条，但要让人看见</h3>
+      <dl>
+        <dt>问题</dt><dd>用户手上的 key 和工具各不相同，缺一样就整个挂掉，体验太差。</dd>
+        <dt>怎么选</dt><dd>按 Bird → xAI → 网页搜索 的顺序依次尝试。后来发现悄悄换路会让人查不出原因，于是规定日志必须在非终端环境也能显示。</dd>
+        <dt>代价</dt><dd>路越多越难排查，最后专门写了一个自检命令（<code>doctor.py</code> 有 83KB）。</dd>
+        <dt>证据</dt><dd class="ev">950810b 设计文档 · main:AGENTS.md source_log tty_only 规则</dd>
+      </dl>
+      <span class="verdict y">学前半条。后半条的教训是：换路必须留痕</span>
+    </article>
+    <article class="card">
+      <h3>没有好结果就诚实地说没有</h3>
+      <dl>
+        <dt>问题</dt><dd>搜"sports"的热门话题时，5 条各只有 1 个赞的推文被当成趋势展示了出来。只排名次、不设门槛，就不存在"都不够好"这个选项。</dd>
+        <dt>怎么选</dt><dd>先过一道绝对门槛：互动量要够，并且要么有两个来源互相印证，要么单一来源热度特别高。一条都过不了，就明确返回"没有值得报的"。</dd>
+        <dt>代价</dt><dd>用户有时会看到空结果，第一反应像是坏了。</dd>
+        <dt>证据</dt><dd class="ev">main:docs/solutions/design-patterns/ranked-output-confidence-floor-honest-empty-state.md</dd>
+      </dl>
+      <span class="verdict y">学。7 天窗口比 30 天更容易出现空结果</span>
+    </article>
+    <article class="card">
+      <h3>惩罚规则宁可放过，不可错杀</h3>
+      <dl>
+        <dt>问题</dt><dd>一条 323 分讲 Stripe 的帖子，因为正文里没有完整短语 "stripe payments"，被判为跑题，压到了 0 分。</dd>
+        <dt>怎么选</dt><dd>改成只核对第一个词。一旦这类规则出错，结果应该是"不惩罚"，而不是"埋掉"。</dd>
+        <dt>代价</dt><dd>会放进少量真正跑题的内容。</dd>
+        <dt>证据</dt><dd class="ev">main:docs/solutions/logic-errors/entity-grounding-full-phrase-false-demotion.md · CONCEPTS.md「Entity grounding」</dd>
+      </dl>
+      <span class="verdict y">学。写任何过滤规则前，先问错了往哪边偏</span>
+    </article>
+    <article class="card">
+      <h3>说明书和代码分开</h3>
+      <dl>
+        <dt>问题</dt><dd>真正调用程序的是 AI，AI 只知道说明书里写了的东西。</dd>
+        <dt>怎么选</dt><dd><code>SKILL.md</code> 是写给 AI 的合同，<code>scripts/</code> 是干活的引擎。规定新加一个参数却没写进 SKILL.md，就算没做完。</dd>
+        <dt>代价</dt><dd>两处必须同步，说明书一路膨胀到 258KB。</dd>
+        <dt>证据</dt><dd class="ev">main:CONCEPTS.md「Skill」「Engine」· AGENTS.md Orientation</dd>
+      </dl>
+      <span class="verdict m">学分工，但把说明书控制在一屏内</span>
+    </article>
+    <article class="card">
+      <h3>用测试锁住约定，不靠多写文字</h3>
+      <dl>
+        <dt>问题</dt><dd>首次引导的弹窗流程曾被悄悄改没了，后来才恢复（原话 "eroded once and were restored"）。</dd>
+        <dt>怎么选</dt><dd>写 <code>test_onboarding_contract.py</code> 锁住流程，覆盖率门槛只许升、不许降。</dd>
+        <dt>代价</dt><dd>测试本身也要维护，改需求时要连测试一起改。</dd>
+        <dt>证据</dt><dd class="ev">main:AGENTS.md Rules · tests/test_onboarding_contract.py</dd>
+      </dl>
+      <span class="verdict y">学。你的 emoji 规则写进 5 个文档仍复发 3 次，是同一个教训</span>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="skip">
+  <span class="eyebrow">批判地学</span>
+  <h2>不学清单</h2>
+  <p>作者的环境是 6 万星、几十个 AI 宿主、大量外部贡献者。很多做法是这个规模逼出来的，搬到一个人的小项目里只会变成负担。</p>
+  <ul class="skip">
+    <li><b>258KB 的说明书</b><span>这是膨胀，不是优点。作者自己也得靠 AGENTS.md 的规则和测试防止它继续走样。你的 SKILL.md 应该一屏读完。</span></li>
+    <li><b>读浏览器登录状态的免费路径</b><span>免费抓 X 要读你浏览器里的 cookie，有隐私代价。last7days-cn 只用公开、免 key 的接口，就是有意不学这一条。</span></li>
+    <li><b>同时支持多个 AI 工具、7 种语言的 README、整套发版流水线</b><span>这些是给几十个宿主和大量用户准备的。你学它为什么需要这些就够了，不用照着搭。</span></li>
+    <li><b>没验证就交付</b><span>v1 自带 3 个失败的测试，SPEC 写的"严格 30 天"代码也没做到。作者也会出错，所以他的每条结论都要你自己再验证一遍。</span></li>
+  </ul>
+</section>
+
+<section class="sec" id="stages">
+  <span class="eyebrow">路线</span>
+  <h2>六个阶段，每段都有过关标准</h2>
+  <p>顺序有意义：先会讲，再会跑，再看懂结构，再动手改，最后自己写。每段结束都让 Claude Code 出 3 道判断题给你，答对才进下一段。</p>
+  <ol class="stages">
+    <li class="stage">
+      <span class="no">0</span>
+      <h3>讲明白 <span class="tag todo">你自己做</span></h3>
+      <div class="row"><span class="k">做什么</span><span>用 devmd 里的九问模板 <code>devTools/prompts/writing/explain-github-repo.md</code>，让 Claude Code 讲一遍最新版 README。</span></div>
+      <div class="row"><span class="k">对 Claude Code 说</span><div class="prompt"><span>按 explain-github-repo 九问模板讲 https://github.com/mvanhorn/last30days-skill ，读者完全不懂技术。第 7 问「什么时候不该用」和第 8 问「钱、数据去哪、许可证」必须答。</span><button class="copy" type="button">复制</button></div></div>
+      <div class="row"><span class="k">过关标准</span><span class="pass">合上屏幕，用三句话跟家人讲清它是什么、为什么需要、什么时候别用。</span></div>
+    </li>
+    <li class="stage done">
+      <span class="no">1</span>
+      <h3>跑起来 <span class="tag ok">已带跑</span></h3>
+      <div class="row"><span class="k">做什么</span><span>克隆仓库，切到初始提交，用假数据跑一遍，再跑测试。实跑记录见下一节。</span></div>
+      <div class="row"><span class="k">对 Claude Code 说</span><div class="prompt"><span>把 last30days-skill 克隆到临时目录并切到 5ca4829。先告诉我它会往哪些目录写文件，然后用 --mock 跑 "claude code"，逐行解释命令和每一段输出分别来自哪个文件。</span><button class="copy" type="button">复制</button></div></div>
+      <div class="row"><span class="k">过关标准</span><span class="pass">自己敲出报告；指着输出里的 <code>score:47</code>、<code>[date:low]</code>、<code>847pts</code> 说出各是哪个文件算出来的。</span></div>
+    </li>
+    <li class="stage done">
+      <span class="no">2</span>
+      <h3>画地图 <span class="tag ok">已带跑</span></h3>
+      <div class="row"><span class="k">做什么</span><span>让 Claude Code 按真实调用顺序画数据流，给 13 个模块各写一句话。成品见后面的「地图」一节。</span></div>
+      <div class="row"><span class="k">对 Claude Code 说</span><div class="prompt"><span>读 scripts/last30days.py 的 main() 和 run_research()，按真实调用顺序画出一个话题从输入到报告经过的每一站，每站标出文件名。不要按 SPEC 画，按代码画。</span><button class="copy" type="button">复制</button></div></div>
+      <div class="row"><span class="k">过关标准</span><span class="pass">不看图，在纸上默画出 7 站流水线和对应文件名。</span></div>
+    </li>
+    <li class="stage">
+      <span class="no">3</span>
+      <h3>逐模块精读 <span class="tag todo">下一步</span></h3>
+      <div class="row"><span class="k">做什么</span><span>按地图下方模块表的顺序一个一个读。每个模块做三件事：要一个生活比喻、弄清输入和输出、故意改坏一处，先猜哪个测试会变红，再跑测试验证。</span></div>
+      <div class="row"><span class="k">对 Claude Code 说</span><div class="prompt"><span>今天只讲 score.py。先给比喻和输入输出，然后帮我把 WEIGHT_RECENCY 从 0.25 改成 0.6。改之前我先猜哪个测试会挂，你别提示；改完跑 unittest 看我猜得对不对，最后还原。</span><button class="copy" type="button">复制</button></div></div>
+      <div class="row"><span class="k">过关标准</span><span class="pass">每个模块答对一道判断题；改坏之前能说中哪个测试会挂；按决策卡格式写出 2 张你自己的卡。第一个练习：修好 v1 自带的 3 个红测试（见实跑记录）。</span></div>
+    </li>
+    <li class="stage">
+      <span class="no">4</span>
+      <h3>看演化</h3>
+      <div class="row"><span class="k">做什么</span><span>沿着上面的地层一层一层往上走，配合 <code>CONCEPTS.md</code> 和 <code>docs/solutions/</code>。这一段只问为什么变复杂，不读代码。</span></div>
+      <div class="row"><span class="k">对 Claude Code 说</span><div class="prompt"><span>读 docs/solutions/ 里的一篇复盘，只看 Problem 和 Symptoms 两段，按四栏讲给我：当时遇到什么问题、作者怎么选、代价是什么、我的 last7days-cn 要不要学。先从 ranked-output-confidence-floor-honest-empty-state.md 开始，不要贴代码。</span><button class="copy" type="button">复制</button></div></div>
+      <div class="row"><span class="k">过关标准</span><span class="pass">说出三处「为什么要加这层复杂度」和各自的代价；再写出 2 张决策卡，其中至少 1 张判为「不学」并说明理由。</span></div>
+    </li>
+    <li class="stage">
+      <span class="no">5</span>
+      <h3>仿写 last7days-cn</h3>
+      <div class="row"><span class="k">做什么</span><span>照 v1 的流程：你先写 <code>SPEC.md</code> 和 <code>TASKS.md</code>，再做假数据和 mock 模式，一个模块配一个测试（tdd skill），然后接免费、不用 key 的源，最后用 skill-creator 包成 skill。施工说明见文末。</span></div>
+      <div class="row"><span class="k">对 Claude Code 说</span><div class="prompt"><span>这是我写的 SPEC.md 和 TASKS.md。按 TASKS 的顺序一次只做一个模块，先写测试再写代码，每做完一项在 TASKS.md 里打勾，然后停下来等我确认。</span><button class="copy" type="button">复制</button></div></div>
+      <div class="row"><span class="k">过关标准</span><span class="pass">mock 能跑通，测试全绿，真实源跑出一份最近 7 天的简报。</span></div>
+    </li>
+  </ol>
+</section>
+
+<section class="sec" id="run">
+  <span class="eyebrow">第 1 阶段 · 实跑记录</span>
+  <h2>跑起来：你会看到什么</h2>
+  <p>v1 会往家目录下的三个地方写文件：配置 <code>~/.config</code>、缓存 <code>~/.cache</code>、报告 <code>~/.local/share</code>。所以命令里临时把 <code>HOME</code> 指向仓库里的 <code>.home</code> 文件夹，你真正的家目录不会被写入任何东西。测试用 Python 自带的 unittest 就能跑，不用另装 pytest。</p>
+<pre><span class="c"># 1. 下载仓库（--filter=blob:none：先不下载大图和音频）</span>
+git clone --filter=blob:none https://github.com/mvanhorn/last30days-skill.git
+cd last30days-skill
+<span class="c"># 2. 回到作者的第一天</span>
+git checkout 5ca4829
+<span class="c"># 3. 建一个假家目录，所有输出都关在里面</span>
+mkdir .home
+<span class="c"># 4. 用假数据跑一次（不联网、不需要 key）</span>
+HOME="$PWD/.home" python3 scripts/last30days.py "claude code" --mock --emit=compact
+<span class="c"># 5. 跑作者写的测试</span>
+HOME="$PWD/.home" python3 -m unittest discover -s tests -t .</pre>
+  <p>第 4 步的输出节选（2026-09-28 实跑，退出码 0）：</p>
+<pre>## Research Results: claude code
+**Date Range:** 2026-08-29 to 2026-09-28
+**Mode:** both
+
+**R1** (<span class="hl">score:47</span>) r/ClaudeAI (<span class="bad">2024-01-16</span>) <span class="bad">[date:low]</span> [<span class="hl">847pts, 156cmt</span>]
+  Best practices for Claude Code skills - comprehensive guide
+  Insights:
+    - Great guide! One thing I'd add: always use explicit tool permissions...
+
+**X2** (<span class="hl">score:62</span>) @aibuilder (2026-01-12) [date:low] [1203likes, 245rt]
+  Thread: Everything I learned building 10 Claude Code skills in 30 days...</pre>
+  <p>第 5 步的结果：</p>
+<pre>Ran 87 tests in 0.010s
+<span class="bad">FAILED (failures=3)</span>
+<span class="c"># 3 个都在 tests/test_models.py：期望 'grok-4-latest'，实际拿到 'grok-3'</span></pre>
+  <div class="finds">
+    <div class="find g"><b>跑通了</b><span>输出分 Reddit 和 X 两段，每条带分数、互动数、日期可信度。运行后 <code>.home</code> 里多了 7 个文件：6 份报告和原始数据，外加 1 份模型缓存。</span></div>
+    <div class="find b"><b>作者第一天测试就是红的</b><span><code>lib/models.py</code> 第 15、16 行把 xAI 模型写死成 <code>grok-3</code>，测试却期望 <code>grok-4-latest</code>。换一个全新的空家目录重跑，结果相同，排除了缓存干扰。谁对谁错，是第 3 阶段的第一题。</span></div>
+    <div class="find o"><b>规格和代码对不上</b><span><code>SPEC.md</code> 写的是「严格 30 天窗口」，可 2024 年的帖子照样出现在报告里。v1 只给它打上 <code>[date:low]</code>、新鲜度记 0 分，并没有删掉。另外 5 条 Reddit 的热评一模一样，因为 mock 模式给每条都塞了同一份假数据。</span></div>
+  </div>
+</section>
+
+<section class="sec" id="map">
+  <span class="eyebrow">第 2 阶段 · 成品</span>
+  <h2>地图：一个话题经过的 7 站</h2>
+  <p>按 <code>main()</code> 里的真实调用顺序画。有一处和文档不一样：<code>docs/how-search-works.md</code> 说 Reddit 和 X 是并行搜的，但 v1 的 <code>run_research()</code> 是先搜 Reddit、再搜 X，顺序执行。并行是后来才加的。画地图要照代码画，不能照文档画，这就是原因。</p>
+  <ol class="pipe">
+    <li><span class="st">站 1</span><span class="nm">准备</span><span class="small">读 key、定窗口、查缓存、挑模型</span><span class="fs">env · dates · cache · models</span></li>
+    <li><span class="st">站 2</span><span class="nm">搜索</span><span class="small">托 OpenAI 搜 Reddit，托 xAI 搜 X</span><span class="fs">openai_reddit · xai_x</span></li>
+    <li><span class="st">站 3</span><span class="nm">补数据</span><span class="small">去 Reddit 免费接口取真实赞数和热评</span><span class="fs">reddit_enrich · http</span></li>
+    <li><span class="st">站 4</span><span class="nm">统一格式</span><span class="small">各家字段翻成同一种，给日期打可信度</span><span class="fs">normalize · dates</span></li>
+    <li><span class="st">站 5</span><span class="nm">打分排序</span><span class="small">相关 45% + 新鲜 25% + 互动 30%</span><span class="fs">score</span></li>
+    <li><span class="st">站 6</span><span class="nm">去重</span><span class="small">标题太像的只留分高的那条</span><span class="fs">dedupe</span></li>
+    <li><span class="st">站 7</span><span class="nm">出报告</span><span class="small">装箱、排版、写文件、存缓存</span><span class="fs">schema · render · cache</span></li>
+  </ol>
+
+  <h3>模块表：推荐阅读顺序就是表格顺序</h3>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>模块</th><th>管什么</th><th>比喻</th><th>测试</th><th>改坏实验</th></tr></thead>
+      <tbody>
+        <tr><td><code>schema.py</code></td><td>规定一条帖子、一份报告长什么样</td><td>统一的登记表格</td><td>间接测</td><td>给 RedditItem 删一个字段，看哪些地方报错</td></tr>
+        <tr><td><code>dates.py</code></td><td>算 30 天窗口、日期可信度、新鲜分</td><td>超市看保质期</td><td><code>test_dates</code></td><td><code>recency_score</code> 的 30 改成 7</td></tr>
+        <tr><td><code>score.py</code></td><td>三项加权；互动取对数，免得爆款碾压一切</td><td>综合评分卡</td><td><code>test_score</code></td><td><code>WEIGHT_RECENCY</code> 改 0.6</td></tr>
+        <tr><td><code>dedupe.py</code></td><td>三字片段重合度 ≥ 0.7 视为重复</td><td>论文查重</td><td><code>test_dedupe</code></td><td>阈值改 0.3，看误删</td></tr>
+        <tr><td><code>normalize.py</code></td><td>OpenAI、xAI 的回答翻成同一种格式</td><td>翻译官</td><td><code>test_normalize</code></td><td>假数据里删掉一个 date</td></tr>
+        <tr><td><code>render.py</code></td><td>compact、md、json、context 四种输出，外加写文件</td><td>排版工</td><td><code>test_render</code></td><td>把 limit=15 改成 2</td></tr>
+        <tr><td><code>cache.py</code></td><td>结果缓存 24 小时，模型选择缓存 7 天</td><td>冰箱剩菜</td><td><code>test_cache</code></td><td>TTL 改 0</td></tr>
+        <tr><td><code>models.py</code></td><td>自动挑最新的模型</td><td>挑最新款手机</td><td class="red">3 个红</td><td>先判断测试和代码谁对，再修到全绿</td></tr>
+        <tr><td><code>http.py</code></td><td>只用标准库发请求，失败重试 3 次</td><td>电话占线就重拨</td><td>无</td><td>把 MAX_RETRIES 改 0，讲会发生什么</td></tr>
+        <tr><td><code>env.py</code></td><td>读 key，决定能搜哪些源</td><td>出门翻钱包看带了哪几张卡</td><td>无</td><td>不配 key、去掉 --mock 跑，读报错</td></tr>
+        <tr><td><code>reddit_enrich.py</code></td><td>拿帖子链接去取真实赞数和热评</td><td>亲自去现场数人头</td><td>无</td><td>讲清 mock 时它为什么不联网</td></tr>
+        <tr><td><code>openai_reddit.py</code> · <code>xai_x.py</code></td><td>让大模型带搜索工具去搜，并要求按 JSON 格式回答</td><td>托朋友代查再抄回来</td><td>无</td><td>读提示词原文，找出「只要真帖子」那条规则</td></tr>
+        <tr><td><code>last30days.py</code></td><td>总指挥，按顺序调用上面所有模块</td><td>工头</td><td>无</td><td>最后读，对着地图逐站点名</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">「间接测」表示没有单独的测试文件，但其他测试会用到它。</p>
+</section>
+
+<section class="sec" id="diagrams">
+  <span class="eyebrow">第 2 阶段 · 图解</span>
+  <h2>五张图，从五个角度看同一个 v1</h2>
+  <p>同一个程序，换个角度就是一张不同的图。建议按下面的顺序看：先看它由哪几块组成，再看做事顺序、谁跟谁说话、数据怎么变形，最后看一条帖子从搜到到进报告会经历什么。每张图都能拖动、缩放，点一个方块会高亮和它相连的线。</p>
+  <ol class="gallery">
+    <li><a href="last30days-组成-archify.html"><span class="gk">架构图</span><b>它由哪几块组成</b><span>哪些在你电脑上，哪些在外面的平台，钥匙和报告放在哪。</span></a></li>
+    <li><a href="last30days-流程-archify.html"><span class="gk">流程图</span><b>按什么顺序做事</b><span>从读钥匙到出报告，在哪几处分岔：没 key、有缓存、加了 --mock。</span></a></li>
+    <li><a href="last30days-对话-archify.html"><span class="gk">时序图</span><b>谁跟谁说话</b><span>你、Claude Code、总指挥和三个外部平台之间的一问一答。</span></a></li>
+    <li><a href="last30days-数据变形-archify.html"><span class="gk">数据流图</span><b>数据怎么变形</b><span>一条帖子从大模型的回答变成打过分、去过重的报告条目。</span></a></li>
+    <li><a href="last30days-帖子一生-archify.html"><span class="gk">状态图</span><b>一条帖子的一生</b><span>在哪里被标成日期不可信，又在哪里被当成重复删掉。</span></a></li>
+  </ol>
+  <p class="small muted">这五张图是独立的 HTML 文件，和本页放在同一个文件夹，也随本页一起发布。点开后右上角可以切换浅色和深色，也可以导出成图片。</p>
+</section>
+
+<section class="sec" id="quiz">
+  <span class="eyebrow">自测</span>
+  <h2>判断题：前两阶段学会了吗</h2>
+  <p>先自己判断对错，再点开看答案。错两题以上，就回去重跑第 1 阶段。</p>
+  <div class="quiz">
+    <details><summary>v1 会把 30 天以前的帖子删掉。</summary><p><span class="ans f">错</span>只打 <code>[date:low]</code> 标签，新鲜分记 0，帖子仍然留在报告里（<code>dates.py</code> 的 <code>get_date_confidence</code>）。</p></details>
+    <details><summary>互动分就是把点赞数和评论数直接相加。</summary><p><span class="ans f">错</span>先取 <code>log1p</code> 压缩再加权：Reddit 是 0.55×赞 + 0.40×评论 + 0.05×好评率。这样一万赞的帖子不会把一百赞的帖子甩出几百倍（<code>score.py</code>）。</p></details>
+    <details><summary>加了 --mock 也会偷偷联网。</summary><p><span class="ans f">错</span>搜索结果、帖子详情、模型列表全都从 <code>fixtures/</code> 读，mock 模式还会跳过缓存。</p></details>
+    <details><summary>两条标题很像的帖子，去重时留下分数高的那条。</summary><p><span class="ans t">对</span>先按分数排序再去重，相似度 ≥ 0.7 的一对里删掉分低的那条（<code>dedupe.py</code> 的 <code>dedupe_items</code>）。</p></details>
+    <details><summary>SKILL.md 是程序，由它来搜 Reddit。</summary><p><span class="ans f">错</span>SKILL.md 是写给 AI 看的说明书，真正干活的是 <code>scripts/</code> 里的 Python。<code>CONCEPTS.md</code> 把这两者分别叫 Skill 和 Engine。</p></details>
+    <details><summary>Reddit 和 X 在 v1 里是同时搜的。</summary><p><span class="ans f">错</span>v1 的 <code>run_research()</code> 是先 Reddit 后 X、顺序执行。文档里写的并行是后来的版本。</p></details>
+  </div>
+</section>
+
+<section class="sec" id="build">
+  <span class="eyebrow">第 5 阶段 · 施工说明</span>
+  <h2>仿写 last7days-cn</h2>
+  <p>模仿的是施工流程和模块划分，不是照抄代码。先对照 v1 决定每个模块留、换还是删：</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>v1 模块</th><th>last7days-cn 怎么办</th><th>理由</th></tr></thead>
+      <tbody>
+        <tr><td><code>dates · score · dedupe · schema · render · cache</code></td><td>保留思路，自己重写</td><td>和数据源无关，是整套东西的骨架</td></tr>
+        <tr><td><code>openai_reddit · xai_x</code></td><td>换成 <code>hn.py · github.py · v2ex.py</code></td><td>直接调免费公开接口，不再托大模型代搜</td></tr>
+        <tr><td><code>models · env</code></td><td>先删掉</td><td>不用 key，也就不用挑模型</td></tr>
+        <tr><td><code>reddit_enrich</code></td><td>暂时不要</td><td>公开接口一般已经带回复数，等发现缺数据再加</td></tr>
+        <tr><td><code>fixtures/ · --mock</code></td><td>第一个做</td><td>先让假数据跑通全流程，再接真接口</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>SPEC.md 骨架草稿（照 v1 的格式）</h3>
+<pre># last7days-cn Skill Specification
+
+## Overview
+给一个话题，搜 Hacker News、GitHub、V2EX 最近 7 天的讨论，
+按 相关度 + 新鲜度 + 互动 打分，输出一份简报。全程免 key。
+
+## Architecture
+- dates.py     7 天窗口、日期可信度、新鲜分
+- http.py      标准库请求 + 重试
+- hn.py        Hacker News 搜索
+- github.py    GitHub 仓库/Issue 搜索
+- v2ex.py      V2EX 话题
+- normalize.py 三家格式 → 统一结构
+- score.py     打分（权重写成常量，方便改坏实验）
+- dedupe.py    近似去重
+- render.py    compact / md / json 三种输出
+
+## CLI
+python3 scripts/last7days.py &lt;topic&gt; [--mock] [--emit=compact|md|json] [--sources=auto|hn|github|v2ex]
+
+## Output
+写到 ~/.local/share/last7days/out/（测试时用 HOME 沙箱）</pre>
+
+  <h3>候选数据源</h3>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>源</th><th>为什么选它</th><th>动手前先核对</th></tr></thead>
+      <tbody>
+        <tr><td>Hacker News（Algolia 搜索接口）</td><td>公开、免 key，能按日期搜</td><td>接口地址、按时间过滤的参数</td></tr>
+        <tr><td>GitHub 搜索接口</td><td>仓库、Issue 都能搜，带 star 和评论数</td><td>不登录时的调用次数上限</td></tr>
+        <tr><td>V2EX 公开接口</td><td>中文开发者社区，补中文视角</td><td>还有哪些接口可用、能否按关键词搜</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note">三个源都<strong>还没核对官方文档</strong>，右列是动手前要查清的问题。按你的习惯，接任何一个源之前，先让 Claude Code 用 curl 拉官方文档原文，不要信网页摘要。</div>
+  <div class="note">许可证：原仓库是 MIT。只模仿结构、自己重写代码，就没有额外义务；如果直接复制了它的代码片段，就要在你的仓库里保留原版权声明和 MIT 许可证全文。无论哪种，在 README 写一行「结构参考 mvanhorn/last30days-skill」都是好习惯。</div>
+</section>
+
+<section class="sec" id="rules">
+  <span class="eyebrow">全程纪律</span>
+  <h2>和 Claude Code 合作的五条规矩</h2>
+  <ol class="rules">
+    <li>一次只让它做一种事：讲、跑、改，三选一。讲的时候别让它顺手改代码。</li>
+    <li>它要执行命令，先让它讲清这条命令做什么、会写到哪里，再同意。</li>
+    <li>冒出不懂的词，当场问，不攒着。</li>
+    <li>改坏实验先自己猜结果，再让它跑。猜错的地方就是你真正没懂的地方。</li>
+    <li>每段结束让它出 3 道判断题，答对才往下走。</li>
+  </ol>
+</section>
+
+<footer>
+  事实全部来自 2026-09-28 对原仓库的只读抓取，以及在临时目录里对 5ca4829 的实跑。提交号、文件大小、测试结果都能复现。第 3 到 5 阶段尚未执行。
+</footer>
+
+</div>
+<script>
+document.querySelectorAll('.copy').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var text=btn.previousElementSibling.textContent.trim();
+    function done(){btn.textContent='已复制';setTimeout(function(){btn.textContent='复制'},1600)}
+    function fallback(){
+      var r=document.createRange();r.selectNodeContents(btn.previousElementSibling);
+      var s=window.getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='已选中';
+    }
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback)}else{fallback()}
+    }catch(e){fallback()}
+  });
+});
+</script>
+</body>
+</html>

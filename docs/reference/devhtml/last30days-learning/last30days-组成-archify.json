@@ -1,0 +1,298 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "last30days（v1）由哪几块组成",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "viewBox": [
+      1340,
+      640
+    ]
+  },
+  "components": [
+    {
+      "id": "you",
+      "type": "external",
+      "label": "你",
+      "sublabel": "用户",
+      "pos": [
+        30,
+        290
+      ],
+      "size": [
+        120,
+        64
+      ]
+    },
+    {
+      "id": "claude-code",
+      "type": "frontend",
+      "label": "Claude Code",
+      "sublabel": "AI 助手",
+      "pos": [
+        250,
+        290
+      ],
+      "size": [
+        150,
+        64
+      ]
+    },
+    {
+      "id": "skill-md",
+      "type": "frontend",
+      "label": "说明书",
+      "sublabel": "SKILL.md",
+      "pos": [
+        250,
+        110
+      ],
+      "size": [
+        150,
+        64
+      ]
+    },
+    {
+      "id": "commander",
+      "type": "backend",
+      "label": "总指挥",
+      "sublabel": "last30days.py",
+      "pos": [
+        500,
+        290
+      ],
+      "size": [
+        160,
+        64
+      ]
+    },
+    {
+      "id": "lib",
+      "type": "backend",
+      "label": "13 个小模块",
+      "sublabel": "lib/ · 各管一件事",
+      "pos": [
+        760,
+        290
+      ],
+      "size": [
+        170,
+        64
+      ]
+    },
+    {
+      "id": "key-file",
+      "type": "security",
+      "label": "钥匙文件",
+      "sublabel": "~/.config/last30days/.env",
+      "pos": [
+        470,
+        110
+      ],
+      "size": [
+        220,
+        64
+      ]
+    },
+    {
+      "id": "cache",
+      "type": "database",
+      "label": "缓存",
+      "sublabel": "~/.cache/last30days",
+      "pos": [
+        390,
+        470
+      ],
+      "size": [
+        180,
+        64
+      ]
+    },
+    {
+      "id": "report-dir",
+      "type": "database",
+      "label": "报告目录",
+      "sublabel": "~/.local/share/last30days/out",
+      "pos": [
+        590,
+        470
+      ],
+      "size": [
+        230,
+        64
+      ]
+    },
+    {
+      "id": "openai",
+      "type": "external",
+      "label": "OpenAI API",
+      "sublabel": "api.openai.com/v1/responses",
+      "pos": [
+        1080,
+        110
+      ],
+      "size": [
+        220,
+        64
+      ]
+    },
+    {
+      "id": "xai",
+      "type": "external",
+      "label": "xAI API",
+      "sublabel": "api.x.ai/v1/chat/completions",
+      "pos": [
+        1080,
+        290
+      ],
+      "size": [
+        220,
+        64
+      ]
+    },
+    {
+      "id": "reddit",
+      "type": "external",
+      "label": "Reddit 公开接口",
+      "sublabel": "www.reddit.com/…/.json",
+      "pos": [
+        1080,
+        470
+      ],
+      "size": [
+        220,
+        64
+      ],
+      "tag": "免 key"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "你的电脑",
+      "wraps": [
+        "you",
+        "claude-code",
+        "skill-md",
+        "commander",
+        "lib",
+        "key-file",
+        "cache",
+        "report-dir"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "外部平台（要联网）",
+      "wraps": [
+        "openai",
+        "xai",
+        "reddit"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "you-to-cc",
+      "from": "you",
+      "to": "claude-code",
+      "label": "输入 /last30days",
+      "variant": "emphasis"
+    },
+    {
+      "id": "cc-reads-skill",
+      "from": "claude-code",
+      "to": "skill-md",
+      "label": "先读说明书"
+    },
+    {
+      "id": "cc-runs-script",
+      "from": "claude-code",
+      "to": "commander",
+      "label": "运行脚本",
+      "variant": "emphasis"
+    },
+    {
+      "id": "commander-reads-key",
+      "from": "commander",
+      "to": "key-file",
+      "label": "读 key",
+      "variant": "security"
+    },
+    {
+      "id": "commander-calls-lib",
+      "from": "commander",
+      "to": "lib",
+      "label": "按顺序调用",
+      "variant": "emphasis"
+    },
+    {
+      "id": "lib-to-openai",
+      "from": "lib",
+      "to": "openai",
+      "label": "找 Reddit 帖子",
+      "fromSide": "top",
+      "toSide": "left"
+    },
+    {
+      "id": "lib-to-xai",
+      "from": "lib",
+      "to": "xai",
+      "label": "找 X 推文"
+    },
+    {
+      "id": "lib-to-reddit",
+      "from": "lib",
+      "to": "reddit",
+      "label": "补真实赞数",
+      "fromSide": "bottom",
+      "toSide": "left"
+    },
+    {
+      "id": "commander-cache",
+      "from": "commander",
+      "to": "cache",
+      "label": "查/存 24h",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "commander-report",
+      "from": "commander",
+      "to": "report-dir",
+      "label": "写报告",
+      "fromSide": "bottom",
+      "toSide": "top"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "在你的电脑上",
+      "items": [
+        "说明书告诉 AI：先检查 key，再调哪条命令",
+        "总指挥按顺序调用 13 个模块：搜索、补数据、打分、去重、出报告等",
+        "缓存：结果存 24 小时，模型选择存 7 天"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "在外面的平台（要联网）",
+      "items": [
+        "OpenAI：带 web_search，只允许 reddit.com",
+        "xAI：search_parameters 指定 sources=x",
+        "Reddit 公开接口：免 key，取真实赞数和热评"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "钥匙与报告",
+      "items": [
+        "钥匙文件放 OPENAI_API_KEY / XAI_API_KEY",
+        "报告目录里有 report.md、report.json、context.md 等"
+      ]
+    }
+  ]
+}

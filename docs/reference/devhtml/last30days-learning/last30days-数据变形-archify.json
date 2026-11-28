@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "一条帖子的变形之路：从平台回答到报告",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "viewBox": [
+      1080,
+      620
+    ],
+    "legend": {
+      "entries": {
+        "dashed": {
+          "label": "旁路：补充数据 / 存缓存"
+        }
+      }
+    }
+  },
+  "stages": [
+    {
+      "label": "原料来源"
+    },
+    {
+      "label": "拆包与补数据"
+    },
+    {
+      "label": "统一格式与打分"
+    },
+    {
+      "label": "排序去重与装箱"
+    },
+    {
+      "label": "交付去向"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "openaiAnswer",
+      "type": "external",
+      "label": "OpenAI 的回答",
+      "sublabel": "Reddit 帖子",
+      "stage": 0,
+      "row": 0,
+      "tag": "Reddit"
+    },
+    {
+      "id": "xaiAnswer",
+      "type": "external",
+      "label": "xAI 的回答",
+      "sublabel": "X 推文",
+      "stage": 0,
+      "row": 1,
+      "tag": "X"
+    },
+    {
+      "id": "redditJson",
+      "type": "external",
+      "label": "Reddit 公开 .json",
+      "sublabel": "真实赞数·热评",
+      "stage": 0,
+      "row": 3,
+      "tag": "真实数据"
+    },
+    {
+      "id": "parseStep",
+      "type": "backend",
+      "label": "拆包",
+      "sublabel": "parse_*_response",
+      "stage": 1,
+      "row": 0,
+      "tag": "parse"
+    },
+    {
+      "id": "enrichStep",
+      "type": "backend",
+      "label": "补数据",
+      "sublabel": "reddit_enrich",
+      "stage": 1,
+      "row": 2,
+      "tag": "仅 Reddit"
+    },
+    {
+      "id": "normalizeStep",
+      "type": "backend",
+      "label": "统一格式",
+      "sublabel": "RedditItem / XItem",
+      "stage": 2,
+      "row": 1,
+      "tag": "normalize"
+    },
+    {
+      "id": "scoreStep",
+      "type": "backend",
+      "label": "打分",
+      "sublabel": "0.45 / 0.25 / 0.30",
+      "stage": 2,
+      "row": 3,
+      "tag": "score"
+    },
+    {
+      "id": "rankStep",
+      "type": "backend",
+      "label": "排序 + 去重",
+      "sublabel": "sort → dedupe",
+      "stage": 3,
+      "row": 3,
+      "tag": "3-gram"
+    },
+    {
+      "id": "reportBox",
+      "type": "backend",
+      "label": "装箱成报告",
+      "sublabel": "create_report",
+      "stage": 3,
+      "row": 1,
+      "tag": "Report"
+    },
+    {
+      "id": "screenOut",
+      "type": "frontend",
+      "label": "屏幕精简报告",
+      "sublabel": "--emit=compact",
+      "stage": 4,
+      "row": 0,
+      "tag": "给 Claude"
+    },
+    {
+      "id": "fileOut",
+      "type": "database",
+      "label": "报告文件",
+      "sublabel": "report.md 等",
+      "stage": 4,
+      "row": 1,
+      "tag": "out/"
+    },
+    {
+      "id": "cacheOut",
+      "type": "database",
+      "label": "缓存",
+      "sublabel": "~/.cache/last30days",
+      "stage": 4,
+      "row": 3,
+      "tag": "24 小时"
+    }
+  ],
+  "flows": [
+    {
+      "id": "openaiToParse",
+      "from": "openaiAnswer",
+      "to": "parseStep",
+      "label": "夹着 JSON 的回答",
+      "variant": "default",
+      "route": "straight"
+    },
+    {
+      "id": "xaiToParse",
+      "from": "xaiAnswer",
+      "to": "parseStep",
+      "label": "夹着 JSON 的回答",
+      "variant": "default"
+    },
+    {
+      "id": "parseToEnrich",
+      "from": "parseStep",
+      "to": "enrichStep",
+      "label": "Reddit 帖子列表",
+      "variant": "emphasis",
+      "labelAt": [
+        315,
+        271
+      ]
+    },
+    {
+      "id": "jsonToEnrich",
+      "from": "redditJson",
+      "to": "enrichStep",
+      "label": "真实数字 + 热评",
+      "variant": "dashed"
+    },
+    {
+      "id": "parseToNormalize",
+      "from": "parseStep",
+      "to": "normalizeStep",
+      "label": "X 推文列表",
+      "variant": "emphasis"
+    },
+    {
+      "id": "enrichToNormalize",
+      "from": "enrichStep",
+      "to": "normalizeStep",
+      "label": "补全的帖子",
+      "variant": "emphasis"
+    },
+    {
+      "id": "normalizeToScore",
+      "from": "normalizeStep",
+      "to": "scoreStep",
+      "label": "同一结构 + 日期可信度",
+      "variant": "emphasis",
+      "labelAt": [
+        530,
+        385
+      ]
+    },
+    {
+      "id": "scoreToRank",
+      "from": "scoreStep",
+      "to": "rankStep",
+      "label": "带总分的条目",
+      "variant": "emphasis"
+    },
+    {
+      "id": "rankToReport",
+      "from": "rankStep",
+      "to": "reportBox",
+      "label": "干净的两个列表",
+      "variant": "emphasis"
+    },
+    {
+      "id": "reportToScreen",
+      "from": "reportBox",
+      "to": "screenOut",
+      "label": "精简文字",
+      "variant": "emphasis",
+      "fromSide": "top",
+      "toSide": "left",
+      "via": [
+        [
+          745,
+          157
+        ]
+      ]
+    },
+    {
+      "id": "reportToFile",
+      "from": "reportBox",
+      "to": "fileOut",
+      "label": "存成文件",
+      "variant": "default",
+      "route": "straight"
+    },
+    {
+      "id": "reportToCache",
+      "from": "reportBox",
+      "to": "cacheOut",
+      "label": "整份结果",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "打分怎么算",
+      "items": [
+        "总分 = 相关 0.45 + 新鲜 0.25 + 互动 0.30",
+        "新鲜分：今天 100 分，30 天前 0 分",
+        "互动按赞、评论、转发等加权，再用 log1p 压缩"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "只标记、不乱删",
+      "items": [
+        "补数据取不到就保留原样",
+        "日期在窗口外只标可信度 low，不删",
+        "标题 3-gram 相似度 ≥ 0.7 算重复，删分低的"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "报告里装了什么",
+      "items": [
+        "话题、日期范围、模式、所用模型、两个列表",
+        "report.md / report.json / last30days.context.md / raw_*.json"
+      ]
+    }
+  ]
+}

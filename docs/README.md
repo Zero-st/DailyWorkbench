@@ -115,6 +115,7 @@
 | [视频取材skill-选型.md](research/视频取材skill-选型.md) | chubbyskills vs video-downloader 逐维对比：许可证 / 离线可跑 / 平台覆盖 / vendor 体量；推荐 chubbyskills，video-downloader 因无许可证不采纳；两者均未安装 |
 | [AI协作思维模型24条-参考地图.md](research/AI协作思维模型24条-参考地图.md) | 外部资料（B 级来源）提炼：24 条四组清单 + 与本仓原则对照 + 采纳 4 条 / 不采纳 11 条及理由 |
 | [AI反向提问10条-参考地图.md](research/AI反向提问10条-参考地图.md) | 外部手写卡片（不可溯源，够不上 B 级）提炼：实为「写给 AI 的回答契约」，逐条判定 5 真 / 4 半 / 1 无；**只存档未落地** |
+| [AI编程规范-社区实践参考地图.md](research/AI编程规范-社区实践参考地图.md) | 社区怎么给 AI 立规范：五条共识 + 七个维度 + 各工具规则机制 + 争议 + 本仓对照（已有 5 项 / 候选 4 项 / 不采纳 3 项）；小红书没抓到 |
 
 ---
 
@@ -127,4 +128,5 @@
 | [reference/devhtml/](reference/devhtml/) | 生成的 html 产物：架构评审（`architecture-review/` 按日期留档）、产品评分卡、jev 原理图解与两张 archify 交互图、运行时架构交互版、各 archify 图等、hypit 小白图解（`hypit-explainer/` 含实操清单）；`.json` 为可重渲图源 |
 | [效果图-今日极简任务-v1.html](reference/devhtml/效果图-今日极简任务-v1.html) | 今日极简任务候选，可切换五种状态及明暗，预览操作不读写真实数据 |
 | [效果图-今日极简任务-v2.html](reference/devhtml/效果图-今日极简任务-v2.html) | 首页双栏精修候选v2.1，按色彩反馈突出蓝色主任务与暖色专注区；仅示例交互，待用户看图决定是否实施 |
+| [reference/devhtml/last30days-learning/](reference/devhtml/last30days-learning/) | last30days-skill 考古式学习路线（六阶段 + v1 实跑 + 决策卡 + 仿写施工说明）与 5 张 archify 图（组成/流程/对话/数据变形/帖子一生，`.json` 为图源） |
 | [reference/devhtml/distill-explainer/](reference/devhtml/distill-explainer/) | 内容蒸馏小白图解（explain-concept-plainly v2 提示词实跑产物）：md 配 mermaid + diagram-render 渲染的自包含 html |
