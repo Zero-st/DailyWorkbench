@@ -310,7 +310,7 @@ def _cell(text):
 
 
 def _atomic_write(fp, text):
-    """tmp + os.replace 原子写，照 clients/inbox.py:44 的范式（含 pid/线程名防撞）。"""
+    """tmp + os.replace 原子写（含 pid/线程名防撞）。"""
     tmp = "%s.tmp.%d.%d" % (fp, os.getpid(), threading.get_ident())
     try:
         with open(tmp, "w", encoding="utf-8") as f:

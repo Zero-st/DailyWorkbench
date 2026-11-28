@@ -105,7 +105,7 @@ function render() {
     cards + "</div>";
 }
 
-// 搜索/筛选条（复用 .sf/.chip/.kb-tag 现成类，仅加极小布局，见 styles.css .info-search）
+// 搜索/筛选条（复用 .sf/.chip/.info-tag 现成类，仅加极小布局，见 styles.css .info-search）
 function bar() {
   var srcChips = sources().map(function (s) {
     return '<span class="chip' + (_src[s] ? " on" : "") + '" onclick="infoSrc(' + "'" + jsStr(s) + "'" + ')">' + esc(s) + "</span>";
@@ -114,12 +114,12 @@ function bar() {
     return '<span class="chip' + (_tags[t] ? " on" : "") + '" onclick="infoTag(' + "'" + jsStr(t) + "'" + ')">' + esc(t) + "</span>";
   }).join("");
   var sem = _semOn
-    ? '<div class="kb-search info-sem"><input class="sf" id="infoSemInput" placeholder="语义搜索：按意思找（回车）" ' +
+    ? '<div class="info-search-row info-sem"><input class="sf" id="infoSemInput" placeholder="语义搜索：按意思找（回车）" ' +
       'value="' + escAttr(_semQ) + '" oninput="infoSemType(this.value)" ' +
       'onkeydown="if(event.key===\'Enter\')infoSem()"><button class="btn-sm" onclick="infoSem()">语义</button></div>'
     : "";
   return '<div class="card info-search" id="infoSearchBarCard">' +
-    '<div class="kb-search"><input class="sf" id="infoKwInput" placeholder="输入关键词过滤（标题 / 摘要 / 标签）" ' +
+    '<div class="info-search-row"><input class="sf" id="infoKwInput" placeholder="输入关键词过滤（标题 / 摘要 / 标签）" ' +
     'value="' + escAttr(_kw) + '" oninput="infoKw(this.value)"></div>' + sem +
     (srcChips ? '<div class="info-filter"><span class="info-flabel">来源</span>' + srcChips + "</div>" : "") +
     (tagChips ? '<div class="info-filter"><span class="info-flabel">标签</span>' + tagChips + "</div>" : "") +

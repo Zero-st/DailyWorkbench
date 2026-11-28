@@ -6,15 +6,11 @@ import { getData, setData, getView, setView } from "./core/state.js";
 import { favsLoad, favsSave, renderFavs } from "./features/favs.js";
 import { renderInfo } from "./views/info.js";
 import { fetchT } from "./core/net.js";
-import { renderAI, aiAsk } from "./views/ai.js";
 import { notesLoad, notesSave, renderNotes } from "./features/notes.js";
 import { todosLoad, todosSave, renderTodos } from "./features/todos.js";
-import { renderQuick, renderTodayReview } from "./views/dash.js";
-import { renderDistill } from "./views/distill.js";
-import { renderInbox } from "./features/inbox.js";
-import { renderRecall } from "./features/recall.js";
-import { renderProgress, renderProgressPeek, trackProgressOpen } from "./views/progress.js";
-import { initConvoDock } from "./features/convo-dock.js";
+import { renderTodayReview } from "./views/dash.js";
+import { renderProgress, trackProgressOpen } from "./views/progress.js";
+import { renderDailyPlan, rememberProjectPosition } from "./views/projects.js";
 
 // WB 命名空间（dialog/esc/ic/jsStr）由 util.js 挂载到 window.WB；本模块内沿用 WB.dialog.*
 var WB = window.WB;
@@ -85,9 +81,13 @@ function ghToken() { return localStorage.getItem(GH_TOKEN_KEY) || ""; }
     var el = document.getElementById("pomoT");
     if (el) el.textContent = ("0" + Math.floor(pomoRemain / 60)).slice(-2) + ":" + ("0" + (pomoRemain % 60)).slice(-2);
     var bar = document.getElementById("pomoBar");
-    if (bar) bar.style.width = Math.round(100 * pomoRemain / pomoTotal) + "%";
+    if (bar) bar.style.width = Math.round(100 * (pomoTotal - pomoRemain) / pomoTotal) + "%";
     var b = document.getElementById("pomoBtn");
-    if (b) b.innerHTML = pomoRunning ? ic("pause") + " 暂停" : ic("play") + " 开始专注";
+    if (b) b.innerHTML = pomoRunning ? ic("pause") + " 暂停专注" : ic("play") + (pomoRemain === pomoTotal ? " 开始专注" : " 继续专注");
+    var length = document.getElementById("pomoLen");
+    if (length) length.disabled = pomoRunning;
+    var caption = document.getElementById("pomoCaption");
+    if (caption) caption.textContent = pomoRunning ? "正在专注，慢慢来" : pomoRemain === pomoTotal ? "一次，只做一件事" : "已暂停，随时继续";
   }
   function pomoToggle() {
     if (pomoRunning) {
@@ -116,6 +116,7 @@ function ghToken() { return localStorage.getItem(GH_TOKEN_KEY) || ""; }
   }
   // 切换专注时长（未运行时同步重置倒计时；运行中保持当前进度，结束后按新时长）
   function pomoSetLen(min) {
+    if (pomoRunning) return;
     min = parseInt(min, 10) || 25;
     pomoTotal = min * 60;
     if (!pomoRunning) { pomoRemain = pomoTotal; }
@@ -134,27 +135,20 @@ function ghToken() { return localStorage.getItem(GH_TOKEN_KEY) || ""; }
   window.pomoToggle = pomoToggle; window.pomoReset = pomoReset; window.pomoSetLen = pomoSetLen;
 
   // ---------- 渲染 ----------
-  // renderQuick(快捷启动) / renderTodayReview(今日复盘) 见 js/views/dash.js
+  // renderTodayReview(今日复盘) 见 js/views/dash.js
   // AI 助手全套 已剥到 js/views/ai.js
 
   // 头部条（快照戳/同步状态/AI 指令台）+ tab 内容拆分渲染：省 CPU、按需
   function renderHeaderStrip(d) {
     document.getElementById("snap").textContent = "快照 · " + (d.generatedAt || "-");
     renderSync(d);
-    renderQuick(d); // 快捷启动台（已并入「今日」视图）
   }
   function renderActiveTab(d) {
     if (!d) return;
     // 用 __view 路由（P0 后 DOM 已无 .tab 按钮，不能再依赖 .tab.active）
     var id = getView() || "home";
-    // AI 助手已升为右侧「AI 副驾 dock」（js/features/convo-dock.js），不再是整页视图，故此处无 ai 分支
-    if (id === "models") renderModels();
-    else if (id === "info") renderInfo(d);
-    else if (id === "kb") { if (typeof renderKb === "function") renderKb(); }
-    else if (id === "distill") renderDistill();
-    else if (id === "inbox") renderInbox();
+    if (id === "info") renderInfo(d);
     else if (id === "progress") renderProgress();
-    // 其余（home）为静态骨架，由 renderHeaderStrip/renderTodayReview/renderRecall 填充
   }
   // ---------- 数据规范化（兜底缺字段，避免 data.json 部分缺失/损坏导致白屏） ----------
   function normalizeData(d) {
@@ -190,8 +184,6 @@ function ghToken() { return localStorage.getItem(GH_TOKEN_KEY) || ""; }
       renderHeaderStrip(d);
       renderActiveTab(d);
       renderTodayReview(d);
-      renderRecall();
-      renderProgressPeek();      // 今日页一行摘要：让进度来找你（治心法 §4 频率门）
       if (!__inited) { __inited = true; switchView("home"); }
     } catch (err) {
       console.error("render 出错", err);
@@ -207,7 +199,13 @@ function ghToken() { return localStorage.getItem(GH_TOKEN_KEY) || ""; }
   // ---------- 侧边栏多视图切换（首页只留今日，其余模块侧边栏切换） ----------
   var __inited = false;
   function switchView(v, fromRestore) {
+    if (["home", "info", "progress"].indexOf(v) < 0) v = "home";
+    if (document.getElementById("view-progress") && document.getElementById("view-progress").classList.contains("active")) rememberProjectPosition();
     setView(v);
+    if (document.body) document.body.classList.toggle("viewing-progress", v === "progress");
+    var refresh = document.getElementById("refreshBtn");
+    if (refresh) refresh.hidden = v !== "info";
+    if (document.body) document.body.classList.toggle("viewing-home", v === "home");
     // 明确的用户手势才算「打开」——恢复上次标签不算，否则埋点虚高
     // （ADR 0015 明确不采集「开着标签页」这类被动信号）
     if (v === "progress" && !fromRestore) trackProgressOpen();
@@ -215,13 +213,9 @@ function ghToken() { return localStorage.getItem(GH_TOKEN_KEY) || ""; }
       b.classList.toggle("active", b.getAttribute("data-view") === v);
     });
     var titles = {
-      home: ["今日", "捕获 + 复盘中枢（代办 / 速记 / 收藏 / 温故）"],
-      models: ["模型管理", "AI 平台与模型配置"],
+      home: ["今日", "把注意力，留给今天重要的事。"],
       info: ["资讯", "AI 日报与每日新闻"],
-      inbox: ["收件箱", "刷到好帖子/好想法秒存 → 之后一键蒸馏"],
-      kb: ["知识库", "Obsidian vault 浏览 / 检索 / 双链 / 沉淀"],
-      distill: ["蒸馏库", "up 主经验卡 · 视频/图文蒸馏成可复用结构化卡片"],
-      progress: ["项目进度", "计划两层 · 完成度三层 · 放弃线倒计时（数字全部派生，无手打）"]
+      progress: ["项目进度", "看清当前状态，接着推进下一步"]
     };
     var t = titles[v] || ["", ""];
     var h = document.getElementById("viewTitle"); if (h) h.textContent = t[0];
@@ -232,6 +226,8 @@ function ghToken() { return localStorage.getItem(GH_TOKEN_KEY) || ""; }
     if (target) target.classList.add("active");
     try { localStorage.setItem("wb_tab", v); } catch (e) {}
     if (getData()) renderActiveTab(getData());
+    else if (v === "progress") renderProgress();
+    if (v === "home") { renderDailyPlan(); renderTodayReview(); }
   }
   window.switchView = switchView;
 
@@ -644,6 +640,8 @@ function ghToken() { return localStorage.getItem(GH_TOKEN_KEY) || ""; }
     var el = document.getElementById("clock");
     if (!el) return;
     var now = new Date();
+    var date = document.getElementById("todayDate");
+    if (date) date.textContent = new Intl.DateTimeFormat("zh-CN", { timeZone: "Asia/Shanghai", month: "long", day: "numeric", weekday: "long" }).format(now);
     var wd = ["日", "一", "二", "三", "四", "五", "六"][now.getDay()];
     var p2 = function (n) { return ("0" + n).slice(-2); };
     el.innerHTML = ic("clock") + " " + (now.getMonth() + 1) + "-" + p2(now.getDate()) + " 周" + wd + " " + p2(now.getHours()) + ":" + p2(now.getMinutes()) + ":" + p2(now.getSeconds());
@@ -660,11 +658,11 @@ function ghToken() { return localStorage.getItem(GH_TOKEN_KEY) || ""; }
   updateClock();
   setInterval(updateClock, 1000);
   pomoRender();
-  initConvoDock();   // 右侧全局 AI 副驾 dock（浮遊·可调宽高·记忆；讲讲/提炼/存库 与 AI 对话统一入口）
+  renderDailyPlan(); // Project plans have their own cache; do not wait for feed data.json.
   var ni = document.getElementById("noteInput");
-  if (ni) ni.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); addNote(); } });
+  if (ni) ni.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); addNote(); } });
   var ti = document.getElementById("todoInput");
-  if (ti) ti.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); addTodo(); } });
+  if (ti) ti.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); addTodo(); } });
   loadData().catch(function (e) {
     var main = document.querySelector(".main");
     if (main && !document.getElementById("__loadErr")) main.insertAdjacentHTML("afterbegin", '<div class="card" id="__loadErr"><h2>' + ic("alertTriangle") + ' 数据加载失败</h2><div class="empty">无法读取 data.json：' + esc(e) + "。10 秒后自动重试。</div></div>");

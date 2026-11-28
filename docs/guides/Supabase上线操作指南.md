@@ -1,5 +1,7 @@
 # Supabase 上线操作指南 · DailyWorkbench 模型配置云端存储
 
+> **2026-10-28 已退役，历史留档**：本指南对应的工作台功能和接口已撤销，以下步骤不再适用于当前版本；保留历史原文及既有数据，不按本文安装、配置或调用。当前说明见 [README](../../README.md)，决定见 [ADR 0018](../adr/0018-retire-content-and-ai-tools.md)。
+
 > 日期：2026-08-27　状态：**已上线并验证通过（含端到端「清缓存不丢」验证）**
 > 适用：`E:\AITools\DailyWorkbench`（本地工作台 PWA + server.py）
 

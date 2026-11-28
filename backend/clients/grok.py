@@ -2,11 +2,9 @@
 """X/推特取数引擎：subprocess 拉起 grok-cli（headless），用其 `search_x` 拿实时帖子。
 
 唯一职责 = 「拉起 grok-cli + 解析其 ndjson 事件流 + 产出结构化 X 帖子列表」。
-被两处复用（一份引擎、两个适配，见 ADR 0012）：
-  - 取数层 backend/pipeline/fetch_x.py（定时源，进 data.json）
-  - 集成层 backend/mcp/server.py::x_search（按需，AI 副驾里问「X 上在聊啥」）
+由 backend/pipeline/fetch_x.py 调用（定时源，进 data.json，见 ADR 0012）。
 
-守北极星（同 opencli/claude 范式，ADR 0007/0009）：
+守北极星（同 OpenCLI 取数范式，ADR 0007）：
   - grok-cli 是「重工具」（Bun 运行时 + xAI 付费 key），**只在取数/按需时被 subprocess 调用**，
     绝不进 App 核心运行时；命令经 wb_config.grok_cmd()、key 经 wb_config.grok_api_key() 取。
   - 未配置（grok_cmd()==None 或 key 为空）→ 抛 RuntimeError，由上游优雅跳过（该源不出现、
@@ -15,7 +13,7 @@
 ⚠ 最脆一环（本方案已知代价，见 ADR 0012 与 plan §5）：grok-cli 是 **Agent**，`--format json`
   产出的是**事件流、不是干净的帖子数组**。我们用 PROMPT 强约束它「只输出 JSON 数组」，再容错解析
   最终文本里的 JSON 数组。若日后要更确定/更省，把 _run() 换成直连 xAI x_search（Responses API
-  /v1/responses + x_search 工具）即可——上游 fetch_x / MCP 工具 / data.json 契约全不动。
+  /v1/responses + x_search 工具）即可——上游 fetch_x / data.json 契约全不动。
 """
 import json
 import os

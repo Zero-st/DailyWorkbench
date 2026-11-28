@@ -4,8 +4,7 @@
 抽取自原先在 fetch_ai_daily / fetch_daily_news / sync / daily_ai / push_schedule
 里各写一遍的重复实现（三次法则：已 ≥2 处且逻辑稳定，合并划算）。纯标准库。
 
-注：frontmatter 解析故意不并入——export_data.fm() 与 server._kb_parse_fm()
-语义不同（后者处理列表/引号/正文），强合并会引入错误抽象，得不偿失。
+frontmatter 读取由使用它的资讯导出模块维护，本模块只保留通用取数工具。
 """
 import base64
 import html

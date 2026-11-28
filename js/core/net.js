@@ -1,5 +1,5 @@
 // 核心网络层（ES Module）：带超时的 fetch，防止网络挂起导致页面一直"加载中"。
-// 供 app.js（loadData/maybeReload/refresh）与 js/views/ai.js（/api/chat）共用。
+// 供资讯加载、刷新与进度视图读取共用。
 
 /**
  * data.json 的前端契约（单一真源）。后端 export_data.py 聚合产出，前端各视图消费。

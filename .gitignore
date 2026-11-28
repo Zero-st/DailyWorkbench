@@ -22,3 +22,15 @@ usage.local.jsonl
 .claude/hooks/.probe_armed
 # 门禁命中记账（本机私有，给 开发测试规范 §3.0 反向判据当排序输入）
 gate-hits.local.jsonl
+project-progress.local.json
+daily-plan.local.json
+daily-plan-draft.local.json
+*.local.json.lock
+project-progress-input.local.json
+daily-plan-input.local.json
+# Codex 本机探针与临时配置；共享 hooks 和迁移清单正常入库
+.codex/*.local.json
+.codex/*.local.toml
+.codex/hooks/.probe_armed
+.private/
+browser-launcher.local.json

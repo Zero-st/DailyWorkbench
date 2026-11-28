@@ -1,5 +1,7 @@
 # DailyWorkbench 技术宪章
 
+> 当前运行范围（2026-10-28）：按 [ADR 0018](adr/0018-retire-content-and-ai-tools.md) 保留今日、资讯与项目进度，内容处理和页面 AI 工具退役；知识原件与私有配置保持。跨项目进度刷新只读，独立资讯处理及既有本地功能保留。
+
 > 一页定盘的第一原则 + 防复发护栏。遇到设计/选型分歧，先翻这里，别重新纠结。
 > 本宪章是**活文档**：改架构要顺手更新它；冗余条目定期删（它自己也守 YAGNI）。
 > 通用版（未来项目开工即套）见 `~/.claude/templates/project-tech-charter.md`。
@@ -33,7 +35,7 @@
 | 前端语言 | 原生 JS + **ES Modules**，不上 React/Vue、不引构建。**允许钉版 vendored 库**（`vendor/` 下随仓入库、版本钉死，如 `marked.min.js`；ADR 0010）——第三方封装在 `js/core/` adapter 层，不让类型渗进各视图 | 引入了构建步骤（单向门，写 ADR）/ 出现第二人长期维护 |
 | 类型 | **JSDoc + checkJs**，只标模块边界 | 同上（那时全量 TS 的收益才够本；全量 TS 需构建=单向门） |
 | 后端 | Python **stdlib http.server + 路由表**（`server.py` 的 `GET_ROUTES`/`POST_ROUTES`）。**允许一个根级可选 `requirements.txt`**（钉版、可选装，如 python-frontmatter/feedparser；ADR 0010）——但**必须可优雅劣化**：缺包时 App 核心链路不许崩、只让对应功能降级或清晰报错（照 mcp/opencli 范式），第三方封装在 `backend/utils/` adapter 层。**取数层**可调用外部 CLI（如 OpenCLI/Node，见 [ADR 0007](adr/0007-opencli-ingestion-source.md)） | 端点激增 / 需请求校验 / 要 OpenAPI → FastAPI；某可选依赖从「可劣化」升为「核心链路硬依赖」时回 ADR 重估 |
-| 数据 | **JSON 文件当库**（`data.json`）+ Supabase 只管需云端共享的模型配置 | 出现并发写 / 多人 / 事务 → 才上 DB |
+| 数据 | **JSON 文件当库**（`data.json`、项目进度快照）；本地交互沿用浏览器存储，不再读写云端模型配置 | 出现并发写 / 多人 / 事务 → 才上 DB |
 | 多端 | **PC-first**：桌面 PWA 为主体；原生/APK（Flutter/TWA）与 `lite/` 分叉均已下线（ADR 0005 及修订）；不并行多套 UI（一人维护两套最贵） | 桌面飞轮成型且有真实移动高频诉求时再评估 |
 
 ### 单向门清单（不可逆，必写 ADR 再动）

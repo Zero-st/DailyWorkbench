@@ -8,7 +8,7 @@
 设计红线（每条都是为了让这份数据经得起自己追问）：
 - **只记手势，不记页面存在**：页面加载、视图切换、30s 轮询、渲染次数一律不采。
   那是「开着标签页」不是「在用」，采了就是自评指南 §9 点名的 vanity metrics。
-- **字段封闭**：EVENTS 白名单外的事件直接拒；行里只留 at/day/ev/cid/k 五个键，
+- **字段封闭**：EVENTS 白名单外的事件直接拒；新行只留 at/day/ev/cid 四个键，
   其余一律丢弃。**没有任何自由文本字段**——复盘正文、速记内容、URL 都不进。
 - **day 由服务端盖戳**：不信前端时区（调试 Chrome 常年 LA 时区，会错一天）。
 - **绝不进 data.json**：那是单向门契约，且与刚落地的 ADR 0013 冲突。独立文件。
@@ -29,18 +29,11 @@ from backend.core import config as wb_config
 EVENTS = [
     "app_use",          # 当天第一个真实手势（服务端按 (cid,day) 去重）
     "review_save",      # 写了复盘
-    "review_kbsave",    # 复盘存进知识库
-    "recall_open",      # 点开温故卡
-    "recall_useful",    # 温故卡标「有用」
-    "recall_archive",   # 温故卡标「已内化」
     "todo_add",
     "note_add",
-    "distill_save",     # 存了一张蒸馏卡
-    "kb_open",          # 打开知识库里的一篇
     "progress_open",    # 手动切到「项目进度」视图（恢复上次标签不算）——它自己的放弃线指标，ADR 0016
     "report_run",       # 报表自己跑了一次——量测有没有被用，本身也要可测
 ]
-_KEY_MAX = 300          # k 只用于 recall_*/kb_open 的 vaultPath
 _LOCK = threading.RLock()
 
 
@@ -69,7 +62,7 @@ def _today_seen(fp, cid, day, ev):
 
 
 def track(body):
-    """记一条事件。body 只认 ev / cid / k 三个键，其余丢弃。"""
+    """记一条事件。body 只认 ev / cid，其余丢弃。"""
     body = body if isinstance(body, dict) else {}
     ev = str(body.get("ev") or "").strip()
     if ev not in EVENTS:
@@ -82,10 +75,6 @@ def track(body):
         "ev": ev,
         "cid": cid,
     }
-    k = body.get("k")
-    if k and ev.startswith(("recall_", "kb_", "distill_")):
-        rec["k"] = str(k)[:_KEY_MAX]
-
     fp = path()
     with _LOCK:      # ThreadingHTTPServer + 多标签页可能并发 append
         if ev == "app_use" and _today_seen(fp, cid, rec["day"], ev):

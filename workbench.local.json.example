@@ -1,28 +1,41 @@
 {
   "_说明": "复制本文件为 workbench.local.json（已 gitignore）并按本机情况填写。只填「换机会变」的环境参数；每个键都可被同名环境变量覆盖。缺失/留空即回退平台默认。",
-
   "_opencliCmd说明": "取数层调用 OpenCLI（Node>=20）的命令；留空/缺失=该源(Hacker News)自动跳过，不影响其余管道。装了就填 \"opencli\"（在 PATH 时可留空自动探测），或 \"node D:/path/OpenCLI/dist/src/main.js\"",
   "opencliCmd": "",
   "_grok说明": "X/推特取数引擎（grok-cli，见 ADR 0012）。grokCmd=grok-cli 调用命令，装了就填 \"grok\"（在 PATH 时可留空自动探测）或 \"bun /abs/grok.js\"；grokApiKey=xAI 付费 GROK_API_KEY（search_x 底层调 xAI，无免费档）。二者任一缺失=X 源自动跳过、其余管道不受影响。key 只在本地、勿入库。",
   "grokCmd": "",
   "grokApiKey": "",
   "_x说明": "定时 X 源要跟踪的查询词；每个 query 各调一次 grok-cli（=成本乘数），保持精简。留空回退默认示例词。",
-  "x": { "queries": ["AI agent", "LLM 新模型"] },
+  "x": {
+    "queries": [
+      "AI agent",
+      "LLM 新模型"
+    ]
+  },
   "diagLog": "",
-
-  "supabase": { "url": "", "serviceKey": "" },
-  "kb": { "vault": "", "depositRoot": "" },
-  "inbox": { "path": "" },
-  "chatProxy": { "allowHosts": [] },
-
+  "_projects说明": "本机项目白名单。root 填绝对目录；sources 仅列项目内相对 .md/.json 原记录，JSON须为合法UTF-8对象，不能包含 ..。快照固定在各 root/project-progress.local.json。WB_PROJECTS 可用 JSON 数组覆盖。",
+  "projects": [],
   "_enrich说明": "资讯理解层（摘要/标签/向量）。chat/embedding 均为 OpenAI 兼容端点；baseUrl 填到 /v1（或厂商对应）层级，代码自动补 /chat/completions、/embeddings。缺失=该能力优雅停用（enrich 跳过、语义搜索返回 configured:false）。dim 留 null 由建库脚本探测。见 ADR 0011。",
   "_embedding提示": "注意：火山方舟 Coding Plan 的 key 只含对话、不含 embedding。embedding 可另配一家（与 chat 不同厂商/key 均可）：硅基流动 baseUrl=https://api.siliconflow.cn/v1 model=BAAI/bge-m3；智谱 baseUrl=https://open.bigmodel.cn/api/paas/v4 model=embedding-3；OpenAI model=text-embedding-3-small；或火山正式版开通 doubao-embedding 后用接入点 id ep-xxxx。",
   "enrich": {
-    "chat": { "baseUrl": "https://ark.cn-beijing.volces.com/api/coding/v3", "model": "glm-5.3", "key": "" },
-    "embedding": { "baseUrl": "https://api.siliconflow.cn/v1", "model": "BAAI/bge-m3", "key": "", "dim": null },
+    "chat": {
+      "baseUrl": "https://ark.cn-beijing.volces.com/api/coding/v3",
+      "model": "glm-5.3",
+      "key": ""
+    },
+    "embedding": {
+      "baseUrl": "https://api.siliconflow.cn/v1",
+      "model": "BAAI/bge-m3",
+      "key": "",
+      "dim": null
+    },
     "maxItemsPerRun": 200,
     "batchSize": 10
   },
   "_zilliz说明": "Zilliz Cloud serverless 向量库。endpoint=集群地址(https://in03-....cloud.zilliz.com)，REST v2 直接拼 /v2/vectordb/...。token 为 API Key。缺失=不做向量、只写摘要/标签。密钥只在本地、勿入库。",
-  "zilliz": { "endpoint": "", "token": "", "collection": "wb_info" }
+  "zilliz": {
+    "endpoint": "",
+    "token": "",
+    "collection": "wb_info"
+  }
 }

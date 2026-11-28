@@ -10,6 +10,7 @@
 // 一键勾选会把四款架空，而「计划宣称完成、无人逐条对过」正是这套机制要治的病。
 import { esc, ic } from "../core/util.js";
 import { track } from "../core/usage.js";
+import { renderProjectsOverview, renderDailyPlan } from "./projects.js";
 
 var _hash = null;            // 作战板内容哈希，写回时带上做前置条件（防覆盖你在编辑器里的改动）
 var _busy = false;
@@ -69,10 +70,7 @@ function _verdict(d) {
   var dl = d.deadline || {}, u = d.usage || {};
   var lines = [];
   // 逐条对放弃线（阈值抄自作战板 §3 / ADR 0015，**只读不判**，判决在 10-17 由人做）
-  if ((u.cards || 0) === 0) lines.push("真卡流量 30 天为 0 → 蒸馏库进删除测试");
-  if ((u.inbox || 0) === 0) lines.push("收件箱 0 条 → 浏览器扩展进删除测试");
   if ((u.reviewWindow || 0) < 5) lines.push("复盘 7 天窗口 " + (u.reviewWindow || 0) + " 天 < 5 → 承认不做 dogfood");
-  if ((u.usefulCards || 0) === 0) lines.push("温故标「有用」0 张 → 该指标删除，温故卡列入删除测试候选");
   if ((u.reportRuns || 0) < 4) lines.push("report_run " + (u.reportRuns || 0) + " 次 < 4 → 删掉整条量测线");
   if ((u.usedDays || 0) < 8) lines.push("28 天有交互 " + (u.usedDays || 0) + " 天 < 8 → 整个前端进删除测试");
 
@@ -123,16 +121,23 @@ function _card(iconName, title, body, tag) {
 export function renderProgress() {
   var host = document.getElementById("view-progress");
   if (!host) return;
-  host.innerHTML = '<div class="card"><h2><span class="ic">' + ic("activity") + "</span>项目进度</h2><p>读取中…</p></div>";
+  if (!document.getElementById("projectsOverview")) {
+    host.innerHTML = '<div id="projectsOverview"></div>' +
+      '<details id="progressHistory" class="card pg-projects pg-project-history" hidden><summary>DailyWorkbench 原作战板明细</summary>' +
+      '<p class="pg-dim">历史计划与原日期保留，不自动顺延为今日承诺。</p><div id="progressDetail"></div></details>';
+  }
+  renderProjectsOverview(true);
+  var detail = document.getElementById("progressDetail");
+  detail.innerHTML = '<div class="card"><h2>DailyWorkbench 详细进度</h2><p>读取中…</p></div>';
 
   fetch("/api/progress").then(function (r) { return r.json(); }).then(function (d) {
     if (!d || !d.ok) throw new Error("bad payload");
     _hash = d.hash || null;
-    host.innerHTML = _render(d);
+    detail.innerHTML = _render(d);
   }).catch(function () {
     // 优雅劣化：后端不在（离线 / GitHub Pages 版）时说清楚，不空白也不崩
-    host.innerHTML = _card("alertTriangle", "项目进度",
-      '<p class="pg-dim">读不到进度——本视图要本地后端在跑（<code>systemctl --user start workbench</code>）。' +
+    detail.innerHTML = _card("alertTriangle", "DailyWorkbench 详细进度",
+      '<p class="pg-dim">读不到原作战板——需要本地后端（<code>python -m backend.server 8899</code>）。' +
       "GitHub Pages 版拿不到，属预期。</p>");
   });
 }
@@ -294,16 +299,14 @@ function cycleRisk(id, cur) {
 
 /** 今日页摘要行：让它来找你，而不是你去找它（治心法 §4 频率门）。 */
 export function renderProgressPeek() {
+  renderDailyPlan();
   var host = document.getElementById("progressPeek");
   if (!host) return;
   fetch("/api/progress").then(function (r) { return r.json(); }).then(function (d) {
     if (!d || !d.ok) throw new Error("bad");
     var g = d.board && d.board.gate, led = d.ledger || {}, dl = d.deadline || {}, u = d.usage || {};
     var tripped = 0;
-    if ((u.cards || 0) === 0) tripped++;
-    if ((u.inbox || 0) === 0) tripped++;
     if ((u.reviewWindow || 0) < 5) tripped++;
-    if ((u.usefulCards || 0) === 0) tripped++;
     if ((u.reportRuns || 0) < 4) tripped++;
     if ((u.usedDays || 0) < 8) tripped++;
     host.innerHTML = '<div class="pg-peek">' +

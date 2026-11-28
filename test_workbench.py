@@ -14,7 +14,6 @@ import re
 import pytest
 
 from backend.utils import common as wb_common
-from backend.clients import kb as kb_service
 from backend.pipeline import sync_status
 import bump_version
 import check_docs
@@ -36,112 +35,8 @@ def test_atomic_write_overwrites(tmp_path):
     assert json.load(open(p, encoding="utf-8")) == {"v": 2}
 
 
-# ---------- kb_service._parse_fm（故意不并入 wb_common 的那份） ----------
-def test_parse_fm_basic():
-    fm, body = kb_service._parse_fm("---\ntitle: Hi\ntags: [a, b]\n---\n正文\n")
-    assert fm["title"] == "Hi"
-    assert fm["tags"] == ["a", "b"]
-    assert body.strip() == "正文"
 
 
-def test_parse_fm_quoted_and_no_frontmatter():
-    fm, _ = kb_service._parse_fm('---\nname: "带 空格"\n---\nx')
-    assert fm["name"] == "带 空格"
-    fm2, body2 = kb_service._parse_fm("没有 frontmatter 的正文")
-    assert fm2 == {} and body2 == "没有 frontmatter 的正文"
-
-
-def test_clean_title_sanitizes():
-    assert kb_service._clean_title('a/b:c*?"<>|d') == "a-b-c-d"
-    assert kb_service._clean_title("  多个   空格 ") == "多个-空格"
-    assert kb_service._clean_title("") == ""
-
-
-# ---------- kb_service.save / list_deposits（飞轮唯一写路径） ----------
-def _kb_sandbox(tmp_path, monkeypatch):
-    # kb.py 在 import 时就读了真实 vault 配置（模块级常量 VAULT/DEPOSIT），必须直接 patch
-    # 模块变量；改环境变量或 patch wb_config.kb 都已晚——否则测试会写进真实 Obsidian 库。
-    vault = tmp_path / "vault"
-    deposit = vault / "沉淀"
-    deposit.mkdir(parents=True)
-    monkeypatch.setattr(kb_service, "VAULT", str(vault))
-    monkeypatch.setattr(kb_service, "DEPOSIT", str(deposit))
-    return vault, deposit
-
-
-def test_kb_save_writes_note_and_index_then_lists_card(tmp_path, monkeypatch):
-    _, deposit = _kb_sandbox(tmp_path, monkeypatch)
-    extra = {"platform": "bilibili", "author": "某UP", "url": "https://b23.tv/x",
-             "topic": "提示词", "actionable": ["先看目录", "做笔记"]}
-    res = kb_service.save("蒸馏库", "distill", "我的 笔记", "正文内容", extra)
-    assert res["ok"] is True
-    assert re.fullmatch(r"蒸馏库/\d{4}-\d{2}-\d{2}/我的-笔记\.md", res["path"])
-    assert res["fileName"] == "我的-笔记.md"
-    fpath = deposit / res["path"]
-    assert fpath.is_file()
-    fm, body = kb_service._parse_fm(fpath.read_text(encoding="utf-8"))
-    assert fm["module"] == "蒸馏库" and fm["source"] == "distill"
-    assert fm["title"] == "我的 笔记"                    # 原标题，不是清洗后的文件名
-    assert fm["date"] == res["path"].split("/")[1]
-    assert fm["savedAt"].endswith("+08:00")
-    assert fm["tags"] == ["AI工作台", "蒸馏库"]
-    assert fm["platform"] == "bilibili" and fm["author"] == "某UP"
-    assert fm["url"] == "https://b23.tv/x"              # 含冒号的值按首个冒号切分
-    assert fm["topic"] == "提示词"
-    assert fm["actionable"] == ["先看目录", "做笔记"]
-    assert body.strip() == "正文内容"
-    # 索引在 depositRoot 根，不在模块目录下；恰 1 行
-    idx = deposit / "_index.jsonl"
-    assert idx.is_file() and not (deposit / "蒸馏库" / "_index.jsonl").exists()
-    lines = idx.read_text(encoding="utf-8").splitlines()
-    assert len(lines) == 1
-    rec = json.loads(lines[0])
-    assert set(rec) == {"savedAt", "module", "date", "relPath", "fileName", "title",
-                        "source", "bytes", "platform", "topic"}
-    assert rec["relPath"] == res["path"] and rec["title"] == "我的 笔记"
-    assert rec["bytes"] == fpath.stat().st_size
-    assert "author" not in rec and "url" not in rec      # 现状：索引只收 platform/topic
-    # 读回：按模块过滤、含相对 vault 的 vaultPath
-    cards = kb_service.list_deposits("蒸馏库")
-    assert len(cards) == 1
-    assert cards[0]["platform"] == "bilibili" and cards[0]["topic"] == "提示词"
-    assert cards[0]["title"] == "我的 笔记"
-    assert cards[0]["vaultPath"] == "沉淀/" + res["path"]
-    assert kb_service.list_deposits("收件箱") == []
-
-
-def test_kb_save_same_title_same_day_gets_numeric_suffix(tmp_path, monkeypatch):
-    _, deposit = _kb_sandbox(tmp_path, monkeypatch)
-    r1 = kb_service.save("蒸馏库", "distill", "重复", "v1", {"platform": "x"})
-    r2 = kb_service.save("蒸馏库", "distill", "重复", "v2", {"platform": "x"})
-    assert r1["fileName"] == "重复.md" and r2["fileName"] == "重复-2.md"
-    assert (deposit / r1["path"]).read_text(encoding="utf-8").endswith("v1\n")   # 未被覆盖
-    assert (deposit / r2["path"]).read_text(encoding="utf-8").endswith("v2\n")
-    assert len((deposit / "_index.jsonl").read_text(encoding="utf-8").splitlines()) == 2
-    assert [c["fileName"] for c in kb_service.list_deposits("蒸馏库")] == ["重复-2.md", "重复.md"]  # 新→旧
-
-
-def test_kb_list_deposits_skips_ghost_rows(tmp_path, monkeypatch):
-    """账本 append-only，而删卡发生在 Obsidian 里 → 两边天然不同步。读侧必须校验
-    文件还在，否则幽灵卡照样进蒸馏库与今日温故卡，点开 404（复盘卡 D1）。"""
-    _, deposit = _kb_sandbox(tmp_path, monkeypatch)
-    r1 = kb_service.save("蒸馏库", "distill", "被删掉的卡", "v1", {"platform": "x"})
-    kb_service.save("蒸馏库", "distill", "还在的卡", "v2", {"platform": "x"})
-    os.remove(str(deposit / r1["path"]))
-    # 账本一行不删（历史留痕），但列表里不该再出现它
-    assert len((deposit / "_index.jsonl").read_text(encoding="utf-8").splitlines()) == 2
-    assert [c["fileName"] for c in kb_service.list_deposits("蒸馏库")] == ["还在的卡.md"]
-
-
-def test_kb_save_rejects_bad_module_and_neutralizes_traversal(tmp_path, monkeypatch):
-    _, deposit = _kb_sandbox(tmp_path, monkeypatch)
-    bad = kb_service.save("不存在的模块", "note", "t", "b")
-    assert bad["ok"] is False and not (deposit / "_index.jsonl").exists()   # 拒绝时零副作用
-    r = kb_service.save("蒸馏库", "bogus-source", "../../etc/passwd", "b")
-    assert r["ok"] is True and r["fileName"] == "etc-passwd.md"
-    assert kb_service._under(str(deposit / r["path"]), str(deposit))
-    rec = json.loads((deposit / "_index.jsonl").read_text(encoding="utf-8").splitlines()[-1])
-    assert rec["source"] == "note"                       # 非白名单 source 归 note
 
 
 # ---------- sync_status.write_sync_status（补丁写，保留其余字段） ----------
@@ -243,168 +138,7 @@ def test_new_module_rotates_cache(tmp_path):
     assert c1 != c2
 
 
-# ---------------------------------------------------------------- 捕获收件箱
-# 收件箱是飞轮捕获环的**唯一写路径**（浏览器扩展 + 工作台都往这写），
 # 故对去重、字段白名单、状态枚举、损坏恢复做回归覆盖。
-
-from backend.clients import inbox as inbox_service
-
-
-@pytest.fixture
-def _inbox_sandbox(tmp_path, monkeypatch):
-    """把收件箱数据文件指到 tmp，避免测试碰真实 inbox.local.json。"""
-    fp = tmp_path / "inbox.json"
-    monkeypatch.setattr(inbox_service, "path", lambda: str(fp))
-    return str(fp)
-
-
-def test_inbox_add_fills_server_side_fields(_inbox_sandbox):
-    r = inbox_service.add({"url": "https://www.xiaohongshu.com/explore/1",
-                           "excerpt": "精华一段", "note": "感悟", "tags": "RAG 检索",
-                           "source": "ext"})
-    assert r["ok"] is True
-    it = r["item"]
-    assert it["id"] and it["at"] and it["updatedAt"]
-    assert it["status"] == "待处理"      # 服务端定初始状态
-    assert it["type"] == "clip"          # 有 url 推断为剪藏
-    assert it["source"] == "ext"
-    assert it["tags"] == ["RAG", "检索"]  # 字符串标签被规整成列表
-
-
-def test_inbox_add_infers_idea_when_no_url(_inbox_sandbox):
-    r = inbox_service.add({"note": "只是一个想法"})
-    assert r["item"]["type"] == "idea"
-
-
-def test_inbox_add_rejects_empty_capture(_inbox_sandbox):
-    r = inbox_service.add({})
-    assert r["ok"] is False
-
-
-def test_inbox_add_dedupes_same_url_and_excerpt(_inbox_sandbox):
-    p = {"url": "https://b23.tv/x", "excerpt": "同一段摘录"}
-    first = inbox_service.add(dict(p))
-    again = inbox_service.add(dict(p))
-    assert again.get("deduped") is True
-    assert again["item"]["id"] == first["item"]["id"]
-    assert len(inbox_service.list_items()) == 1
-
-
-def test_inbox_add_keeps_both_when_excerpt_differs(_inbox_sandbox):
-    inbox_service.add({"url": "https://b23.tv/x", "excerpt": "第一段"})
-    inbox_service.add({"url": "https://b23.tv/x", "excerpt": "第二段"})
-    assert len(inbox_service.list_items()) == 2   # 同一帖的不同高亮各自成条
-
-
-def test_inbox_update_only_patches_whitelisted_fields(_inbox_sandbox):
-    iid = inbox_service.add({"url": "https://weibo.com/1", "excerpt": "x"})["item"]["id"]
-    r = inbox_service.update(iid, {"status": "已蒸馏", "note": "改后感悟",
-                                   "url": "https://hacked", "id": "spoof"})
-    assert r["ok"] is True
-    assert r["item"]["status"] == "已蒸馏"
-    assert r["item"]["note"] == "改后感悟"
-    assert r["item"]["url"] == "https://weibo.com/1"   # 白名单外字段改不动
-    assert r["item"]["id"] == iid
-
-
-def test_inbox_update_rejects_unknown_status(_inbox_sandbox):
-    iid = inbox_service.add({"note": "x"})["item"]["id"]
-    assert inbox_service.update(iid, {"status": "瞎写"})["ok"] is False
-
-
-def test_inbox_update_and_delete_missing_id(_inbox_sandbox):
-    assert inbox_service.update("nope", {"status": "已归档"})["ok"] is False
-    assert inbox_service.delete("nope")["ok"] is False
-
-
-def test_inbox_delete_removes_item(_inbox_sandbox):
-    iid = inbox_service.add({"note": "待删"})["item"]["id"]
-    assert inbox_service.delete(iid)["ok"] is True
-    assert inbox_service.list_items() == []
-
-
-def test_inbox_truncates_overlong_excerpt(_inbox_sandbox):
-    long = "字" * (inbox_service.EXCERPT_MAX + 500)
-    it = inbox_service.add({"url": "https://x.com/1", "excerpt": long})["item"]
-    assert len(it["excerpt"]) == inbox_service.EXCERPT_MAX
-
-
-def test_inbox_list_is_newest_first(_inbox_sandbox):
-    a = inbox_service.add({"note": "老"})["item"]
-    b = inbox_service.add({"note": "新"})["item"]
-    ids = [x["id"] for x in inbox_service.list_items()]
-    assert ids.index(b["id"]) < ids.index(a["id"])
-
-
-def test_inbox_recovers_from_corrupt_file(_inbox_sandbox):
-    # 损坏的数据文件不能让工作台起不来：备份 .bak 后空启动
-    with open(_inbox_sandbox, "w", encoding="utf-8") as f:
-        f.write("{ 这不是合法 JSON")
-    assert inbox_service.list_items() == []
-    assert inbox_service.add({"note": "灾后第一条"})["ok"] is True
-    assert os.path.isfile(_inbox_sandbox + ".bak")
-
-
-def test_inbox_write_leaves_no_tmp_file(_inbox_sandbox):
-    inbox_service.add({"note": "x"})
-    d = os.path.dirname(_inbox_sandbox)
-    assert not [f for f in os.listdir(d) if ".tmp" in f]
-
-
-def test_inbox_two_distinct_ideas_are_not_deduped(_inbox_sandbox):
-    """回归：纯想法 url/excerpt 皆空，若去重不看 note 会静默丢掉第二个想法。"""
-    inbox_service.add({"note": "想法一"})
-    inbox_service.add({"note": "想法二"})
-    notes = [x["note"] for x in inbox_service.list_items()]
-    assert sorted(notes) == ["想法一", "想法二"]
-
-
-def test_inbox_same_idea_twice_is_deduped(_inbox_sandbox):
-    inbox_service.add({"note": "手抖提交两次"})
-    r = inbox_service.add({"note": "手抖提交两次"})
-    assert r.get("deduped") is True
-    assert len(inbox_service.list_items()) == 1
-
-
-def test_inbox_concurrent_adds_lose_nothing(_inbox_sandbox):
-    """回归：ThreadingHTTPServer 下并发 add（前端 _flush 并行补推 / 扩展连点）。
-
-    加锁前的失效模式有两种，都出现过：
-      ① 两写者抢同一个 `.tmp`，后 os.replace 找不到源 → 返回"写入失败"(HTTP 400)；
-      ② 各自读到旧列表再覆写 → **静默丢条目**（更危险，用户以为存上了）。
-    """
-    import threading as _th
-
-    N = 25
-    errors = []
-
-    def worker(i):
-        r = inbox_service.add({"note": "并发第%d条" % i})
-        if not r.get("ok"):
-            errors.append(r)
-
-    ts = [_th.Thread(target=worker, args=(i,)) for i in range(N)]
-    for t in ts:
-        t.start()
-    for t in ts:
-        t.join()
-
-    assert errors == [], "并发写出现失败: %r" % (errors[:3],)
-    notes = {x["note"] for x in inbox_service.list_items()}
-    assert len(notes) == N, "并发丢条目：期望 %d 条，实到 %d" % (N, len(notes))
-    ids = [x["id"] for x in inbox_service.list_items()]
-    assert len(set(ids)) == len(ids), "并发产生了重复 id"
-
-
-def test_inbox_no_tmp_residue_after_concurrent_writes(_inbox_sandbox):
-    import threading as _th
-    ts = [_th.Thread(target=inbox_service.add, args=({"note": "t%d" % i},)) for i in range(10)]
-    for t in ts:
-        t.start()
-    for t in ts:
-        t.join()
-    d = os.path.dirname(_inbox_sandbox)
-    assert not [f for f in os.listdir(d) if ".tmp" in f], "并发写后残留 tmp 文件"
 
 
 # ---------- Hacker News 源（OpenCLI 取数层）----------
@@ -632,12 +366,6 @@ def test_sspai_build_maps_to_unified_items(monkeypatch):
     assert out["items"][0]["url"] == "https://sspai.com/post/1"
 
 
-def test_kb_module_whitelist_includes_teardown():
-    # 产品拆解沉淀线：module 与 source 均已进白名单（否则 kb.save 报错）
-    assert "产品拆解" in kb_service.MODULES
-    assert "teardown" in kb_service.SOURCES
-
-
 # ---------- X/推特取数引擎 grok.py 的纯解析（无 subprocess、无网络，见 ADR 0012） ----------
 from backend.clients import grok as grok_client
 
@@ -691,37 +419,7 @@ def test_grok_configured_gating(monkeypatch):
     monkeypatch.setattr(grok_client.wb_config, "grok_api_key", lambda: "k")
     assert grok_client.configured() is True
 
-# ---------- vault_backup（Obsidian 库自动备份） ----------
-from backend.pipeline import vault_backup  # noqa: E402
 
-
-def _git_sandbox(tmp_path):
-    """造一个最小 git 仓当假 vault（绝不碰真实 Obsidian 库）。"""
-    import subprocess
-    v = tmp_path / "vault"
-    v.mkdir()
-    for args in (["init", "-q"], ["config", "user.email", "t@t"], ["config", "user.name", "t"]):
-        subprocess.run(["git", "-C", str(v)] + args, check=True,
-                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    return v
-
-
-def test_vault_backup_commits_then_is_idempotent(tmp_path, monkeypatch):
-    v = _git_sandbox(tmp_path)
-    monkeypatch.setattr(vault_backup, "LOG", str(tmp_path / "bk.log"))
-    (v / "笔记.md").write_text("hello", encoding="utf-8")
-    assert vault_backup.backup(str(v)) == 0          # 有变更 → 提交
-    assert vault_backup.backup(str(v)) == 1          # 再跑一次 → 无变更，不空转提交
-
-
-def test_vault_backup_refuses_non_git_dir(tmp_path, monkeypatch):
-    """在可能含凭据的目录里自动 git init 是危险动作，必须拒绝而不是好心帮忙。"""
-    monkeypatch.setattr(vault_backup, "LOG", str(tmp_path / "bk.log"))
-    plain = tmp_path / "plain"
-    plain.mkdir()
-    assert vault_backup.backup(str(plain)) == 2
-    assert not (plain / ".git").exists()
-    assert vault_backup.backup(str(tmp_path / "不存在")) == 2
 
 # ---------- usage 埋点（ADR 0015：尺子本身也要经得起追问） ----------
 from backend.clients import usage as usage_service  # noqa: E402
@@ -751,7 +449,7 @@ def test_usage_drops_free_text_fields(tmp_path, monkeypatch):
                          "text": "今天心情很差，和某某吵架了", "url": "https://x.com/secret",
                          "k": "不该被记的键"})
     r = _rows(fp)[0]
-    assert set(r) == {"at", "day", "ev", "cid"}     # k 只对 recall_/kb_/distill_ 生效
+    assert set(r) == {"at", "day", "ev", "cid"}     # 不保存自由文本字段
     assert "吵架" not in json.dumps(r, ensure_ascii=False)
 
 
@@ -766,14 +464,14 @@ def test_usage_app_use_deduped_per_day_but_others_not(tmp_path, monkeypatch):
     assert evs == ["app_use:a1", "app_use:b2", "todo_add:a1", "todo_add:a1"]
 
 
-def test_usage_server_stamps_day_and_keeps_recall_key(tmp_path, monkeypatch):
-    """day 由服务端盖戳（前端时区不可信）；recall_* 才保留卡路径。"""
+def test_usage_server_stamps_day_and_drops_arbitrary_keys(tmp_path, monkeypatch):
+    """day 由服务端盖戳（前端时区不可信）；不保存自由文本路径。"""
     fp = _usage_sandbox(tmp_path, monkeypatch)
-    usage_service.track({"ev": "recall_open", "cid": "a1", "k": "蒸馏库/2026-09-01/x.md",
+    usage_service.track({"ev": "progress_open", "cid": "a1", "k": "private/path.md",
                          "day": "1999-01-01"})
     r = _rows(fp)[0]
     assert r["day"] == datetime.now().strftime("%Y-%m-%d")
-    assert r["k"] == "蒸馏库/2026-09-01/x.md"
+    assert "k" not in r
 
 
 def test_usage_read_events_filters_since_and_skips_bad_lines(tmp_path, monkeypatch):
@@ -784,31 +482,29 @@ def test_usage_read_events_filters_since_and_skips_bad_lines(tmp_path, monkeypat
     assert [e["day"] for e in usage_service.read_events("2026-09-10")] == ["2026-09-20"]
 
 
-def test_usage_report_excludes_selftest_and_ghost_cards(tmp_path, monkeypatch):
-    """真卡流量不能被自测卡和幽灵卡刷高——否则这把尺子自己就在作弊。"""
-    from backend.pipeline import usage_report
-    _usage_sandbox(tmp_path, monkeypatch)
-    deposit = tmp_path / "vault" / "沉淀"
-    (deposit / "蒸馏库").mkdir(parents=True)
-    (deposit / "蒸馏库" / "真.md").write_text("x", encoding="utf-8")
-    M = "蒸馏库"
-    rows = [{"savedAt": "2026-09-20T10:00:00", "module": M, "title": "真卡", "relPath": "蒸馏库/真.md"},
-            {"savedAt": "2026-09-20T10:00:00", "module": M, "title": "【MCP测试】自测", "relPath": "蒸馏库/真.md"},
-            {"savedAt": "2026-09-20T10:00:00", "module": M, "title": "幽灵", "relPath": "蒸馏库/没了.md"},
-            {"savedAt": "2026-09-20T10:00:00", "module": "产品拆解", "title": "拆解", "relPath": "蒸馏库/真.md"}]
-    (deposit / "_index.jsonl").write_text(
-        "\n".join(json.dumps(r, ensure_ascii=False) for r in rows), encoding="utf-8")
-    monkeypatch.setattr(usage_report.wb_config, "kb", lambda: (str(tmp_path / "vault"), str(deposit)))
-    assert usage_report._real_cards("2026-09-01") == (1, 1)     # 蒸馏库：1 张真卡 + 1 条幽灵
-    assert usage_report._real_cards("2026-09-01", module=None)[0] == 2   # 含产品拆解
-    assert usage_report._real_cards("2026-09-25") == (0, 1)     # 区间外不计入流量
-
-
 def test_usage_report_max_window_counts_days_not_events():
     from backend.pipeline import usage_report
     assert usage_report._max_window([]) == 0
     assert usage_report._max_window(["2026-09-01", "2026-09-02", "2026-09-09"]) == 2
     assert usage_report._max_window(["2026-09-0%d" % i for i in range(1, 6)]) == 5
+
+
+def test_usage_report_excludes_retired_events_without_rewriting_history(tmp_path, monkeypatch):
+    from backend.pipeline import usage_report
+    fp = _usage_sandbox(tmp_path, monkeypatch)
+    rows = [
+        {"day": "2026-09-01", "ev": "distill_save"},
+        {"day": "2026-09-01", "ev": "recall_useful"},
+        {"day": "2026-09-02", "ev": "progress_open"},
+    ]
+    fp.write_text("\n".join(json.dumps(row) for row in rows), encoding="utf-8")
+    before = fp.read_bytes()
+    monkeypatch.setattr(usage_report, "ROOT", str(tmp_path))
+    result = usage_report.metrics("2026-09-01")
+    assert result["usedDays"] == 1
+    assert result["perDay"] == {"2026-09-02": {"progress_open": 1}}
+    assert not set(result) & {"usefulCards", "inbox", "distilled", "otherDeposits", "ghosts"}
+    assert fp.read_bytes() == before
 
 def test_usage_report_sync_health_parses_real_log_marker(tmp_path, monkeypatch):
     """日志收尾行的措辞若和报表里的匹配串对不上，这个数会永远是 0 而没人发现。"""

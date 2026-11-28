@@ -34,7 +34,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DOCS = "docs"
 SPEC = "docs/文档规范.md"      # 词表唯一真源
 INDEX = "docs/README.md"       # 索引宿主（C1/C4 的被检对象）
-POINTER_ONLY = (".claude/skills/doc-filing/SKILL.md", "README.md")  # 只许留指针
+POINTER_ONLY = (".claude/skills/doc-filing/SKILL.md",
+                ".agents/skills/doc-filing/SKILL.md", "README.md")  # 只许留指针
 
 VOCAB_BEGIN = "<!-- check_docs:vocab:begin -->"
 VOCAB_END = "<!-- check_docs:vocab:end -->"

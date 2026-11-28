@@ -1,0 +1,7 @@
+{
+  "version": 2,
+  "profile": ".private/browser/edge",
+  "allowed_origins": ["http://127.0.0.1:8899"],
+  "start_urls": {"desktop": "http://127.0.0.1:8899/index.html"},
+  "port_strategy": "dynamic"
+}

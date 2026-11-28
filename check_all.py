@@ -80,7 +80,8 @@ GATES = [
      [sys.executable, "-m", "pytest", "-q"],
      lambda: _has_module("pytest"), True),
     ("tsc", "前端类型契约（state.js / net.js + data.json 的 WBData）",
-     ["npx", "-y", "-p", "typescript@latest", "tsc", "--noEmit", "-p", "jsconfig.json"],
+     [shutil.which("npx.cmd" if os.name == "nt" else "npx") or "npx",
+      "-y", "-p", "typescript@latest", "tsc", "--noEmit", "-p", "jsconfig.json"],
      lambda: shutil.which("npx") is not None, True),
 ]
 
@@ -107,7 +108,9 @@ def run_gate(key, desc, cmd, probe, verbose):
         return SKIPPED, 0, 0.0
     t0 = time.time()
     try:
-        p = subprocess.run(cmd, cwd=HERE, capture_output=True, text=True)
+        gate_env = dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8")
+        p = subprocess.run(cmd, cwd=HERE, capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", env=gate_env)
     except OSError as e:
         print("  ! 无法执行：%s" % e)
         return SKIPPED, 0, time.time() - t0

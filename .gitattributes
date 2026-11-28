@@ -1,0 +1,3 @@
+# Codex POSIX launchers and copied skill scripts must survive Windows checkouts.
+.codex/hooks/*.sh text eol=lf
+.agents/skills/**/*.sh text eol=lf

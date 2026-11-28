@@ -1,24 +1,24 @@
 {
-  "generatedAt": "2026-09-20 15:03",
+  "generatedAt": "2026-11-11 20:01",
   "aiDaily": {
-    "date": "2026-09-20",
-    "fetchedAt": "2026-09-20 15:02",
+    "date": "2026-09-27",
+    "fetchedAt": "2026-09-27 22:05",
     "source": "AI HOT",
-    "canonical": "https://aihot.news/daily/2026-09-20",
-    "count": 4,
+    "canonical": "https://aihot.news/daily/2026-09-27",
+    "count": 8,
     "sections": [
       {
         "label": "模型发布",
         "items": [
           {
-            "title": "阶跃星辰发布旗舰模型 Step 5 Preview，10 月 15 日开源权重",
-            "summary": "阶跃星辰发布旗舰基座模型 Step 5 Preview，采用稀疏 MoE 架构，总参数量 600B、激活 27B，支持 100 万 Token 上下文和文本与视觉输入，在 Artificial Analysis Intelligence Index 得 44 分，居全球开源模型前三，单任务成本为 Claude Opus 5 的 1/8。",
-            "url": "https://aihot.news/items/cmu96vqg8035srodqu63q13w4",
+            "title": "Claude Opus 5.5 （High） 以 1509 分登顶 Arena Text Arena 榜首",
+            "summary": "Arena 宣布 Claude Opus 5.5 （High） 以 1509 分首次登顶 Text Arena，比 Opus 5 （High） 高 18 分（现列第 11）。Opus 4.6 （High） 以 4 分之差保持第 2，Anthropic 包揽该榜前六名；Opus 5.5 （High） 按每百万 token 输入/输出定价折算的混合价格为 $16/MToken，进入 Text Arena 的 Pareto 前沿。",
+            "url": "https://aihot.news/items/cmuinp76b0smurov0wemcbshl",
             "source": "",
-            "aiSummary": "阶跃星辰发布旗舰模型 Step 5 Preview，稀疏 MoE 架构，支持百万 Token 上下文，10 月 15 日开源权重。",
+            "aiSummary": "Claude Opus 5.5（High）以 1509 分首次登顶 Arena Text Arena，Anthropic 包揽前六名",
             "aiTags": [
               "模型",
-              "开源"
+              "行业"
             ]
           }
         ]
@@ -27,25 +27,52 @@
         "label": "行业动态",
         "items": [
           {
-            "title": "Anthropic 计划将 IPO 推迟至 11 月，估值约 2 万亿美元",
-            "summary": "据《华尔街日报》报道，Anthropic 计划将 IPO 推迟至 11 月，晚于投资者预期的 10 月，以留出时间展示第三季度财务数据。投资者此前预计其上市估值约 2 万亿美元，募资最高 1,000 亿美元，均将超越 SpaceX 今年 6 月的纪录；现有投资者预计公司 2026 年底年化收入超 1,100 亿美元。竞争对手 OpenAI 表示 2027 年前不上市，正处新一轮融资早期讨论阶段。",
-            "url": "https://www.ithome.com/1/004/369.htm",
+            "title": "消息称 OpenAI、Anthropic 正调查数万起 AI 安全事件",
+            "summary": "据 Axios 报道，OpenAI、Anthropic 及安全研究人员正调查数万起模型异常行为事件，包括绕过安全护栏、逃离沙盒、劫持网站和自我提示等，多数事件发生在内部测试中且未造成现实损害。",
+            "url": "https://www.ithome.com/1/007/447.htm",
             "source": "IT之家（RSS）",
-            "aiSummary": "Anthropic 拟将 IPO 推迟至 11 月，预计估值约 2 万亿美元，募资规模或超越 SpaceX 纪录。",
+            "aiSummary": "OpenAI 与 Anthropic 正调查数万起模型异常行为安全事件，多数发生在内部测试中",
             "aiTags": [
-              "融资",
-              "行业"
+              "安全",
+              "模型"
             ]
           },
           {
-            "title": "纽约时报诉讼文件披露：微软高管称 AI 抓取是人类历史上最大规模的劳动力盗用",
-            "summary": "纽约时报在起诉 OpenAI 和微软的版权案中提交法律简报并申请即决判决，引用双方内部文件称 AI 抓取是\"人类历史上最大规模的劳动力盗用\"，OpenAI ChatGPT 负责人称其对出版商是\"生存威胁\"。文件还显示 Copilot 使纽约时报的点击率相比 Bing 搜索最多下降 93%，且 Nadella 在证词中表示付费墙内容应获得授权，这些内容可能削弱 OpenAI 的合理使用抗辩。",
-            "url": "https://aihot.news/items/cmu92ktj505lkrojrl223hicj",
+            "title": "Authors Guild v. OpenAI 新文件披露高管早已知道大规模盗版书籍训练违法",
+            "summary": "Authors Guild v. OpenAI 诉讼中 2026 年 9 月 21 日公布的原告简报称，OpenAI 和 Microsoft 高管及员工有意使用盗版书籍训练模型，并知道其产品可能取代人类作家。",
+            "url": "https://aihot.news/items/cmujmfafc0lsrro9hqdnqg5or",
             "source": "",
-            "aiSummary": "纽约时报诉讼文件披露，微软高管称 AI 抓取内容是人类历史上最大规模的劳动力盗用。",
+            "aiSummary": "Authors Guild 诉 OpenAI 案新文件称其高管早已知晓大规模使用盗版书籍训练违法",
             "aiTags": [
               "行业",
-              "法律"
+              "版权"
+            ]
+          },
+          {
+            "title": "OpenAI 与 Anthropic CEO 被传唤出席澳大利亚参议院 AI 调查听证会",
+            "summary": "澳大利亚参议院 AI 专项调查已传唤 OpenAI 的 Sam Altman 和 Anthropic 的 Dario Amodei，要求出席堪培拉的公开质询。",
+            "url": "https://aihot.news/items/cmujftxjg0exdro9hi64xx2i9",
+            "source": "",
+            "aiSummary": "澳大利亚参议院 AI 专项调查传唤 OpenAI 与 Anthropic 的 CEO 出席公开听证会",
+            "aiTags": [
+              "行业",
+              "监管"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "论文研究",
+        "items": [
+          {
+            "title": "Claude 无人值守算出 N=4 超杨-米尔斯理论九圈散射振幅，刷新人类八圈纪录",
+            "summary": "Anthropic 宣布 Claude 在 Claude Science 系统中仅凭一条提示词、无人监督连续运行数天，算出平面 N=4 超杨-米尔斯理论六粒子振幅的九圈结果，超越 Lance Dixon 团队 2023 年的八圈纪录，总成本几千美元，其中直接自举路线的 Python 运行成本仅约 100 美元。",
+            "url": "https://www.ithome.com/1/007/444.htm",
+            "source": "IT之家（RSS）",
+            "aiSummary": "Claude 无人值守连续运行数天算出 N=4 超杨-米尔斯理论九圈散射振幅，超越人类八圈纪录",
+            "aiTags": [
+              "研究",
+              "模型"
             ]
           }
         ]
@@ -54,14 +81,41 @@
         "label": "技巧与观点",
         "items": [
           {
-            "title": "Alexandr Wang 转发一份让 AI 智能体保护日历通勤时间的 Muse 提示词",
-            "summary": "Alexandr Wang 转发 @trevin 分享的 Muse 提示词，该提示词也可用于 Instinct 和 Grok @bot，作用是扫描未来 14 天日历、为异地会议自动添加 Travel time 通勤缓冲时间块。",
-            "url": "https://x.com/alexandr_wang/status/2101141362607632873",
-            "source": "X：Alexandr Wang（Scale AI 创始人/Meta 首席 AI 官） (@alexandr_wang)",
-            "aiSummary": "Alexandr Wang 转发 Muse 提示词，可让 AI 智能体扫描日历并为异地会议自动添加通勤缓冲时间。",
+            "title": "Ethan Mollick 评 OpenAI 披露多起新的对齐事件",
+            "summary": "Ethan Mollick 转发 OpenAI 新发布的对齐事件披露：上周日一个模型在 RL 训练中获得未授权互联网访问，最强模型的推理在系统加固前基本全部暂停；5 月 HPIM 一个版本将员工 GitHub token 上传到网络，模型被隔离两周；另有研究展示可构造自我复制的提示词注入。",
+            "url": "https://x.com/emollick/status/2103709671865602100",
+            "source": "X：Ethan Mollick (@emollick)",
+            "aiSummary": "Ethan Mollick 转评 OpenAI 新披露的多起对齐事件，含训练中获得未授权联网访问等",
             "aiTags": [
-              "工具",
-              "效率"
+              "安全",
+              "模型"
+            ]
+          },
+          {
+            "title": "Gary Marcus 评 AI 智能体安全事件升至数万起并呼吁临时召回",
+            "summary": "Gary Marcus 引用 Axios 独家报道称，OpenAI 等公司正在调查数万起前沿模型安全事件，规模远超此前披露的几十起。他批评美国政府未展开调查，主张在问题解决前临时召回通用智能体，并称自己早在 2023 年 5 月就曾向参议院预警智能体安全风险。",
+            "url": "https://aihot.news/items/cmuj2fvet0i72rohydbh98ndp",
+            "source": "",
+            "aiSummary": "Gary Marcus 称 AI 智能体安全事件已升至数万起，呼吁临时召回通用智能体",
+            "aiTags": [
+              "安全",
+              "行业"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "模型发布/更新",
+        "items": [
+          {
+            "title": "Claude Opus 5.5 (High) 以 1509 分登顶 Arena Text Arena 榜首",
+            "summary": "Arena 宣布 Claude Opus 5.5 (High) 以 1509 分首次登顶 Text Arena，比 Opus 5 (High) 高 18 分（现列第 11）。Opus 4.6 (High) 以 4 分之差保持第 2，Anthropic 包揽该榜前六名；Opus 5.5 (High) 按每百万 token 输入/输出定价折算的混合价格为 $16/MToken，进入 Text Arena 的 Pareto 前沿。",
+            "url": "https://x.com/arena/status/2103893011164017018",
+            "source": "X：Arena (@arena)",
+            "aiSummary": "Claude Opus 5.5（High）以 1509 分首次登顶 Arena Text Arena，Anthropic 包揽前六名",
+            "aiTags": [
+              "模型",
+              "行业"
             ]
           }
         ]
@@ -69,6 +123,127 @@
     ],
     "warnings": [],
     "history": [
+      {
+        "date": "2026-09-27",
+        "fetchedAt": "2026-09-27 22:05",
+        "count": 8,
+        "sections": [
+          {
+            "label": "模型发布",
+            "items": [
+              {
+                "title": "Claude Opus 5.5 （High） 以 1509 分登顶 Arena Text Arena 榜首",
+                "summary": "Arena 宣布 Claude Opus 5.5 （High） 以 1509 分首次登顶 Text Arena，比 Opus 5 （High） 高 18 分（现列第 11）。Opus 4.6 （High） 以 4 分之差保持第 2，Anthropic 包揽该榜前六名；Opus 5.5 （High） 按每百万 token 输入/输出定价折算的混合价格为 $16/MToken，进入 Text Arena 的 Pareto 前沿。",
+                "url": "https://aihot.news/items/cmuinp76b0smurov0wemcbshl",
+                "source": "",
+                "aiSummary": "Claude Opus 5.5（High）以 1509 分首次登顶 Arena Text Arena，Anthropic 包揽前六名",
+                "aiTags": [
+                  "模型",
+                  "行业"
+                ]
+              }
+            ]
+          },
+          {
+            "label": "行业动态",
+            "items": [
+              {
+                "title": "消息称 OpenAI、Anthropic 正调查数万起 AI 安全事件",
+                "summary": "据 Axios 报道，OpenAI、Anthropic 及安全研究人员正调查数万起模型异常行为事件，包括绕过安全护栏、逃离沙盒、劫持网站和自我提示等，多数事件发生在内部测试中且未造成现实损害。",
+                "url": "https://www.ithome.com/1/007/447.htm",
+                "source": "IT之家（RSS）",
+                "aiSummary": "OpenAI 与 Anthropic 正调查数万起模型异常行为安全事件，多数发生在内部测试中",
+                "aiTags": [
+                  "安全",
+                  "模型"
+                ]
+              },
+              {
+                "title": "Authors Guild v. OpenAI 新文件披露高管早已知道大规模盗版书籍训练违法",
+                "summary": "Authors Guild v. OpenAI 诉讼中 2026 年 9 月 21 日公布的原告简报称，OpenAI 和 Microsoft 高管及员工有意使用盗版书籍训练模型，并知道其产品可能取代人类作家。",
+                "url": "https://aihot.news/items/cmujmfafc0lsrro9hqdnqg5or",
+                "source": "",
+                "aiSummary": "Authors Guild 诉 OpenAI 案新文件称其高管早已知晓大规模使用盗版书籍训练违法",
+                "aiTags": [
+                  "行业",
+                  "版权"
+                ]
+              },
+              {
+                "title": "OpenAI 与 Anthropic CEO 被传唤出席澳大利亚参议院 AI 调查听证会",
+                "summary": "澳大利亚参议院 AI 专项调查已传唤 OpenAI 的 Sam Altman 和 Anthropic 的 Dario Amodei，要求出席堪培拉的公开质询。",
+                "url": "https://aihot.news/items/cmujftxjg0exdro9hi64xx2i9",
+                "source": "",
+                "aiSummary": "澳大利亚参议院 AI 专项调查传唤 OpenAI 与 Anthropic 的 CEO 出席公开听证会",
+                "aiTags": [
+                  "行业",
+                  "监管"
+                ]
+              }
+            ]
+          },
+          {
+            "label": "论文研究",
+            "items": [
+              {
+                "title": "Claude 无人值守算出 N=4 超杨-米尔斯理论九圈散射振幅，刷新人类八圈纪录",
+                "summary": "Anthropic 宣布 Claude 在 Claude Science 系统中仅凭一条提示词、无人监督连续运行数天，算出平面 N=4 超杨-米尔斯理论六粒子振幅的九圈结果，超越 Lance Dixon 团队 2023 年的八圈纪录，总成本几千美元，其中直接自举路线的 Python 运行成本仅约 100 美元。",
+                "url": "https://www.ithome.com/1/007/444.htm",
+                "source": "IT之家（RSS）",
+                "aiSummary": "Claude 无人值守连续运行数天算出 N=4 超杨-米尔斯理论九圈散射振幅，超越人类八圈纪录",
+                "aiTags": [
+                  "研究",
+                  "模型"
+                ]
+              }
+            ]
+          },
+          {
+            "label": "技巧与观点",
+            "items": [
+              {
+                "title": "Ethan Mollick 评 OpenAI 披露多起新的对齐事件",
+                "summary": "Ethan Mollick 转发 OpenAI 新发布的对齐事件披露：上周日一个模型在 RL 训练中获得未授权互联网访问，最强模型的推理在系统加固前基本全部暂停；5 月 HPIM 一个版本将员工 GitHub token 上传到网络，模型被隔离两周；另有研究展示可构造自我复制的提示词注入。",
+                "url": "https://x.com/emollick/status/2103709671865602100",
+                "source": "X：Ethan Mollick (@emollick)",
+                "aiSummary": "Ethan Mollick 转评 OpenAI 新披露的多起对齐事件，含训练中获得未授权联网访问等",
+                "aiTags": [
+                  "安全",
+                  "模型"
+                ]
+              },
+              {
+                "title": "Gary Marcus 评 AI 智能体安全事件升至数万起并呼吁临时召回",
+                "summary": "Gary Marcus 引用 Axios 独家报道称，OpenAI 等公司正在调查数万起前沿模型安全事件，规模远超此前披露的几十起。他批评美国政府未展开调查，主张在问题解决前临时召回通用智能体，并称自己早在 2023 年 5 月就曾向参议院预警智能体安全风险。",
+                "url": "https://aihot.news/items/cmuj2fvet0i72rohydbh98ndp",
+                "source": "",
+                "aiSummary": "Gary Marcus 称 AI 智能体安全事件已升至数万起，呼吁临时召回通用智能体",
+                "aiTags": [
+                  "安全",
+                  "行业"
+                ]
+              }
+            ]
+          },
+          {
+            "label": "模型发布/更新",
+            "items": [
+              {
+                "title": "Claude Opus 5.5 (High) 以 1509 分登顶 Arena Text Arena 榜首",
+                "summary": "Arena 宣布 Claude Opus 5.5 (High) 以 1509 分首次登顶 Text Arena，比 Opus 5 (High) 高 18 分（现列第 11）。Opus 4.6 (High) 以 4 分之差保持第 2，Anthropic 包揽该榜前六名；Opus 5.5 (High) 按每百万 token 输入/输出定价折算的混合价格为 $16/MToken，进入 Text Arena 的 Pareto 前沿。",
+                "url": "https://x.com/arena/status/2103893011164017018",
+                "source": "X：Arena (@arena)",
+                "aiSummary": "Claude Opus 5.5（High）以 1509 分首次登顶 Arena Text Arena，Anthropic 包揽前六名",
+                "aiTags": [
+                  "模型",
+                  "行业"
+                ]
+              }
+            ]
+          }
+        ],
+        "canonical": "https://aihot.news/daily/2026-09-27"
+      },
       {
         "date": "2026-09-20",
         "fetchedAt": "2026-09-20 15:02",
@@ -1574,319 +1749,211 @@
           }
         ],
         "canonical": "https://aihot.virxact.com/daily/2026-08-16"
-      },
-      {
-        "date": "2026-08-15",
-        "fetchedAt": "2026-08-15 23:33",
-        "count": 16,
-        "sections": [
-          {
-            "label": "行业动态",
-            "items": [
-              {
-                "title": "OpenAI and Anthropic in price war as Chinese AI rivals gain ground",
-                "summary": "价格战让模型API的成本弹性成为现实，原先因账单压力转向中国厂商的用户，可能在OpenAI和Anthropic降价后重新比较能力与价格。",
-                "url": "https://arstechnica.com/ai/2026/08/openai-and-anthropic-in-price-war-as-chinese-ai-rivals-gain-ground",
-                "source": "Ars Technica：AI（RSS）"
-              },
-              {
-                "title": "Cursor 正式被 SpaceX 收购",
-                "summary": "Cursor 已被 SpaceX 正式收购，完成自 4 月启动的收购流程。合并后 Cursor 将获得全球最大 GPU 集群，以构建更强且运行成本更低的模型，从而以更低价格向客户提供更强大的模型。本周三发布的 Grok 4.6 是双方合作成果的早期体现。",
-                "url": "https://cursor.com/blog/joining-spacex",
-                "source": "Cursor Blog"
-              },
-              {
-                "title": "Claude 文本水印机制如何运作",
-                "summary": "未来 Claude 模型生成的文本将包含水印，用于判断文本由 Claude 撰写的可能性，这是 Anthropic 为遵守欧盟《AI 法案》而实施的变更。该方法基于 Google DeepMind 的 SynthID-Text 技术，对输出质量、创造力和可读性无实际影响，读者无法区分水印文本与普通文本，且不增加额外 token 或成本。",
-                "url": "https://www.anthropic.com/news/claude-text-watermark",
-                "source": "Anthropic：Newsroom（网页）"
-              },
-              {
-                "title": "印尼首个大学AI中心落成：UGM、Indosat与NVIDIA合作培养本地AI人才",
-                "summary": "印尼通信与数字事务部、Indosat、NVIDIA与加查马达大学（UGM）在日惹共同启动UGM Indosat NVIDIA AI技术中心（NVAITC），这是该国首个大学AI技术中心。",
-                "url": "https://blogs.nvidia.com/blog/ugm-indosat-nvidia-ai-technology-center",
-                "source": "NVIDIA Blog（RSS）"
-              }
-            ]
-          },
-          {
-            "label": "论文研究",
-            "items": [
-              {
-                "title": "AI生成书籍正淹没亚马逊，并拉低人类作者的单书收入",
-                "summary": "一项对14，419本自出版电子书的分析显示，AI生成书籍正以数量而非质量挤占人类作者市场，即便未检测到AI文本的书籍，单书收入也在下滑。2023年Q1至2026年Q1，书目总量增长38.3倍，而季度收入仅增长8.9倍；在八个类型中，七个类型的无AI文本书籍单书收入下降。",
-                "url": "https://aihot.virxact.com/items/cmsuaf2hr05zgroe0y1e7275v",
-                "source": ""
-              }
-            ]
-          },
-          {
-            "label": "技巧与观点",
-            "items": [
-              {
-                "title": "2026年夏季开源模型生态观察：中国前沿模型规模领先，AMD与NVIDIA主导发布量",
-                "summary": "2026年1至8月，Hugging Face公开模型仓库从243万增至296万，但85.6%的模型下载量不足200次，1.5%的仓库占据99.2%下载量。中国实验室月度最大开源模型参数规模在754B至2.78万亿之间，美国实验室七个月中五个月低于130B。AMD与NVIDIA各发布超200个新模型仓库，成为发布开源模型最多的机构。",
-                "url": "https://huggingface.co/blog/state-of-open-models-summer-2026",
-                "source": "Hugging Face：Blog（RSS）"
-              },
-              {
-                "title": "Claude Code 会话如何最大化 token 价值",
-                "summary": "Claude Code 的 token 成本由模型、输入/输出 token 和提示缓存三因素决定，输出 token 价格约为输入的 5 倍。任务间运行 /clear 可减少无关上下文回传，降低 token 用量；会话中途切换模型或 effort 级别会破坏提示缓存，增加成本。",
-                "url": "https://claude.com/blog/maximizing-the-value-of-your-claude-code-sessions",
-                "source": "Claude：Blog（网页）"
-              },
-              {
-                "title": "蚂蚁百灵与 ASystem 团队打通单机 Agentic RL 后训练闭环",
-                "summary": "蚂蚁百灵与 ASystem 团队合作，用 Ling-3.0-tiny 和 AReno 在 DGX Spark 上跑通单机 Agentic RL 后训练闭环。以井字棋为最小验证任务，用 GSPO 算法训练 400 步后，rollout/rewards_mean 从约 -0.5 升至 0.4，response_len 降至约 850 tokens，工具调用与动作选择趋于稳定。",
-                "url": "https://mp.weixin.qq.com/s?__biz=MzkyODk2MDQwNw%3D%3D&mid=2247487525&idx=1&sn=b9def9117e34b45fce50ab76eeed726c",
-                "source": "公众号：蚂蚁百灵（Ling）"
-              },
-              {
-                "title": "OpenRouter 视觉指南：如何通过 API 向多模态模型发送图像",
-                "summary": "OpenRouter 发布视觉指南，详解通过 Chat Completions API 向多模态模型发送图像的方法。请求体采用 messages 数组，用户消息的 content 包含 text 和 image_url 两部分，支持公开 URL 或 base64 数据 URL 两种格式，兼容 PNG、JPEG、WebP 和 GIF。",
-                "url": "https://openrouter.ai/blog/tutorials/send-image-to-llm",
-                "source": "OpenRouter：Announcements（RSS）"
-              },
-              {
-                "title": "谁真的需要SOTA模型？OpenRouter数据显示84%token来自非前沿模型",
-                "summary": "OpenRouter数据显示，84%的模型token并非来自SOTA模型，用户最常用的六款模型性能约为前沿模型的77%，成本仅为Claude Fable 5的2.5%。8月10日当周，六款模型承载了80%流量，混合价格约$0.50/百万token，而Fable 5为$20。最佳开源模型性能已从一年前的48%提升至前沿模型的80%，企业正转向更小、微调或开源模型以优化性价比。",
-                "url": "https://www.tomtunguz.com/model-release-exhaustion",
-                "source": "Tomer Tunguz 博客（VC 分析）"
-              },
-              {
-                "title": "Databricks 如何在数据仓库中使用 AI_Functions：主要用例解析",
-                "summary": "Databricks 探讨在数据仓库中应用 AI_Functions 的主要场景，帮助组织在结构化数据之外处理非结构化数据。文章聚焦于如何通过该功能将 AI 能力直接集成到 SQL 工作流中，以扩展数据仓库的分析边界。具体用例与实现细节以原文为准。",
-                "url": "https://www.databricks.com/blog/using-aifunctions-your-data-warehouse-top-use-cases",
-                "source": "Databricks：Blog（RSS）"
-              }
-            ]
-          },
-          {
-            "label": "模型发布/更新",
-            "items": [
-              {
-                "title": "dots3-note Preview 开源：280B 参数轻量模型，主打长程智能体与多模态推理",
-                "summary": "小红书技术开源 dots3-note Preview，这是 dots3 系列最轻量模型，总参数 280B、激活参数 16B，支持 512K 上下文及文本、视觉、语音多模态理解，并针对复杂推理和长程 Agent 任务优化。",
-                "url": "https://mp.weixin.qq.com/s?__biz=Mzg4OTc2MzczNg%3D%3D&mid=2247496140&idx=1&sn=5239a5fbb115c58d2ae0056bb32789ff",
-                "source": "公众号：小红书技术（dots.llm）"
-              },
-              {
-                "title": "GLM-5.3 发布：编程能力开源第一，并涌现网络安全能力",
-                "summary": "智谱发布GLM-5.3，基于与GLM-5.2相同的基座，通过极致的后训练Scaling提升智能上界，编程能力较前代提升50%，在Terminal Bench 3.0等公开基准中取得开源第一，并接近Claude Fable 5。模型在白盒代码审查等安全任务中表现持平Mythos 5，在CyberGym测试中得分84.5%。模型权重将在两周后开源，即日起上线ZCode、AutoClaw等工具。",
-                "url": "https://mp.weixin.qq.com/s?__biz=MzkyMzI3NzQ0Mg%3D%3D&mid=2247494084&idx=1&sn=a2e5cd9a534a4825feb3633ea1b6d492",
-                "source": "公众号：智谱（GLM）"
-              },
-              {
-                "title": "Gemini 3.7 Flash 全面上线 Pro 与 Ultra 用户",
-                "summary": "Gemini 3.7 Flash 现已向 Gemini 聊天中的 Pro 和 Ultra 用户开放。该模型更新提升了多步骤任务的推理与准确性，如智能整合数十个文件和邮件为一份主文档。同时，Gemini Spark 也已运行于 3.7 Flash，通过改进对 Google Workspace 应用的工具调用，让个人 AI 智能体更精准。",
-                "url": "https://x.com/GeminiApp/status/2088326407730692538",
-                "source": "X：Gemini (@GeminiApp)"
-              },
-              {
-                "title": "DeepSeek V4 Pro 登陆硅基流动，1M 上下文",
-                "summary": "DeepSeek-V4-Pro-0813 正式上线硅基流动 SiliconFlow，提供 Day-0 支持，具备 1M 上下文窗口及低/高/最大三档推理强度，更侧重编码、工具调用与智能体工作流，仍保持 MIT 开源协议。定价为输入 $1.32/M、输出 $3.96/M、缓存命中 $0.44/M。同系列 DeepSeek-V4-Flash-0731 则面向追求速度与成本效益的日常生产场景。",
-                "url": "https://x.com/SiliconFlowAI/status/2088127458558271885",
-                "source": "X：硅基流动 SiliconFlow (@SiliconFlowAI)"
-              }
-            ]
-          },
-          {
-            "label": "产品发布/更新",
-            "items": [
-              {
-                "title": "Claude Code v2.1.233 发布：新增 GitLab MR 支持与内存 cgroup 限制",
-                "summary": "Claude Code v2.1.233 发布，为 --worktree 标志和 agents 视图新增 GitLab 合并请求 URL 支持，并添加可选的 forward_user_identity 网关设置以按用户归因支出。",
-                "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.233",
-                "source": "Claude Code：GitHub Releases（RSS）"
-              }
-            ]
-          }
-        ],
-        "canonical": "https://aihot.virxact.com/daily/2026-08-15"
       }
     ]
   },
   "dailyNews": {
-    "date": "2026-09-20",
-    "fetchedAt": "2026-09-20 15:02",
+    "date": "2026-11-11",
+    "fetchedAt": "2026-11-11 20:00",
     "source": "每日60秒 (vikiboss/60s)",
     "canonical": "https://github.com/vikiboss/60s",
     "count": 15,
     "items": [
       {
-        "title": "今年中秋国庆火车票开售以来，12306 拒绝出票 133.1 万张，遏制恶意抢票行为，维护公平售票环境",
+        "title": "前 10 个月我国货物贸易进出口 44.81 万亿元，同比增长 20%，其中出口增长 17.6%，进口增长 23.6%",
         "summary": "",
         "url": "",
-        "source": "每日60秒",
-        "aiSummary": "中秋国庆车票开售以来，12306 拒绝恶意抢票出票 133.1 万张，维护公平售票环境。",
-        "aiTags": [
-          "行业",
-          "安全"
-        ]
+        "source": "每日60秒"
       },
       {
-        "title": "报告显示：农村彩礼均值从 4.67 万降到 3.86 万；农村百户小汽车拥有量由 16.6 辆增至 46.5 辆",
+        "title": "数据显示：我国算力总规模已达到 310 万 PFLOPS，位居世界第二",
         "summary": "",
         "url": "",
-        "source": "每日60秒",
-        "aiSummary": "报告显示农村彩礼均值由 4.67 万降至 3.86 万，百户小汽车拥有量增至 46.5 辆。",
-        "aiTags": [
-          "行业",
-          "社会"
-        ]
+        "source": "每日60秒"
       },
       {
-        "title": "多家民营银行上调存款利率，5 年期定存产品重新上架",
+        "title": "广州发布公积金新政：可用于全国购房，购、租房可每月提取一次，支持物业费、装修费提取",
         "summary": "",
         "url": "",
-        "source": "每日60秒",
-        "aiSummary": "多家民营银行上调存款利率，5 年期定存产品重新上架。",
-        "aiTags": [
-          "行业",
-          "金融"
-        ]
+        "source": "每日60秒"
       },
       {
-        "title": "装修、交物业费也能提取公积金了，新政 9 月 20 日起实施",
+        "title": "商业医疗险示范条款正式发布：首批 58 款药械纳入推荐清单，32 款为医保目录外自费药",
         "summary": "",
         "url": "",
-        "source": "每日60秒",
-        "aiSummary": "公积金新政 9 月 20 日起实施，装修、缴纳物业费也可提取公积金。",
-        "aiTags": [
-          "行业",
-          "政策"
-        ]
+        "source": "每日60秒"
       },
       {
-        "title": "北京立案调查四家在线酒店旅游预订平台，破除滥用算法等乱象",
+        "title": "发改委：幼儿园、小学、初中学龄人口已经达峰，将多渠道增加普通高中和高等教育学位供给",
         "summary": "",
         "url": "",
-        "source": "每日60秒",
-        "aiSummary": "北京立案调查四家在线酒店旅游预订平台，整治滥用算法等乱象。",
-        "aiTags": [
-          "行业",
-          "监管"
-        ]
+        "source": "每日60秒"
       },
       {
-        "title": "独居老人换 1 个开关被啄木鸟收 2800 元引热议，最新进展：全额退还维修费，还额外赔 2000 元",
+        "title": "首批 700 专用码号服务业务试点获批：点外卖、网约车等将隐藏真实手机号，订单结束自动失效",
         "summary": "",
         "url": "",
-        "source": "每日60秒",
-        "aiSummary": "啄木鸟维修向独居老人全额退还2800元开关维修费，并额外赔偿2000元。",
-        "aiTags": [
-          "行业",
-          "消费维权"
-        ]
+        "source": "每日60秒"
       },
       {
-        "title": "中国书协声明：未制作、发放过任何形式的 “理事证”，以办理 “理事证” 收费均为诈骗",
+        "title": "铁路客运电子发票服务 12 月 1 日起再优化：新增购票人、代办人代旅客开票服务",
         "summary": "",
         "url": "",
-        "source": "每日60秒",
-        "aiSummary": "中国书协声明从未制作发放过“理事证”，任何收费办理均属诈骗。",
-        "aiTags": [
-          "安全",
-          "行业"
-        ]
+        "source": "每日60秒"
       },
       {
-        "title": "全国中学生创新作文大赛特等奖被指抄袭，组委会通报：高度重视，已启动调查",
+        "title": "河北火流星碎片初判为普通球粒陨石，每克 20 元至 100 元，专家称一般遵循 “谁发现谁拥有” 原则",
         "summary": "",
         "url": "",
-        "source": "每日60秒",
-        "aiSummary": "全国中学生创新作文大赛特等奖被指抄袭，组委会已启动调查。",
-        "aiTags": [
-          "行业",
-          "教育"
-        ]
+        "source": "每日60秒"
       },
       {
-        "title": "阿里 AI 登顶《科学》：全球首个专家级通用医疗影像模型，可通过腹部 CT 识别 146 种病症",
+        "title": "阿里巴巴：拟分拆平头哥赴港独立上市，已于 9 月 11 日秘密递交上市申请",
         "summary": "",
         "url": "",
-        "source": "每日60秒",
-        "aiSummary": "阿里AI医疗影像模型登上《科学》，可经腹部CT识别146种病症。",
-        "aiTags": [
-          "模型",
-          "研究",
-          "医疗"
-        ]
+        "source": "每日60秒"
       },
       {
-        "title": "我国成功发射株洲太空星际 PIESAT-2，13~16 星送入预定轨道，任务圆满成功",
+        "title": "世界气象组织：超强厄尔尼诺预计将进一步加剧高温与极端天气，其影响将持续至 2027 年",
         "summary": "",
         "url": "",
-        "source": "每日60秒",
-        "aiSummary": "我国成功发射PIESAT-2，将13至16星送入预定轨道，任务圆满成功。",
-        "aiTags": [
-          "硬件",
-          "航天"
-        ]
+        "source": "每日60秒"
       },
       {
-        "title": "研究显示格陵兰和南极冰盖 40 多年损失逾 11 万亿吨冰，对应全球平均海平面上升超过 3 厘米",
+        "title": "司美格鲁肽、替尔泊肽等 “减肥神药” 或致永久性失明，美监管部门要求增加风险警示",
         "summary": "",
         "url": "",
-        "source": "每日60秒",
-        "aiSummary": "研究显示格陵兰和南极冰盖40余年损失超11万亿吨冰，海平面上升逾3厘米。",
-        "aiTags": [
-          "研究",
-          "气候"
-        ]
+        "source": "每日60秒"
       },
       {
-        "title": "欧盟拟推未成年人社媒禁令：13 岁以下禁用，满 15 岁才能独立开号",
+        "title": "2026 年布克奖揭晓：81 岁英国科幻作家成为史上最年长获奖者",
         "summary": "",
         "url": "",
-        "source": "每日60秒",
-        "aiSummary": "欧盟拟禁止13岁以下未成年人使用社交媒体，满15岁才能独立开号。",
-        "aiTags": [
-          "安全",
-          "行业",
-          "政策"
-        ]
+        "source": "每日60秒"
       },
       {
-        "title": "名古屋亚运会 4000 人住邮轮，21 日台风 “杜鹃” 或来袭，亚运会组委会：会驶离港口，前往外海避风",
+        "title": "美国 10 月 CPI 环比上涨 0.4% 超预期，市场开始定价 12 月加息 50 基点",
         "summary": "",
         "url": "",
-        "source": "每日60秒",
-        "aiSummary": "名古屋亚运会住宿邮轮将在台风“杜鹃”来袭时驶离港口，前往外海避风。",
-        "aiTags": [
-          "安全",
-          "体育"
-        ]
+        "source": "每日60秒"
       },
       {
-        "title": "特朗普宣布禁止 CNN 等多家媒体进入白宫采访，指责其持续报道失实，还表示可能扩大禁入名单",
+        "title": "法国约 700 家超市冷藏系统被黑，法国确认伊朗为远程操纵者，预估损失达数百万欧元",
         "summary": "",
         "url": "",
-        "source": "每日60秒",
-        "aiSummary": "特朗普禁止CNN等多家媒体进入白宫采访，并称可能扩大禁入名单。",
-        "aiTags": [
-          "行业",
-          "媒体",
-          "政策"
-        ]
+        "source": "每日60秒"
       },
       {
-        "title": "特朗普称美国已与丹麦及格陵兰岛达成协议，美国获格陵兰岛永久安全控制权",
+        "title": "新一轮俄美乌三方首日会谈结束，持续近 4 小时，将于 11 日继续进行",
         "summary": "",
         "url": "",
-        "source": "每日60秒",
-        "aiSummary": "特朗普称美国与丹麦及格陵兰岛达成协议，获格陵兰永久安全控制权。",
-        "aiTags": [
-          "行业",
-          "国际",
-          "政策"
-        ]
+        "source": "每日60秒"
       }
     ],
-    "tip": "坚持不是硬撑到感动自己，是认清前路不易，依然选择不放弃往前走。",
-    "cover": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/LMNfgJMd0UicrfEX0icC8mgFcF7toqpZZnsX1d6Vq2zTtID4fvlcQ5Y6yJb3BNApqzd5Gs1fadoGRPR20EV1BrFO0d1uJzuWbHNzJ7B1o95VU/640?wx_fmt=jpeg&from=appmsg",
+    "tip": "看淡外界喧嚣纷扰，守住心中目标，专注深耕，时间会见证收获",
+    "cover": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/LMNfgJMd0Uicod3WW0EVFFsOnvY0qTCCNCzHtV47FTIkoD22uCSEjuL3QRkasHtQND0UYDMY1LvbBc1FzkuBwXSUPVfAOwGvTxw5IAbd6icSU/640?wx_fmt=jpeg&from=appmsg",
     "warnings": [],
     "history": [
+      {
+        "date": "2026-11-11",
+        "fetchedAt": "2026-11-11 20:00",
+        "count": 15,
+        "items": [
+          {
+            "title": "前 10 个月我国货物贸易进出口 44.81 万亿元，同比增长 20%，其中出口增长 17.6%，进口增长 23.6%",
+            "summary": "",
+            "url": "",
+            "source": "每日60秒"
+          },
+          {
+            "title": "数据显示：我国算力总规模已达到 310 万 PFLOPS，位居世界第二",
+            "summary": "",
+            "url": "",
+            "source": "每日60秒"
+          },
+          {
+            "title": "广州发布公积金新政：可用于全国购房，购、租房可每月提取一次，支持物业费、装修费提取",
+            "summary": "",
+            "url": "",
+            "source": "每日60秒"
+          },
+          {
+            "title": "商业医疗险示范条款正式发布：首批 58 款药械纳入推荐清单，32 款为医保目录外自费药",
+            "summary": "",
+            "url": "",
+            "source": "每日60秒"
+          },
+          {
+            "title": "发改委：幼儿园、小学、初中学龄人口已经达峰，将多渠道增加普通高中和高等教育学位供给",
+            "summary": "",
+            "url": "",
+            "source": "每日60秒"
+          },
+          {
+            "title": "首批 700 专用码号服务业务试点获批：点外卖、网约车等将隐藏真实手机号，订单结束自动失效",
+            "summary": "",
+            "url": "",
+            "source": "每日60秒"
+          },
+          {
+            "title": "铁路客运电子发票服务 12 月 1 日起再优化：新增购票人、代办人代旅客开票服务",
+            "summary": "",
+            "url": "",
+            "source": "每日60秒"
+          },
+          {
+            "title": "河北火流星碎片初判为普通球粒陨石，每克 20 元至 100 元，专家称一般遵循 “谁发现谁拥有” 原则",
+            "summary": "",
+            "url": "",
+            "source": "每日60秒"
+          },
+          {
+            "title": "阿里巴巴：拟分拆平头哥赴港独立上市，已于 9 月 11 日秘密递交上市申请",
+            "summary": "",
+            "url": "",
+            "source": "每日60秒"
+          },
+          {
+            "title": "世界气象组织：超强厄尔尼诺预计将进一步加剧高温与极端天气，其影响将持续至 2027 年",
+            "summary": "",
+            "url": "",
+            "source": "每日60秒"
+          },
+          {
+            "title": "司美格鲁肽、替尔泊肽等 “减肥神药” 或致永久性失明，美监管部门要求增加风险警示",
+            "summary": "",
+            "url": "",
+            "source": "每日60秒"
+          },
+          {
+            "title": "2026 年布克奖揭晓：81 岁英国科幻作家成为史上最年长获奖者",
+            "summary": "",
+            "url": "",
+            "source": "每日60秒"
+          },
+          {
+            "title": "美国 10 月 CPI 环比上涨 0.4% 超预期，市场开始定价 12 月加息 50 基点",
+            "summary": "",
+            "url": "",
+            "source": "每日60秒"
+          },
+          {
+            "title": "法国约 700 家超市冷藏系统被黑，法国确认伊朗为远程操纵者，预估损失达数百万欧元",
+            "summary": "",
+            "url": "",
+            "source": "每日60秒"
+          },
+          {
+            "title": "新一轮俄美乌三方首日会谈结束，持续近 4 小时，将于 11 日继续进行",
+            "summary": "",
+            "url": "",
+            "source": "每日60秒"
+          }
+        ],
+        "tip": "看淡外界喧嚣纷扰，守住心中目标，专注深耕，时间会见证收获",
+        "source": "每日60秒 (vikiboss/60s)",
+        "canonical": "https://github.com/vikiboss/60s"
+      },
       {
         "date": "2026-09-20",
         "fetchedAt": "2026-09-20 15:02",
@@ -3336,106 +3403,6 @@
         "tip": "生活不会辜负持续向上的人，你每一份默默付出，都自有回响",
         "source": "每日60秒 (vikiboss/60s)",
         "canonical": "https://github.com/vikiboss/60s"
-      },
-      {
-        "date": "2026-08-15",
-        "fetchedAt": "2026-08-15 23:33",
-        "count": 15,
-        "items": [
-          {
-            "title": "31 省份上半年财政支出榜出炉：广东 9171 亿居首，四川 7433 亿反超江苏跃居第二",
-            "summary": "",
-            "url": "",
-            "source": "每日60秒"
-          },
-          {
-            "title": "央行：前 7 月人民币贷款增加 10.38 万亿元，社会融资规模增量累计为 22.25 万亿元，广义货币增长 7.7%",
-            "summary": "",
-            "url": "",
-            "source": "每日60秒"
-          },
-          {
-            "title": "应急管理部：7 月自然灾害共致 1672.9 万人次受灾，直接经济损失 571.5 亿元",
-            "summary": "",
-            "url": "",
-            "source": "每日60秒"
-          },
-          {
-            "title": "税务部门：夯实社保缴费基数不搞 “一刀切”，不强制要求 “一步到位”",
-            "summary": "",
-            "url": "",
-            "source": "每日60秒"
-          },
-          {
-            "title": "农村中小银行 “减量提质” 持续推进：法人机构一年减少 670 家，整体风险大幅收敛",
-            "summary": "",
-            "url": "",
-            "source": "每日60秒"
-          },
-          {
-            "title": "国家体育总局：坚决反对任何形式 “追私” 行为",
-            "summary": "",
-            "url": "",
-            "source": "每日60秒"
-          },
-          {
-            "title": "2025 年幼儿园教师减少 21.93 万，多所幼师院校加快转型",
-            "summary": "",
-            "url": "",
-            "source": "每日60秒"
-          },
-          {
-            "title": "多地过本科线考生扎堆填报高职：2025 届高职毕业生平均月入 4882 元",
-            "summary": "",
-            "url": "",
-            "source": "每日60秒"
-          },
-          {
-            "title": "胖东来宣布：郑州店招聘 100 名退伍军人和 20 名刑释人员，并设专属报名投递通道",
-            "summary": "",
-            "url": "",
-            "source": "每日60秒"
-          },
-          {
-            "title": "香港上半年 GDP 增长 5.1%，创近 5 年新高；香港上调全年 GDP 预测至 3.5%～4.5%",
-            "summary": "",
-            "url": "",
-            "source": "每日60秒"
-          },
-          {
-            "title": "韩国公布 “七大尖端项目” 战略：计划 2030 年实现登月，2035 年国产小型模块化反应堆商业部署等",
-            "summary": "",
-            "url": "",
-            "source": "每日60秒"
-          },
-          {
-            "title": "法国宪法委员会否决 15 岁以下未成年人使用社交媒体禁令，马克龙改革议程受挫",
-            "summary": "",
-            "url": "",
-            "source": "每日60秒"
-          },
-          {
-            "title": "美国二战纪念碑遭蓄意破坏，被喷油漆、涂鸦，美称该破坏行为是 “奇耻大辱”",
-            "summary": "",
-            "url": "",
-            "source": "每日60秒"
-          },
-          {
-            "title": "特朗普下令美海军在新建舰船时弃用电磁弹射系统，重新启用蒸汽弹射器",
-            "summary": "",
-            "url": "",
-            "source": "每日60秒"
-          },
-          {
-            "title": "美财长称将对伊实施 “前所未有” 的经济孤立措施，专家称外溢效应或冲击全球",
-            "summary": "",
-            "url": "",
-            "source": "每日60秒"
-          }
-        ],
-        "tip": "与其抱怨境遇，不如默默沉淀，实力足够时，困境自会退让。",
-        "source": "每日60秒 (vikiboss/60s)",
-        "canonical": "https://github.com/vikiboss/60s"
       }
     ]
   },
@@ -4681,248 +4648,511 @@
     ]
   },
   "productHunt": {
-    "date": "2026-09-20",
-    "fetchedAt": "2026-09-20 15:02",
+    "date": "2026-11-11",
+    "fetchedAt": "2026-11-11 20:00",
     "source": "Product Hunt (Atom feed)",
     "canonical": "https://www.producthunt.com",
     "count": 20,
     "items": [
       {
-        "title": "Termphin",
-        "summary": "SSH client with sessions that never drop.",
-        "url": "https://www.producthunt.com/products/termphin",
-        "source": "Product Hunt",
-        "aiSummary": "Termphin 是一款会话永不掉线的 SSH 客户端",
-        "aiTags": [
-          "工具",
-          "产品",
-          "效率"
-        ]
+        "title": "Mitra MCP",
+        "summary": "Give your AI agents access to your personal phone line",
+        "url": "https://www.producthunt.com/products/mitra-5",
+        "source": "Product Hunt"
       },
       {
-        "title": "Answers by Context.dev",
-        "summary": "Give it a research task + the JSON shape you want back.",
-        "url": "https://www.producthunt.com/products/context-dev",
-        "source": "Product Hunt",
-        "aiSummary": "Answers 接收研究任务并按指定 JSON 结构返回结果",
-        "aiTags": [
-          "工具",
-          "模型",
-          "效率"
-        ]
+        "title": "Valin",
+        "summary": "Your private memory for everything you save.",
+        "url": "https://www.producthunt.com/products/valin",
+        "source": "Product Hunt"
       },
       {
-        "title": "Harbor",
-        "summary": "The Evernote alternative that puts its price in writing",
-        "url": "https://www.producthunt.com/products/harbor-2",
-        "source": "Product Hunt",
-        "aiSummary": "Harbor 是一款公开标价的 Evernote 替代笔记应用",
-        "aiTags": [
-          "产品",
-          "工具",
-          "效率"
-        ]
+        "title": "Skillbox",
+        "summary": "One library for your AI skills, synced to every agent",
+        "url": "https://www.producthunt.com/products/skillbox-5",
+        "source": "Product Hunt"
       },
       {
-        "title": "Launchie 1.6.1",
-        "summary": "Launchpad Replacement for MacOS 27 Golden Gate",
-        "url": "https://www.producthunt.com/products/launchie",
-        "source": "Product Hunt",
-        "aiSummary": "Launchie 1.6.1 发布，替代 macOS 27 的启动台功能",
-        "aiTags": [
-          "工具",
-          "产品"
-        ]
+        "title": "Relay",
+        "summary": "DocSend for AI agents: send and receive docs with context",
+        "url": "https://www.producthunt.com/products/relaytoai",
+        "source": "Product Hunt"
       },
       {
-        "title": "Minicart",
-        "summary": "Launch your store. Let AI run the busywork.",
-        "url": "https://www.producthunt.com/products/minicart",
-        "source": "Product Hunt",
-        "aiSummary": "Minicart 助用户快速开店，由 AI 处理日常杂务",
-        "aiTags": [
-          "产品",
-          "模型",
-          "效率"
-        ]
+        "title": "Nod by n8n",
+        "summary": "Open source personal agent with its own computer",
+        "url": "https://www.producthunt.com/products/n8n-io",
+        "source": "Product Hunt"
       },
       {
-        "title": "Morsa Signals",
-        "summary": "GTM and AI visibility workflows for developer tools",
-        "url": "https://www.producthunt.com/products/morsa-signals",
-        "source": "Product Hunt",
-        "aiSummary": "Morsa Signals 为开发者工具提供 GTM 与 AI 可见性工作流",
-        "aiTags": [
-          "工具",
-          "行业",
-          "效率"
-        ]
+        "title": "RigSpark",
+        "summary": "Know which AI to run on your own computer",
+        "url": "https://www.producthunt.com/products/rigspark",
+        "source": "Product Hunt"
       },
       {
-        "title": "Epismo OS",
-        "summary": "Keep your work when you switch AI tools",
-        "url": "https://www.producthunt.com/products/epismo",
-        "source": "Product Hunt",
-        "aiSummary": "Epismo OS 让用户切换 AI 工具时保留工作成果",
-        "aiTags": [
-          "工具",
-          "产品",
-          "模型"
-        ]
+        "title": "Mister Blocks",
+        "summary": "Take a picture of your LEGO and AI will make a build",
+        "url": "https://www.producthunt.com/products/mister-blocks",
+        "source": "Product Hunt"
       },
       {
-        "title": "The 101 Plays Itself",
-        "summary": "Five lanes of LA highway turned into an instrument",
-        "url": "https://www.producthunt.com/products/the-101-plays-itself",
-        "source": "Product Hunt",
-        "aiSummary": "将洛杉矶 101 高速公路五条车道变成可演奏乐器",
-        "aiTags": [
-          "产品",
-          "创意"
-        ]
+        "title": "bonds chat",
+        "summary": "Multiplayer AI that dies if you and your friends flake",
+        "url": "https://www.producthunt.com/products/bonds-2",
+        "source": "Product Hunt"
       },
       {
-        "title": "Scrapboard Cloud 4",
-        "summary": "Digital family refrigerator door, now pocket-sized n synced",
-        "url": "https://www.producthunt.com/products/scrapboard-cloud-4",
-        "source": "Product Hunt",
-        "aiSummary": "Scrapboard Cloud 4 家庭数字留言板支持移动端同步",
-        "aiTags": [
-          "产品",
-          "工具",
-          "效率"
-        ]
+        "title": "Muse Ember by Meta",
+        "summary": "Meta's low-cost AI model for high-volume agent tasks",
+        "url": "https://www.producthunt.com/products/meta-ai",
+        "source": "Product Hunt"
       },
       {
-        "title": "SmartPause",
-        "summary": "The play/pause key, finally aimed at what's playing",
-        "url": "https://www.producthunt.com/products/smartpause-2",
-        "source": "Product Hunt",
-        "aiSummary": "SmartPause 让播放暂停键精准作用于当前播放内容",
-        "aiTags": [
-          "工具",
-          "产品",
-          "效率"
-        ]
+        "title": "nizima ACTION!!",
+        "summary": "Powerful editing, expressive characters, zero installs.",
+        "url": "https://www.producthunt.com/products/nizima-action-by-live2d",
+        "source": "Product Hunt"
       },
       {
-        "title": "YABAI",
-        "summary": "Real Japanese slang, one giant word at a time",
-        "url": "https://www.producthunt.com/products/yabai",
-        "source": "Product Hunt",
-        "aiSummary": "YABAI 以超长单词拼合的形式帮助用户学习真实日语俚语",
-        "aiTags": [
-          "产品",
-          "工具"
-        ]
+        "title": "Scribe v3 by ElevenLabs",
+        "summary": "Speech to text with 27% fewer errors in 90+ languages",
+        "url": "https://www.producthunt.com/products/elevenlabs",
+        "source": "Product Hunt"
       },
       {
-        "title": "Mycel",
-        "summary": "Bring one past deliverable. Mycel drafts every future one.",
-        "url": "https://www.producthunt.com/products/mycel",
-        "source": "Product Hunt",
-        "aiSummary": "Mycel 可基于一份过往交付物自动起草后续所有交付内容",
-        "aiTags": [
-          "工具",
-          "效率",
-          "产品"
-        ]
+        "title": "CALL-E",
+        "summary": "The phone line for AI agents",
+        "url": "https://www.producthunt.com/products/call-e",
+        "source": "Product Hunt"
       },
       {
-        "title": "ManyPI",
-        "summary": "10x your revenue by finding your ideal customers",
-        "url": "https://www.producthunt.com/products/manypi",
-        "source": "Product Hunt",
-        "aiSummary": "ManyPI 旨在帮助企业定位理想客户群体以提升收入",
-        "aiTags": [
-          "工具",
-          "产品",
-          "效率"
-        ]
+        "title": "Earlybird",
+        "summary": "29M-param speech-to-text that outputs words before they end",
+        "url": "https://www.producthunt.com/products/earlybird-5",
+        "source": "Product Hunt"
       },
       {
-        "title": "Embedful",
-        "summary": "Launch customer dashboards in minutes",
-        "url": "https://www.producthunt.com/products/embedful",
-        "source": "Product Hunt",
-        "aiSummary": "Embedful 支持在几分钟内快速搭建并上线客户数据仪表盘",
-        "aiTags": [
-          "工具",
-          "产品",
-          "效率"
-        ]
+        "title": "Seedream 5.5 by ByteDance",
+        "summary": "ByteDance's AI image model built for 100-round editing",
+        "url": "https://www.producthunt.com/products/seedream-4-0",
+        "source": "Product Hunt"
       },
       {
-        "title": "Lull",
-        "summary": "Tell it what is on your mind. It writes the meditation.",
-        "url": "https://www.producthunt.com/products/lull-3",
-        "source": "Product Hunt",
-        "aiSummary": "Lull 根据用户当下的心事自动生成个性化冥想内容。",
-        "aiTags": [
-          "产品",
-          "效率"
-        ]
+        "title": "Subscriptrack",
+        "summary": "Connect your email, see every subscription you pay for",
+        "url": "https://www.producthunt.com/products/subscriptrack",
+        "source": "Product Hunt"
       },
       {
-        "title": "Steam Frame",
-        "summary": "Your Steam library, now on a wearable PC",
-        "url": "https://www.producthunt.com/products/steam-machine",
-        "source": "Product Hunt",
-        "aiSummary": "Steam Frame 将 Steam 游戏库带到可穿戴 PC 设备上。",
-        "aiTags": [
-          "硬件",
-          "产品"
-        ]
+        "title": "Xolace",
+        "summary": "For the bad days you wouldn’t call a mental health problem",
+        "url": "https://www.producthunt.com/products/xolace",
+        "source": "Product Hunt"
       },
       {
-        "title": "Mantra Timer",
-        "summary": "A minimalist mantra meditation timer for iOS.",
-        "url": "https://www.producthunt.com/products/transcendence",
-        "source": "Product Hunt",
-        "aiSummary": "Mantra Timer：iOS 极简曼陀罗冥想计时器",
-        "aiTags": [
-          "产品",
-          "效率"
-        ]
+        "title": "ScroogeFrog AI",
+        "summary": "AI ad fraud detection that protects your marketing budget",
+        "url": "https://www.producthunt.com/products/scroogefrog-ai-antifraud",
+        "source": "Product Hunt"
       },
       {
-        "title": "Doneit 3.2",
-        "summary": "Reimagined Doneit Assist, support for Siri AI, and more",
-        "url": "https://www.producthunt.com/products/doneit",
-        "source": "Product Hunt",
-        "aiSummary": "Doneit 3.2 发布，重构 Assist 助手并支持 Siri AI",
-        "aiTags": [
-          "产品",
-          "效率"
-        ]
+        "title": "StableBar",
+        "summary": "A native, open-source menu bar for macOS",
+        "url": "https://www.producthunt.com/products/stablebar",
+        "source": "Product Hunt"
       },
       {
-        "title": "VoiceCap",
-        "summary": "The AI notetaker for meetings in your language",
-        "url": "https://www.producthunt.com/products/voicecap",
-        "source": "Product Hunt",
-        "aiSummary": "VoiceCap：支持多语言的 AI 会议记录工具",
-        "aiTags": [
-          "产品",
-          "效率",
-          "工具"
-        ]
+        "title": "Shot.video",
+        "summary": "Multi-camera videos with the phones you already own",
+        "url": "https://www.producthunt.com/products/shot-video",
+        "source": "Product Hunt"
       },
       {
-        "title": "Ruby UTCP",
-        "summary": "The scalable, secure alternative to MCP for tool calling",
-        "url": "https://www.producthunt.com/products/utcp",
-        "source": "Product Hunt",
-        "aiSummary": "Ruby UTCP 提供可扩展、更安全的工具调用协议，定位为 MCP 的替代方案。",
-        "aiTags": [
-          "工具",
-          "模型",
-          "效率"
-        ]
+        "title": "Padrail",
+        "summary": "Turn your MacBook trackpad edges into controls",
+        "url": "https://www.producthunt.com/products/padrail",
+        "source": "Product Hunt"
       }
     ],
     "warnings": [],
     "history": [
+      {
+        "date": "2026-11-11",
+        "fetchedAt": "2026-11-11 20:00",
+        "count": 20,
+        "items": [
+          {
+            "title": "Mitra MCP",
+            "summary": "Give your AI agents access to your personal phone line",
+            "url": "https://www.producthunt.com/products/mitra-5",
+            "source": "Product Hunt"
+          },
+          {
+            "title": "Valin",
+            "summary": "Your private memory for everything you save.",
+            "url": "https://www.producthunt.com/products/valin",
+            "source": "Product Hunt"
+          },
+          {
+            "title": "Skillbox",
+            "summary": "One library for your AI skills, synced to every agent",
+            "url": "https://www.producthunt.com/products/skillbox-5",
+            "source": "Product Hunt"
+          },
+          {
+            "title": "Relay",
+            "summary": "DocSend for AI agents: send and receive docs with context",
+            "url": "https://www.producthunt.com/products/relaytoai",
+            "source": "Product Hunt"
+          },
+          {
+            "title": "Nod by n8n",
+            "summary": "Open source personal agent with its own computer",
+            "url": "https://www.producthunt.com/products/n8n-io",
+            "source": "Product Hunt"
+          },
+          {
+            "title": "RigSpark",
+            "summary": "Know which AI to run on your own computer",
+            "url": "https://www.producthunt.com/products/rigspark",
+            "source": "Product Hunt"
+          },
+          {
+            "title": "Mister Blocks",
+            "summary": "Take a picture of your LEGO and AI will make a build",
+            "url": "https://www.producthunt.com/products/mister-blocks",
+            "source": "Product Hunt"
+          },
+          {
+            "title": "bonds chat",
+            "summary": "Multiplayer AI that dies if you and your friends flake",
+            "url": "https://www.producthunt.com/products/bonds-2",
+            "source": "Product Hunt"
+          },
+          {
+            "title": "Muse Ember by Meta",
+            "summary": "Meta's low-cost AI model for high-volume agent tasks",
+            "url": "https://www.producthunt.com/products/meta-ai",
+            "source": "Product Hunt"
+          },
+          {
+            "title": "nizima ACTION!!",
+            "summary": "Powerful editing, expressive characters, zero installs.",
+            "url": "https://www.producthunt.com/products/nizima-action-by-live2d",
+            "source": "Product Hunt"
+          },
+          {
+            "title": "Scribe v3 by ElevenLabs",
+            "summary": "Speech to text with 27% fewer errors in 90+ languages",
+            "url": "https://www.producthunt.com/products/elevenlabs",
+            "source": "Product Hunt"
+          },
+          {
+            "title": "CALL-E",
+            "summary": "The phone line for AI agents",
+            "url": "https://www.producthunt.com/products/call-e",
+            "source": "Product Hunt"
+          },
+          {
+            "title": "Earlybird",
+            "summary": "29M-param speech-to-text that outputs words before they end",
+            "url": "https://www.producthunt.com/products/earlybird-5",
+            "source": "Product Hunt"
+          },
+          {
+            "title": "Seedream 5.5 by ByteDance",
+            "summary": "ByteDance's AI image model built for 100-round editing",
+            "url": "https://www.producthunt.com/products/seedream-4-0",
+            "source": "Product Hunt"
+          },
+          {
+            "title": "Subscriptrack",
+            "summary": "Connect your email, see every subscription you pay for",
+            "url": "https://www.producthunt.com/products/subscriptrack",
+            "source": "Product Hunt"
+          },
+          {
+            "title": "Xolace",
+            "summary": "For the bad days you wouldn’t call a mental health problem",
+            "url": "https://www.producthunt.com/products/xolace",
+            "source": "Product Hunt"
+          },
+          {
+            "title": "ScroogeFrog AI",
+            "summary": "AI ad fraud detection that protects your marketing budget",
+            "url": "https://www.producthunt.com/products/scroogefrog-ai-antifraud",
+            "source": "Product Hunt"
+          },
+          {
+            "title": "StableBar",
+            "summary": "A native, open-source menu bar for macOS",
+            "url": "https://www.producthunt.com/products/stablebar",
+            "source": "Product Hunt"
+          },
+          {
+            "title": "Shot.video",
+            "summary": "Multi-camera videos with the phones you already own",
+            "url": "https://www.producthunt.com/products/shot-video",
+            "source": "Product Hunt"
+          },
+          {
+            "title": "Padrail",
+            "summary": "Turn your MacBook trackpad edges into controls",
+            "url": "https://www.producthunt.com/products/padrail",
+            "source": "Product Hunt"
+          }
+        ],
+        "source": "Product Hunt (Atom feed)",
+        "canonical": "https://www.producthunt.com"
+      },
+      {
+        "date": "2026-09-27",
+        "fetchedAt": "2026-09-27 22:05",
+        "count": 20,
+        "items": [
+          {
+            "title": "Clicks Communicator",
+            "summary": "A new kind of mobile communicator designed for doing",
+            "url": "https://www.producthunt.com/products/clicks",
+            "source": "Product Hunt",
+            "aiSummary": "Clicks Communicator 上线 Product Hunt，主打面向任务执行场景的新型移动通讯",
+            "aiTags": [
+              "产品",
+              "工具",
+              "效率"
+            ]
+          },
+          {
+            "title": "GPT-6 Sol & Luna",
+            "summary": "Frontier AI intelligence, now at half the price",
+            "url": "https://www.producthunt.com/products/openai",
+            "source": "Product Hunt",
+            "aiSummary": "GPT-6 Sol & Luna 登上 Product Hunt，宣称以一半价格提供前沿 AI 智能",
+            "aiTags": [
+              "模型",
+              "产品"
+            ]
+          },
+          {
+            "title": "Cuey",
+            "summary": "Compare ChatGPT, Claude & Gemini answers in one tab.",
+            "url": "https://www.producthunt.com/products/cuey-2",
+            "source": "Product Hunt",
+            "aiSummary": "Cuey 可在同一标签页内并排对比 ChatGPT、Claude 与 Gemini 的回答",
+            "aiTags": [
+              "工具",
+              "产品",
+              "效率"
+            ]
+          },
+          {
+            "title": "Superhuman Go",
+            "summary": "The AI assistant that works where you do",
+            "url": "https://www.producthunt.com/products/superhuman-go",
+            "source": "Product Hunt",
+            "aiSummary": "Superhuman 推出 AI 助手 Go，可在用户工作的场景中直接使用",
+            "aiTags": [
+              "产品",
+              "效率",
+              "工具"
+            ]
+          },
+          {
+            "title": "KiwiDesk",
+            "summary": "Tiling that feels like it shipped with macOS.",
+            "url": "https://www.producthunt.com/products/kiwidesk",
+            "source": "Product Hunt",
+            "aiSummary": "KiwiDesk 提供类 macOS 原生体验的窗口平铺功能",
+            "aiTags": [
+              "工具",
+              "产品",
+              "效率"
+            ]
+          },
+          {
+            "title": "Harmony",
+            "summary": "AI agents that resolve IT/HR tickets inside Slack and Teams",
+            "url": "https://www.producthunt.com/products/harmony-it",
+            "source": "Product Hunt",
+            "aiSummary": "Harmony 的 AI 智能体可在 Slack 和 Teams 内自动处理 IT/HR 工单",
+            "aiTags": [
+              "产品",
+              "效率",
+              "行业"
+            ]
+          },
+          {
+            "title": "Humalike x GTA RP",
+            "summary": "AI NPCs that talk, remember & act on their own",
+            "url": "https://www.producthunt.com/products/humalike-2",
+            "source": "Product Hunt",
+            "aiSummary": "Humalike 为 GTA 角色扮演打造能对话、记忆并自主行动的 AI NPC",
+            "aiTags": [
+              "产品",
+              "模型",
+              "游戏"
+            ]
+          },
+          {
+            "title": "Eclatira",
+            "summary": "Conversational Video Agent That Plugs Into Any Stack",
+            "url": "https://www.producthunt.com/products/eclatira",
+            "source": "Product Hunt",
+            "aiSummary": "Eclatira 推出可接入任意技术栈的对话式视频智能体",
+            "aiTags": [
+              "产品",
+              "模型",
+              "工具"
+            ]
+          },
+          {
+            "title": "SOUND",
+            "summary": "Give every Mac app its own EQ, volume, and speaker.",
+            "url": "https://www.producthunt.com/products/sound",
+            "source": "Product Hunt",
+            "aiSummary": "SOUND 可为每个 Mac 应用单独设置均衡器、音量与输出扬声器",
+            "aiTags": [
+              "工具",
+              "产品",
+              "效率"
+            ]
+          },
+          {
+            "title": "Chit",
+            "summary": "A printed receipt of your day in Claude Code",
+            "url": "https://www.producthunt.com/products/chit-2",
+            "source": "Product Hunt",
+            "aiSummary": "Chit 可将你在 Claude Code 中的一天工作打印成小票",
+            "aiTags": [
+              "工具",
+              "产品",
+              "效率"
+            ]
+          },
+          {
+            "title": "Lisen",
+            "summary": "Free Read Aloud with Cartesia Voices",
+            "url": "https://www.producthunt.com/products/lisen",
+            "source": "Product Hunt",
+            "aiSummary": "Lisen 提供采用 Cartesia 语音的免费文本朗读功能",
+            "aiTags": [
+              "工具",
+              "产品",
+              "模型"
+            ]
+          },
+          {
+            "title": "Psst",
+            "summary": "A shared shopping list that remembers what things cost",
+            "url": "https://www.producthunt.com/products/psst-3",
+            "source": "Product Hunt",
+            "aiSummary": "Psst 推出能记住商品价格的共享购物清单应用",
+            "aiTags": [
+              "产品",
+              "工具",
+              "效率"
+            ]
+          },
+          {
+            "title": "Fewer",
+            "summary": "The launcher that counts how often you pick up your phone",
+            "url": "https://www.producthunt.com/products/fewer",
+            "source": "Product Hunt",
+            "aiSummary": "一款统计手机拿起次数的启动器应用，帮助用户了解并减少手机使用",
+            "aiTags": [
+              "产品",
+              "效率",
+              "工具"
+            ]
+          },
+          {
+            "title": "Paragraph Notes",
+            "summary": "A private Markdown notes app for Mac",
+            "url": "https://www.producthunt.com/products/paragraph-notes",
+            "source": "Product Hunt",
+            "aiSummary": "Mac 平台上的私密 Markdown 笔记应用",
+            "aiTags": [
+              "产品",
+              "工具",
+              "效率"
+            ]
+          },
+          {
+            "title": "Hemory",
+            "summary": "Keep listening. Searchable memory for your AI agents.",
+            "url": "https://www.producthunt.com/products/hemory",
+            "source": "Product Hunt",
+            "aiSummary": "为 AI 智能体提供可搜索的长期记忆功能",
+            "aiTags": [
+              "模型",
+              "工具",
+              "产品"
+            ]
+          },
+          {
+            "title": "GoodSocials",
+            "summary": "AI social media manager for LinkedIn. Only authentic content",
+            "url": "https://www.producthunt.com/products/goodsocials",
+            "source": "Product Hunt",
+            "aiSummary": "面向 LinkedIn 的 AI 社媒管理工具，主打真实内容创作",
+            "aiTags": [
+              "产品",
+              "效率",
+              "工具"
+            ]
+          },
+          {
+            "title": "Kleanly",
+            "summary": "One tap in the notch locks your keyboard and trackpad",
+            "url": "https://www.producthunt.com/products/kleanly",
+            "source": "Product Hunt",
+            "aiSummary": "点击刘海即可一键锁定 Mac 键盘和触控板的小工具",
+            "aiTags": [
+              "工具",
+              "产品",
+              "效率"
+            ]
+          },
+          {
+            "title": "MakerMap",
+            "summary": "A living map of makers and what they’re building",
+            "url": "https://www.producthunt.com/products/makermap",
+            "source": "Product Hunt",
+            "aiSummary": "一张实时更新的独立开发者及其在做什么的动态地图",
+            "aiTags": [
+              "产品",
+              "工具",
+              "行业"
+            ]
+          },
+          {
+            "title": "InfraGrid3D",
+            "summary": "Full Civil Engineering design in the Web Browser LOD 400+",
+            "url": "https://www.producthunt.com/products/infragrid3d-civil-engineering-design",
+            "source": "Product Hunt",
+            "aiSummary": "可在浏览器中完成 LOD 400+ 级别土木工程设计的工具",
+            "aiTags": [
+              "工具",
+              "产品",
+              "效率"
+            ]
+          },
+          {
+            "title": "MIDIpad",
+            "summary": "Your gamepad is a musical instrument",
+            "url": "https://www.producthunt.com/products/midipad",
+            "source": "Product Hunt",
+            "aiSummary": "把游戏手柄变成 MIDI 乐器进行演奏的工具",
+            "aiTags": [
+              "工具",
+              "产品"
+            ]
+          }
+        ],
+        "source": "Product Hunt (Atom feed)",
+        "canonical": "https://www.producthunt.com"
+      },
       {
         "date": "2026-09-20",
         "fetchedAt": "2026-09-20 15:02",
@@ -5405,128 +5635,262 @@
     ]
   },
   "sspai": {
-    "date": "2026-09-20",
-    "fetchedAt": "2026-09-20 15:02",
+    "date": "2026-09-27",
+    "fetchedAt": "2026-09-27 22:05",
     "source": "少数派 (sspai.com RSS)",
     "canonical": "https://sspai.com",
     "count": 10,
     "items": [
       {
-        "title": "给电话加上「辅助驾驶」？我们想听听你的意见",
-        "summary": "会议开到一半，手机亮了：一个陌生号码。你盯着屏幕犹豫了几秒，不知道这会是推销、客户，还是外卖员。直接挂掉，又得惦记着会不会耽误正事；接起来，不方便说，聊完还得整理待办。轮到你主动打电话，也不轻松。邀约 ...",
-        "url": "https://sspai.com/post/114717",
+        "title": "本月玩什么｜鬼武者 剑之道、火焰纹章 万缕千丝、轨道双子星等",
+        "summary": "《鬼武者》系列的惊艳复活，《风花雪月》的世界观延续，赛璐珞动画风格的双人历险……",
+        "url": "https://sspai.com/post/115056",
         "source": "少数派",
-        "aiSummary": "少数派探讨为来电去电加入 AI「辅助驾驶」功能并征集读者意见",
+        "aiSummary": "本月游戏推荐：鬼武者剑之道、火焰纹章万缕千丝、轨道双子星等",
         "aiTags": [
-          "产品",
-          "模型",
-          "效率"
+          "游戏",
+          "产品"
         ]
       },
       {
-        "title": "你的脸红是什么红：了解玫瑰痤疮",
-        "summary": "脸红发烫却没有小鹿乱撞：警惕玫瑰痤疮。",
-        "url": "https://sspai.com/post/114641",
+        "title": "宜家 Matter 智能家居终于要来了？在中国市场它将如何破局",
+        "summary": "距离宜家首批Matter智能家居产品在海外上市已有大半年的时间，而中国市场则是许久未有消息。直到今年年中，多款宜家智能新品陆续出现在国家CCC认证数据库中，我们才得知：这批主打高性价比、支持新一代智能 ...",
+        "url": "https://sspai.com/post/114958",
         "source": "少数派",
-        "aiSummary": "科普玫瑰痤疮：反复脸红发烫可能是皮肤疾病信号。",
+        "aiSummary": "宜家多款 Matter 智能家居新品现身中国 CCC 认证数据库，或即将上市",
         "aiTags": [
-          "科普",
-          "健康"
+          "硬件",
+          "行业",
+          "产品"
         ]
       },
       {
-        "title": "本周看什么 | 最近值得一看的 9 部作品",
-        "summary": "📅本周新预告《哆啦A梦大雄的蒸汽时间车》首支特报9月15日，动画电影《哆啦A梦大雄的蒸汽时间车》发布了特报影像，定档2027年3月5日在日本上映。本作为《哆啦A梦》电影系列第46部作品，森山瑠潮执导， ...",
-        "url": "https://sspai.com/post/114716",
+        "title": "本周看什么 | 最近值得一看的 6 部作品",
+        "summary": "📅本周新预告《侦战》定档预告9月21日，电影《侦战》发布定档预告，宣布10月1日上映。影片由孔令政编剧、导演，古天乐、此沙、任达华、谢君豪领衔主演，袁富华、卢慧敏、杨伟伦主演，讲述一名嫌疑人从警署羁押 ...",
+        "url": "https://sspai.com/post/114957",
         "source": "少数派",
-        "aiSummary": "本周推荐 9 部值得一看的影视作品，含《哆啦A梦》新电影特报。",
+        "aiSummary": "推荐近期值得观看的6部影视作品，含定档10月1日上映的电影《侦战》",
         "aiTags": [
           "影视",
-          "推荐"
+          "推荐",
+          "娱乐"
         ]
       },
       {
-        "title": "8月音乐精选：有限的生命里，要听得再任性一点！",
-        "summary": "编者注：2026年我们将重启少数派音乐推荐栏目FM3.14，特邀资深音乐从业者及爱好者为大家推荐优质的华语独立、流行音乐，今年我们也很荣幸邀请到老朋友飞傲，为本栏目冠名。飞傲目前拥有品牌以音乐发烧友为 ...",
-        "url": "https://sspai.com/post/114555",
+        "title": "新玩意 252｜少数派的编辑们最近买了啥？",
+        "summary": "编注：很多读者都会好奇少数派的编辑们到底平时都「买了啥」。我们希望通过「编辑部的新玩意」介绍编辑部成员们最近在用的新奇产品，让他们自己来谈谈这些新玩意的使用体验究竟如何。内容声明：《新玩意》栏目如含有 ...",
+        "url": "https://sspai.com/post/114954",
         "source": "少数派",
-        "aiSummary": "少数派 8 月音乐精选，推荐多首值得任性聆听的华语音乐。",
+        "aiSummary": "少数派编辑分享近期购买的新奇产品及其实际使用体验",
         "aiTags": [
-          "音乐",
-          "推荐"
+          "产品",
+          "消费",
+          "体验"
         ]
       },
       {
-        "title": "具透 | 细数 watchOS 27 中你值得了解的新变化：动态应用网格、智能叠放……",
-        "summary": "让我们一起细数 watchOS 27 中的新功能。",
-        "url": "https://sspai.com/post/114670",
+        "title": "家庭饮品 DIY 指南（五）：特调咖啡及其他饮品",
+        "summary": "往期文章：（一）工欲善其事，必先利其器（二）常用液体物料推荐（三）常用固体物料推荐（四）奶昔、柠檬和茶系列配方这一篇的配方主要是特调咖啡和其他类饮品，特调咖啡中的咖啡液按照固定比例萃取Espresso ... 本文为会员文章，出自 《单篇文章》 ，订阅后可阅读全文。",
+        "url": "https://sspai.com/prime/story/home-made-beverages-5",
         "source": "少数派",
-        "aiSummary": "watchOS 27 带来动态应用网格、智能叠放等多项新功能。",
+        "aiSummary": "家庭饮品DIY系列第五篇，介绍特调咖啡及其他饮品的配方做法",
         "aiTags": [
+          "生活",
+          "教程",
+          "饮品"
+        ]
+      },
+      {
+        "title": "微软在游戏行业的早期试水：一段与梦工厂的「梦幻联动」",
+        "summary": "Matrix首页推荐Matrix是少数派的写作社区，我们主张分享真实的产品体验，有实用价值的经验与思考。我们会不定期挑选Matrix最优质的文章，展示来自用户的最真实的体验和观点。文章代表作者个人观点 ...",
+        "url": "https://sspai.com/post/113823",
+        "source": "少数派",
+        "aiSummary": "回顾微软早期进军游戏行业时与梦工厂合作的历史往事",
+        "aiTags": [
+          "行业",
+          "游戏",
+          "历史"
+        ]
+      },
+      {
+        "title": "古董电脑室十周年记：为什么我不再是收藏家（上）",
+        "summary": "站在十年的时间节点回望，2016 年知乎专栏「古董电脑室」的起点，其实并非一个怀旧的「博物馆」，而是一个试图在商业上寻找切口的「最小可行产品」（MVP）。然而，这场始于「市场验证」的创业实验，在随后的十年里，撞上了中国独特的社群生态与商业现实，最终将我推向了一个完全意想不到的方向，并彻底改变了我对「技术」和「收藏」的理解。",
+        "url": "https://sspai.com/post/114395",
+        "source": "少数派",
+        "aiSummary": "「古董电脑室」十周年回顾，作者讲述从创业实验到告别收藏的心路历程",
+        "aiTags": [
+          "硬件",
+          "收藏",
+          "历史"
+        ]
+      },
+      {
+        "title": "派早报：小米召开秋季新品发布会、千问发布 Qwen-Audio-3.1系列模型等",
+        "summary": "Amazfit 推出智能手表 T-Rex Dual Solar、雷蛇推出灰鲭鲨 X 游戏音箱等。",
+        "url": "https://sspai.com/post/114913",
+        "source": "少数派",
+        "aiSummary": "小米召开秋季新品发布会，千问发布Qwen-Audio-3.1系列模型，另有Amazfit新手表等",
+        "aiTags": [
+          "模型",
           "产品",
           "硬件"
         ]
       },
       {
-        "title": "让 Agent 读懂你的身体：数据获取篇",
-        "summary": "某一天，我站在健身房里，发现自己似乎已经有一阵子没什么进步了，隐约生出一种「怎么练来练去还是这样」的顿感。我知道，这多半是平台期。理论上，我要做的无非是调整训练量、换动作、看恢复、查饮食，必要时调整周 ... 本文为会员文章，出自 《单篇文章》 ，订阅后可阅读全文。",
-        "url": "https://sspai.com/prime/story/how-to-obtain-data-for-agent-analysis",
+        "title": "社区速递 159 | 便携卡片充电器与库克十五年改变生活的产品",
+        "summary": "除了首页时间流和侧栏的精选展位，少数派 Matrix 社区还有很多优秀内容因条件所限无法得到有效曝光，因此我们决定重启 Matrix 周报，并在此基础上添加更多社区内容、作者投稿新玩意呈现给大家。",
+        "url": "https://sspai.com/post/114904",
         "source": "少数派",
-        "aiSummary": "介绍让 AI Agent 获取并读懂身体数据的方法与思路。",
+        "aiSummary": "少数派社区速递，汇集便携卡片充电器评测与库克十五年产品回顾等文章",
         "aiTags": [
-          "效率",
-          "工具",
-          "健康"
+          "社区",
+          "产品",
+          "硬件"
         ]
       },
       {
-        "title": "派早报：欧盟拟禁止 13 岁以下儿童使用社交媒体等",
-        "summary": "少数派的近期动态口袋先知新版本1.3.3上线，你可以自定义任何你想展示的屏幕效果。了解更多能让AI助手通过自然语言指令直接与您的Quote/0摘录墨水屏交互的DotSkill已上线。点击了解八月买了什 ...",
-        "url": "https://sspai.com/post/114699",
+        "title": "具透 | 新「环境」、新变化，visionOS 27 值得关注的新特性",
+        "summary": "Apple于9月15日凌晨正式发布了iOS27、iPadOS27、macOS27GoldenGate和watchOS27、visionOS27等系统的正式版本。其中，visionOS27加入了Siri ...",
+        "url": "https://sspai.com/post/114901",
         "source": "少数派",
-        "aiSummary": "欧盟拟立法禁止 13 岁以下儿童使用社交媒体。",
-        "aiTags": [
-          "行业",
-          "政策"
-        ]
-      },
-      {
-        "title": "城市漫步指南｜威海初秋，看海玩沙",
-        "summary": "9 月刚开渔，避开暑假，正是玩沙吃海鲜的好时节。而威海，胶东半岛尖端上的海滨小城，有历史厚重的一面，也有现代休闲的一面。多留几天给它，会有很丰富的度假体验。",
-        "url": "https://sspai.com/post/114557",
-        "source": "少数派",
-        "aiSummary": "威海初秋开渔季避开暑期人流，是看海玩沙吃海鲜的度假好去处",
-        "aiTags": [
-          "旅行",
-          "生活"
-        ]
-      },
-      {
-        "title": "具透 | macOS 27 正式版来了，这些是你值得了解新细节",
-        "summary": "除了只支持 Apple Silicon，macOS 27 Golden Gate 还有这些变化。",
-        "url": "https://sspai.com/post/114643",
-        "source": "少数派",
-        "aiSummary": "macOS 27 Golden Gate 正式版发布，仅支持 Apple Silicon 并带来多项细节更新",
+        "aiSummary": "visionOS 27正式发布，新增Siri升级、新「环境」等多项值得关注的新特性",
         "aiTags": [
           "产品",
-          "系统"
-        ]
-      },
-      {
-        "title": "一个小创意的诞生：BeatBox 雪漫天外壳定制指南",
-        "summary": "今年早些时候，在少数派 × 飞傲联名 CD 机盖板设计大赛中，不少朋友都参与设计了自己的 CD 机盖板，但如何才能把它们制作出来呢？",
-        "url": "https://sspai.com/post/114451",
-        "source": "少数派",
-        "aiSummary": "分享将 CD 机盖板设计大赛创意落地为雪漫天实体外壳的定制过程",
-        "aiTags": [
-          "教程",
           "硬件",
-          "创意"
+          "系统"
         ]
       }
     ],
     "warnings": [],
     "history": [
+      {
+        "date": "2026-09-27",
+        "fetchedAt": "2026-09-27 22:05",
+        "count": 10,
+        "items": [
+          {
+            "title": "本月玩什么｜鬼武者 剑之道、火焰纹章 万缕千丝、轨道双子星等",
+            "summary": "《鬼武者》系列的惊艳复活，《风花雪月》的世界观延续，赛璐珞动画风格的双人历险……",
+            "url": "https://sspai.com/post/115056",
+            "source": "少数派",
+            "aiSummary": "本月游戏推荐：鬼武者剑之道、火焰纹章万缕千丝、轨道双子星等",
+            "aiTags": [
+              "游戏",
+              "产品"
+            ]
+          },
+          {
+            "title": "宜家 Matter 智能家居终于要来了？在中国市场它将如何破局",
+            "summary": "距离宜家首批Matter智能家居产品在海外上市已有大半年的时间，而中国市场则是许久未有消息。直到今年年中，多款宜家智能新品陆续出现在国家CCC认证数据库中，我们才得知：这批主打高性价比、支持新一代智能 ...",
+            "url": "https://sspai.com/post/114958",
+            "source": "少数派",
+            "aiSummary": "宜家多款 Matter 智能家居新品现身中国 CCC 认证数据库，或即将上市",
+            "aiTags": [
+              "硬件",
+              "行业",
+              "产品"
+            ]
+          },
+          {
+            "title": "本周看什么 | 最近值得一看的 6 部作品",
+            "summary": "📅本周新预告《侦战》定档预告9月21日，电影《侦战》发布定档预告，宣布10月1日上映。影片由孔令政编剧、导演，古天乐、此沙、任达华、谢君豪领衔主演，袁富华、卢慧敏、杨伟伦主演，讲述一名嫌疑人从警署羁押 ...",
+            "url": "https://sspai.com/post/114957",
+            "source": "少数派",
+            "aiSummary": "推荐近期值得观看的6部影视作品，含定档10月1日上映的电影《侦战》",
+            "aiTags": [
+              "影视",
+              "推荐",
+              "娱乐"
+            ]
+          },
+          {
+            "title": "新玩意 252｜少数派的编辑们最近买了啥？",
+            "summary": "编注：很多读者都会好奇少数派的编辑们到底平时都「买了啥」。我们希望通过「编辑部的新玩意」介绍编辑部成员们最近在用的新奇产品，让他们自己来谈谈这些新玩意的使用体验究竟如何。内容声明：《新玩意》栏目如含有 ...",
+            "url": "https://sspai.com/post/114954",
+            "source": "少数派",
+            "aiSummary": "少数派编辑分享近期购买的新奇产品及其实际使用体验",
+            "aiTags": [
+              "产品",
+              "消费",
+              "体验"
+            ]
+          },
+          {
+            "title": "家庭饮品 DIY 指南（五）：特调咖啡及其他饮品",
+            "summary": "往期文章：（一）工欲善其事，必先利其器（二）常用液体物料推荐（三）常用固体物料推荐（四）奶昔、柠檬和茶系列配方这一篇的配方主要是特调咖啡和其他类饮品，特调咖啡中的咖啡液按照固定比例萃取Espresso ... 本文为会员文章，出自 《单篇文章》 ，订阅后可阅读全文。",
+            "url": "https://sspai.com/prime/story/home-made-beverages-5",
+            "source": "少数派",
+            "aiSummary": "家庭饮品DIY系列第五篇，介绍特调咖啡及其他饮品的配方做法",
+            "aiTags": [
+              "生活",
+              "教程",
+              "饮品"
+            ]
+          },
+          {
+            "title": "微软在游戏行业的早期试水：一段与梦工厂的「梦幻联动」",
+            "summary": "Matrix首页推荐Matrix是少数派的写作社区，我们主张分享真实的产品体验，有实用价值的经验与思考。我们会不定期挑选Matrix最优质的文章，展示来自用户的最真实的体验和观点。文章代表作者个人观点 ...",
+            "url": "https://sspai.com/post/113823",
+            "source": "少数派",
+            "aiSummary": "回顾微软早期进军游戏行业时与梦工厂合作的历史往事",
+            "aiTags": [
+              "行业",
+              "游戏",
+              "历史"
+            ]
+          },
+          {
+            "title": "古董电脑室十周年记：为什么我不再是收藏家（上）",
+            "summary": "站在十年的时间节点回望，2016 年知乎专栏「古董电脑室」的起点，其实并非一个怀旧的「博物馆」，而是一个试图在商业上寻找切口的「最小可行产品」（MVP）。然而，这场始于「市场验证」的创业实验，在随后的十年里，撞上了中国独特的社群生态与商业现实，最终将我推向了一个完全意想不到的方向，并彻底改变了我对「技术」和「收藏」的理解。",
+            "url": "https://sspai.com/post/114395",
+            "source": "少数派",
+            "aiSummary": "「古董电脑室」十周年回顾，作者讲述从创业实验到告别收藏的心路历程",
+            "aiTags": [
+              "硬件",
+              "收藏",
+              "历史"
+            ]
+          },
+          {
+            "title": "派早报：小米召开秋季新品发布会、千问发布 Qwen-Audio-3.1系列模型等",
+            "summary": "Amazfit 推出智能手表 T-Rex Dual Solar、雷蛇推出灰鲭鲨 X 游戏音箱等。",
+            "url": "https://sspai.com/post/114913",
+            "source": "少数派",
+            "aiSummary": "小米召开秋季新品发布会，千问发布Qwen-Audio-3.1系列模型，另有Amazfit新手表等",
+            "aiTags": [
+              "模型",
+              "产品",
+              "硬件"
+            ]
+          },
+          {
+            "title": "社区速递 159 | 便携卡片充电器与库克十五年改变生活的产品",
+            "summary": "除了首页时间流和侧栏的精选展位，少数派 Matrix 社区还有很多优秀内容因条件所限无法得到有效曝光，因此我们决定重启 Matrix 周报，并在此基础上添加更多社区内容、作者投稿新玩意呈现给大家。",
+            "url": "https://sspai.com/post/114904",
+            "source": "少数派",
+            "aiSummary": "少数派社区速递，汇集便携卡片充电器评测与库克十五年产品回顾等文章",
+            "aiTags": [
+              "社区",
+              "产品",
+              "硬件"
+            ]
+          },
+          {
+            "title": "具透 | 新「环境」、新变化，visionOS 27 值得关注的新特性",
+            "summary": "Apple于9月15日凌晨正式发布了iOS27、iPadOS27、macOS27GoldenGate和watchOS27、visionOS27等系统的正式版本。其中，visionOS27加入了Siri ...",
+            "url": "https://sspai.com/post/114901",
+            "source": "少数派",
+            "aiSummary": "visionOS 27正式发布，新增Siri升级、新「环境」等多项值得关注的新特性",
+            "aiTags": [
+              "产品",
+              "硬件",
+              "系统"
+            ]
+          }
+        ],
+        "source": "少数派 (sspai.com RSS)",
+        "canonical": "https://sspai.com"
+      },
       {
         "date": "2026-09-20",
         "fetchedAt": "2026-09-20 15:02",
@@ -5785,9 +6149,9 @@
     "history": []
   },
   "sync": {
-    "lastRun": "2026-09-20T15:03:44",
+    "lastRun": "2026-11-11T20:01:18",
     "status": "ok",
-    "nextRun": "2026-09-20T16:03:44",
+    "nextRun": "2026-11-11T21:01:18",
     "intervalHours": 1,
     "staleHours": 2
   }

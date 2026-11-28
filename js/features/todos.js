@@ -1,7 +1,7 @@
 // 功能：待办清单（可勾选，localStorage 纯前端）。从 app.js 剥出，行为不变。
 // todosLoad/todosSave/renderTodos 供 app.js（boot/backup）与 dash 视图 import；
 // addTodo/toggleTodo/delTodo/clearDone 挂 window 供内联 onclick。
-import { esc, undoSnack } from "../core/util.js";
+import { esc, ic, undoSnack } from "../core/util.js";
 import { track } from "../core/usage.js";
 
 var TODO_KEY = "wb_todos";
@@ -15,24 +15,25 @@ export function renderTodos() {
   var list = todosLoad();
   var done = list.filter(function (t) { return t.done; }).length;
   var prog = document.getElementById("todoProg");
-  if (prog) {
-    if (!list.length) {
-      prog.innerHTML = "";   // 空态只留列表位那一处（紧挨输入框，引导在对的位置）
-    } else {
-      var pct = Math.round(done / list.length * 100);
-      prog.innerHTML =
-        '<span class="todo-badge">✓ ' + done + ' / ' + list.length + '</span>' +
-        '<span class="todo-progress-bar"><span class="todo-progress-fill" style="width:' + pct + '%"></span></span>' +
-        '<span style="font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums">' + pct + '%</span>';
-    }
+  if (prog) prog.textContent = list.length ? done + " / " + list.length + " 已完成" : "从一件事开始";
+  var row = function (t, i) {
+    return '<li class="task-row' + (t.done ? " done" : "") + '"><label>' +
+      '<input type="checkbox" ' + (t.done ? "checked" : "") + ' onchange="toggleTodo(' + i + ')">' +
+      '<span class="task-text">' + esc(t.text) + '</span></label>' +
+      '<button type="button" class="task-delete" onclick="delTodo(' + i + ')" aria-label="删除待办：' + esc(t.text) + '">' + ic("trash") + '</button></li>';
+  };
+  var active = [], completed = [];
+  list.forEach(function (t, i) { (t.done ? completed : active).push(row(t, i)); });
+  ul.innerHTML = active.length ? active.join("") : '<li class="task-empty"><span class="today-empty-mark">' + ic(done ? "check" : "plus") +
+    '</span><div><strong>' + (done ? "待办都完成了，歇一会儿吧" : "先写一件，现在就能做的事") +
+    '</strong><p>' + (done ? "可以写两句复盘，给今天收个尾。" : "不用列满一天，想到下一步就记下来。") + '</p></div></li>';
+  var host = document.getElementById("todosCompleted");
+  if (host) {
+    var previous = host.querySelector && host.querySelector("details");
+    var open = previous && previous.open;
+    host.innerHTML = completed.length ? '<details class="task-completed"' + (open ? ' open' : '') + '><summary>已完成 · ' + done +
+      ' 项</summary><ul class="task-list">' + completed.join("") + '</ul><button type="button" class="text-btn" onclick="clearDone()">清除已完成</button></details>' : "";
   }
-  if (!list.length) { ul.innerHTML = '<li class="empty">还没有待办，写一条吧～</li>'; return; }
-  ul.innerHTML = list.map(function (t, i) {
-    return '<li class="todo' + (t.done ? " done" : "") + '">' +
-      '<input type="checkbox" class="tc" ' + (t.done ? "checked" : "") + ' onchange="toggleTodo(' + i + ')">' +
-      '<span class="tt">' + esc(t.text) + '</span>' +
-      '<button class="nd" onclick="delTodo(' + i + ')" title="删除">✕</button></li>';
-  }).join("");
 }
 function addTodo() {
   var ta = document.getElementById("todoInput");

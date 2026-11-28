@@ -13,34 +13,25 @@
 //   kind       sections（按节分组，仅 AI 日报）| items
 //   label      源标题条与正文大标题用的名字
 //   unit       计数单位：条 / 个 / 篇
-//   icon       内联 SVG 图标名（见 core/icons.js）
+//   icon       内联 SVG 图标名（见 core/util.js）
 //   histLabel  历史下拉的前缀文案
 //   fallbackSource / linkText   正文 meta 行的来源兜底名与外链文案
 //   cardTitle / cardIcon        条目列表卡片的标题与图标（sections 源不用）
 //   defaultSrc 条目没有自带 source 时显示的兜底来源；""=不显示（AI 日报如此）
 //   searchLabel 检索面板里这个源的名字（infosearch.js 用）
-//   ask        「让 AI 讲讲」的提问开头
 //   summary    条目是否展示摘要（每日60秒刻意不展示）
 //   numbered   条目是否编号（AI 日报按节分组，不编号）
 //   empty      没数据时的提示 {text（含 HTML，是本仓字面量不转义）, cmd（可选：一键让 AI 抓）}
-//   actions    顶部「提炼 / 存库」按钮组；null = 该源没有这组按钮
-//              prompt 里的 {n} 会被当日条目数替换
 export const FEEDS = [
   {
     key: "aiDaily", id: "news", kind: "sections",
     label: "AI 日报", unit: "条", icon: "fileText", histLabel: "历史日报",
     fallbackSource: "AI HOT", linkText: "看完整日报 ↗",
     defaultSrc: "", searchLabel: "AI 日报",
-    ask: "用大白话展开讲讲这条 AI 新闻的背景和影响，并说说对我有什么用：",
     summary: true, numbered: false,
     empty: {
       text: "这一天还没有抓到日报数据。可以点「立即刷新」让本机重新抓一次；也可以手动跑 <code>python -m backend.pipeline.fetch_ai_daily</code>。",
       cmd: "跑一下 personal-workbench 的 fetch_ai_daily.py 抓今天的 AI 日报，然后 export + push",
-    },
-    actions: {
-      title: "基于日报做点什么", refine: "提炼 3 条要点", archive: "存进知识库",
-      refinePrompt: "下面是今天的 AI 日报（{n} 条）。挑出对我最有用的 3 条要点，各配一个今天就能动手试的小实验。",
-      archivePrompt: "把今天这份 AI 日报整理成一篇可归档的主题化摘要（Markdown，分主题、要点式）。整理好后我自己点「存知识库」入库。",
     },
   },
   {
@@ -49,16 +40,10 @@ export const FEEDS = [
     fallbackSource: "每日60秒", linkText: "看来源 ↗",
     cardTitle: "今日头条", cardIcon: "trendingUp",
     defaultSrc: "每日60秒", searchLabel: "每日60秒",
-    ask: "用大白话展开讲讲这条新闻的背景，并说说对我有什么影响：",
     summary: false, numbered: true, cover: true, tip: true,
     empty: {
       text: "这一天还没有抓到新闻数据。可以点「立即刷新」让本机重新抓一次；也可以手动跑 <code>python -m backend.pipeline.fetch_daily_news</code>。",
       cmd: "跑一下 personal-workbench 的 fetch_daily_news.py 抓今天的国内新闻，然后 export + push",
-    },
-    actions: {
-      title: "基于新闻做点什么", refine: "挑 3 条相关的", archive: "存进知识库",
-      refinePrompt: "下面是今天的每日新闻（{n} 条）。挑 3 条跟我最相关的，说说为什么值得关注。",
-      archivePrompt: "把今天这份每日新闻整理成一篇可归档的主题化摘要（Markdown）。整理好后我自己点「存知识库」入库。",
     },
   },
   {
@@ -67,8 +52,7 @@ export const FEEDS = [
     fallbackSource: "Hacker News", linkText: "去 HN ↗",
     cardTitle: "今日热帖", cardIcon: "trendingUp",
     defaultSrc: "Hacker News", searchLabel: "Hacker News",
-    ask: "用大白话讲讲这条 Hacker News 热帖在讨论什么、为什么值得关注：",
-    summary: true, numbered: true, actions: null,
+    summary: true, numbered: true,
     empty: { text: "还没有抓到 Hacker News 数据。点「立即刷新」让本机经 OpenCLI 抓一次；若本机没装 OpenCLI（Node ≥20），该源会自动跳过，不影响其它资讯。" },
   },
   {
@@ -77,8 +61,7 @@ export const FEEDS = [
     fallbackSource: "GitHub Trending", linkText: "去 Trending ↗",
     cardTitle: "今日热门仓库", cardIcon: "trendingUp",
     defaultSrc: "GitHub Trending", searchLabel: "GitHub Trending",
-    ask: "用大白话讲讲这个 GitHub 仓库是做什么的、解决了什么问题、什么时候该用它：",
-    summary: true, numbered: true, actions: null,
+    summary: true, numbered: true,
     empty: { text: "还没有抓到 GitHub Trending 数据。点「立即刷新」让本机经 OpenCLI 抓一次；若本机没装 OpenCLI（Node ≥20），该源会自动跳过，不影响其它资讯。" },
   },
   {
@@ -87,8 +70,7 @@ export const FEEDS = [
     fallbackSource: "Product Hunt", linkText: "去 Product Hunt ↗",
     cardTitle: "今日上新（挑一个拆产品感）", cardIcon: "trendingUp",
     defaultSrc: "Product Hunt", searchLabel: "Product Hunt",
-    ask: "用大白话讲讲这个新产品解决了谁的什么需求、亮点在哪、我能从它的设计里学到什么：",
-    summary: true, numbered: true, actions: null,
+    summary: true, numbered: true,
     empty: { text: "还没有抓到 Product Hunt 数据。点「立即刷新」让本机抓一次（走公开 Atom feed，无需 Node/OpenCLI）。" },
   },
   {
@@ -97,8 +79,7 @@ export const FEEDS = [
     fallbackSource: "少数派", linkText: "去少数派 ↗",
     cardTitle: "近期文章", cardIcon: "fileText",
     defaultSrc: "少数派", searchLabel: "少数派",
-    ask: "用大白话讲讲这篇文章在说什么、对提升产品品味/效率有什么启发：",
-    summary: true, numbered: true, actions: null,
+    summary: true, numbered: true,
     empty: { text: "还没有抓到少数派数据。点「立即刷新」让本机抓一次（走公开 RSS，无需 Node/OpenCLI）。" },
   },
   {
@@ -107,8 +88,7 @@ export const FEEDS = [
     fallbackSource: "X (via grok-cli)", linkText: "去 X ↗",
     cardTitle: "近期热议（挑一条深挖）", cardIcon: "messageCircle",
     defaultSrc: "X", searchLabel: "X",
-    ask: "用大白话讲讲这条 X 帖子在说什么、背景是什么、值不值得我关注：",
-    summary: true, numbered: true, actions: null,
+    summary: true, numbered: true,
     empty: { text: "还没有抓到 X 数据。该源经 grok-cli（需 Bun + xAI 付费 key）抓取，未配置时自动跳过——在 <code>workbench.local.json</code> 填好 grokCmd / grokApiKey 后，点「立即刷新」即可。" },
   },
 ];

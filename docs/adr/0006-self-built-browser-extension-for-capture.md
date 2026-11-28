@@ -1,5 +1,7 @@
 # 0006 · 捕获层自研浏览器扩展（而非 Obsidian Web Clipper / 书签小工具）
 
+> 历史设计（2026-10-28）：本文对应的工作台运行模块已按 [ADR 0018](../adr/0018-retire-content-and-ai-tools.md) 退役，原设计与验证保留，不再作为当前操作入口。
+
 - 状态：**已接受**
 - 日期：2026-09-03
 - 关联：[捕获收件箱-浏览器扩展-设计](../design/捕获收件箱-浏览器扩展-设计.md)、[0001 零构建北极星](0001-zero-build-north-star.md)、[0005 PC-first](0005-pc-first-drop-native-mobile.md)、[知识飞轮-路线图](../planning/知识飞轮-路线图.md)

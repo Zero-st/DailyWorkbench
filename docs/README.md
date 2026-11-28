@@ -33,7 +33,8 @@
 
 | 文档 | 是什么 |
 |---|---|
-| [adr/](adr/) | 0001–0016，每篇 3 行（决策 / 理由 / 代价）。**摘要在各 ADR 自身，此处不枚举**——枚举过一次，结果停在 0010 漂了 6 篇 |
+| [adr/](adr/) | 决策 / 理由 / 代价与重估条件；摘要以各 ADR 自身为准 |
+| [四模块及关联工具退役](adr/0018-retire-content-and-ai-tools.md) | 当前职责、接口撤销及数据保留边界 |
 
 ---
 
@@ -65,6 +66,9 @@
 
 | 文档 | 是什么 |
 |---|---|
+| [今日极简任务-设计.md](design/今日极简任务-设计.md) | 今日页任务优先的已实施布局、删减范围与状态边界；批准与验证见原任务B007 |
+| [三项目协作与统一管理-方案.md](design/三项目协作与统一管理-方案.md) | 三项目职责、76分设计评估、真实研究主线与试用减负条件 |
+| [Codex多项目进度-设计.md](design/Codex多项目进度-设计.md) | 项目收尾快照、每日确认、只读汇总的业务图、接口与失效边界 |
 | [界面设计准则.md](design/界面设计准则.md) | **本仓的 DESIGN.md**：设计系统 v7 索引 + 令牌健康度基线 + 效果图门禁 + 图标红线 + 新视图检查清单 |
 | [运行时架构-数据流.md](design/运行时架构-数据流.md) | 一页架构总图（mermaid）：前端 ↔ 后端 ↔ data.json 契约 ↔ 三大脑 + 数据流 |
 | [产品-IA评审.md](design/产品-IA评审.md) | 信息架构评审 + 收敛提案 |
@@ -75,6 +79,7 @@
 | [资讯语义检索-设计.md](design/资讯语义检索-设计.md) | 资讯 enrich（摘要+标签+向量）→ Zilliz 语义检索：第一性原理 + 流程/时序图 + 契约 + 配置 + 回滚（ADR 0011） |
 | [grok-cli-key边界-原理.md](design/grok-cli-key边界-原理.md) | grok-cli 第一性原理（大脑+手+循环）+「xAI key 卡在哪」：本地手免费、服务端 search_x 必须付费（ADR 0012） |
 | [jev判断层-原理.md](design/jev判断层-原理.md) | 第三方 jev 全家桶（只会做选择题的判断层）：三种题型 + A真调/B模拟两路 + 「选中≠许可」等风险 + 原文未说明区 |
+| [功能图解/图解-Codex多项目进度.md](design/功能图解/图解-Codex多项目进度.md) | 原记录、收尾快照、每日确认和只读展示的实现三图 |
 | [功能图解/图解-页面驱动agent.md](design/功能图解/图解-页面驱动agent.md) | 单功能图解复盘**样板**：页面驱动 agent（ADR 0009）的架构切片 / 时序 / 业务流程三图 |
 
 ---
@@ -83,13 +88,16 @@
 
 | 文档 | 是什么 |
 |---|---|
+| [Codex全局开发经验-指南.md](guides/Codex全局开发经验-指南.md) | 全局开发技能的提炼来源、使用入口、经验参考库及验证恢复说明 |
+| [Codex项目进度-指南.md](guides/Codex项目进度-指南.md) | 共享收尾、快照输入、每日建议与确认、版本冲突及试用流程 |
 | [业务功能开工-图先行指南.md](guides/业务功能开工-图先行指南.md) | **开工准则**：按不确定性分档，先思维导图捋业务 → 流程/时序图定思路 + 先定契约，再写码（软自检、图可抛） |
+| [Codex项目迁移-指南.md](guides/Codex项目迁移-指南.md) | 项目级 Codex 配置迁移、跨机缺口与待交付核查、恢复步骤、信任操作及只读差异检查 |
 | [功能图解复盘-指南.md](guides/功能图解复盘-指南.md) | 每个功能「一图三看」怎么写：何时写 + 三图规格（mermaid 起手式）+ 模板骨架 + 归位 `design/功能图解/` |
 | [项目管理-操作指南.md](guides/项目管理-操作指南.md) | **执行层规则**：三层节拍（日/周/期）+ DoD 四款 + 完成度三定义 + 作战板五段用法 + `Refs:` 回指 + 本机制自身的放弃线 |
 | [项目自评打分-指南.md](guides/项目自评打分-指南.md) | **资深式项目自评**：硬门→结果层→质量层→成本层，八列卡 + 1–5 锚点 + 证据等级 + 几何加权总分与置信带 + 作弊清单 |
 | [judgment-practice操作指南.md](guides/judgment-practice操作指南.md) | 判断力刻意练习 skill 操作手册：何时用预测卡/决策日志 + 四分支步骤 + 节奏建议 |
-| [模型管理模块操作指南.md](guides/模型管理模块操作指南.md) | 模型管理模块操作手册 |
-| [Supabase上线操作指南.md](guides/Supabase上线操作指南.md) | Supabase 接入 / 上线步骤 |
+| [模型管理模块操作指南.md](guides/模型管理模块操作指南.md) | 已退役；原模型管理操作留档 |
+| [Supabase上线操作指南.md](guides/Supabase上线操作指南.md) | 已退役；原模型配置云存储操作留档 |
 | [jev零成本上手-指南.md](guides/jev零成本上手-指南.md) | jev 零成本跑通第一次：真跑的命令与输出 + 三种报错样子 + B 模拟实测结果（官方 jev-decide 本机不可用的替代路径） |
 
 ---
@@ -117,4 +125,6 @@
 | [知识飞轮路线-思维导图.md](reference/知识飞轮路线-思维导图.md) | 路线图的思维导图形态（配套同名 `.opml`，可导入脑图工具） |
 | [reference/supabase_schema.sql](reference/supabase_schema.sql) | Supabase 表结构 DDL |
 | [reference/devhtml/](reference/devhtml/) | 生成的 html 产物：架构评审（`architecture-review/` 按日期留档）、产品评分卡、jev 原理图解与两张 archify 交互图、运行时架构交互版、各 archify 图等、hypit 小白图解（`hypit-explainer/` 含实操清单）；`.json` 为可重渲图源 |
+| [效果图-今日极简任务-v1.html](reference/devhtml/效果图-今日极简任务-v1.html) | 今日极简任务候选，可切换五种状态及明暗，预览操作不读写真实数据 |
+| [效果图-今日极简任务-v2.html](reference/devhtml/效果图-今日极简任务-v2.html) | 首页双栏精修候选v2.1，按色彩反馈突出蓝色主任务与暖色专注区；仅示例交互，待用户看图决定是否实施 |
 | [reference/devhtml/distill-explainer/](reference/devhtml/distill-explainer/) | 内容蒸馏小白图解（explain-concept-plainly v2 提示词实跑产物）：md 配 mermaid + diagram-render 渲染的自包含 html |

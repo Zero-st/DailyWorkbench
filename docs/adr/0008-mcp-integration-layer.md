@@ -1,5 +1,7 @@
 # 0008 · MCP 集成层：把工作台知识库能力工具化（in-repo `backend/mcp/`，不进 App 运行时）
 
+> 历史设计（2026-10-28）：本文对应的工作台运行模块已按 [ADR 0018](../adr/0018-retire-content-and-ai-tools.md) 退役，原设计与验证保留，不再作为当前操作入口。
+
 - 状态：**已接受（Phase 1 落地）**
 - 日期：2026-09-09
 - 关联：[0001 零构建北极星](0001-zero-build-north-star.md)、[0007 采纳 OpenCLI 作取数层源](0007-opencli-ingestion-source.md)（**同源心法**：重运行时/重依赖关进集成层 + 优雅劣化）、[TECH_CHARTER](../TECH_CHARTER.md)（零依赖红线 + 单向门清单）、[接入deepseekHarness-选型.md](../research/接入deepseekHarness-选型.md)（本决策的评估前身，路径③；**本 ADR 修订其「必须仓库外」结论**）

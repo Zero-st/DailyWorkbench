@@ -1,9 +1,7 @@
 # -*- coding: utf-8 -*-
 """OpenAI 兼容 LLM 瘦客户端：chat（结构化 JSON）+ embedding。纯标准库 urlopen。
 
-为什么新建而不复用前端 /api/chat：那条代理与对话 UI 强耦合（面向浏览器 CORS 透传，
-key/model 由前端 payload 决定）。enrich 是**后端无头批处理**，需要一个「传文本 → 拿
-结构化结果 / 向量」的无副作用函数，故在此另起一个瘦封装（请求构造仿 server._do_chat_proxy）。
+enrich 是后端无头批处理，通过此封装把文本转换为结构化结果或向量。
 
 守北极星：只用标准库（urllib），不引 openai/requests；缺配置由调用方优雅停用。见 ADR 0011。
 """

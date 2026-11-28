@@ -1,8 +1,6 @@
 # systemd --user 服务：让 DailyWorkbench 本地后端常驻（登录后自动起）
 #
-# 为什么需要它：前端在 /api/kb/deposits 失败时会静默隐藏「今日温故卡」，
-# 后端不在 = 今日页是个空壳且不报错，等于主动教育使用者「这页没用」。
-# 见 docs/planning/复盘-项目自评打分-2026-09.md（频率门 0 分）。
+# 为本机项目进度与既有资讯提供后端；工具退役不更改服务启动方式。
 #
 # 启用：
 #   ln -sf "$PWD/scripts/workbench.service" ~/.config/systemd/user/workbench.service
@@ -21,8 +19,10 @@ Type=simple
 # 不钉死的话后端盖的时间戳会差 15 小时：sync.lastRun 永远显示"已停止"，
 # 使用量的按天统计也会整体错位。
 Environment=TZ=Asia/Shanghai
-WorkingDirectory=/home/dev_st/mtools/DailyWorkbench
-ExecStart=/home/dev_st/iriswork/tools/anaconda/bin/python -m backend.server 8899
+# Example: clone under ~/DailyWorkbench; adjust checkout/interpreter before use.
+# 8899 is explicit; the backend default is 8080.
+WorkingDirectory=%h/DailyWorkbench
+ExecStart=/usr/bin/env python3 -m backend.server 8899
 Restart=on-failure
 RestartSec=5
 

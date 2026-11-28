@@ -1,30 +1,19 @@
 ﻿// 个人工作台 Service Worker - 离线可开、可安装到主屏幕
-const CACHE = "workbench-b0af3e40";
+const CACHE = "workbench-92bea509";
 const FILES = [
   "./index.html",
-  "./css/styles.css?v=a4b40755",
-  "./js/model-manager.js?v=63ef892f",
-  "./vendor/marked.min.js?v=b7319d77",
-  "./js/kb.js?v=ee0706b0",
-  "./js/app.js?v=d1f526d8",
+  "./css/styles.css?v=5780a20b",
+  "./js/app.js?v=4c45da18",
   "./js/core/util.js",
-  "./js/core/icons.js",
-  "./js/core/platforms.js",
   "./js/core/feeds.js",
-  "./js/core/distill-template.js",
   "./js/core/state.js",
   "./js/core/usage.js",
   "./js/core/net.js",
-  "./js/core/agent-stream.js",
   "./js/views/info.js",
-  "./js/views/ai.js",
   "./js/views/dash.js",
-  "./js/views/distill.js",
   "./js/views/progress.js",
+  "./js/views/projects.js",
   "./js/features/infosearch.js",
-  "./js/features/recall.js",
-  "./js/features/convo-dock.js",
-  "./js/features/inbox.js",
   "./js/features/favs.js",
   "./js/features/notes.js",
   "./js/features/todos.js",
@@ -43,13 +32,13 @@ self.addEventListener("install", (e) => {
       .then(() => self.skipWaiting())
   );
 });
-// 激进清缓存：activate 时清掉所有 CACHE 再重建（不只是非当前名），保证用户刷新后 0 旧缓存可用
+// 保留最近成功的资讯数据；旧版本资产全部移除，新版本使用 install 已完成的预缓存。
 self.addEventListener("activate", (e) => {
   e.waitUntil(
-    caches
-      .keys()
-      .then((keys) => Promise.all(keys.map((k) => caches.delete(k))))
-      .then(() => caches.open(CACHE).then((c) => c.addAll(FILES)))
+    caches.match("data.json")
+      .then((data) => caches.open(CACHE).then((c) => data ? c.put("data.json", data) : undefined))
+      .then(() => caches.keys())
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -57,7 +46,7 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
-  // /api/* 网络唯一：不缓存（避免 /api/kb/note?path=X 等变体污染缓存），离线返回 503
+  // /api/* 网络唯一：不缓存接口响应，离线返回 503
   if (url.pathname.startsWith("/api/")) {
     e.respondWith(fetch(e.request).catch(() => new Response('{"error":"offline"}', { status: 503, headers: { "Content-Type": "application/json" } })));
     return;

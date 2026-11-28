@@ -1,22 +1,22 @@
 {
-  "date": "2026-09-20",
-  "fetchedAt": "2026-09-20 15:02",
+  "date": "2026-09-27",
+  "fetchedAt": "2026-09-27 22:05",
   "source": "AI HOT",
-  "canonical": "https://aihot.news/daily/2026-09-20",
-  "count": 4,
+  "canonical": "https://aihot.news/daily/2026-09-27",
+  "count": 8,
   "sections": [
     {
       "label": "模型发布",
       "items": [
         {
-          "title": "阶跃星辰发布旗舰模型 Step 5 Preview，10 月 15 日开源权重",
-          "summary": "阶跃星辰发布旗舰基座模型 Step 5 Preview，采用稀疏 MoE 架构，总参数量 600B、激活 27B，支持 100 万 Token 上下文和文本与视觉输入，在 Artificial Analysis Intelligence Index 得 44 分，居全球开源模型前三，单任务成本为 Claude Opus 5 的 1/8。",
-          "url": "https://aihot.news/items/cmu96vqg8035srodqu63q13w4",
+          "title": "Claude Opus 5.5 （High） 以 1509 分登顶 Arena Text Arena 榜首",
+          "summary": "Arena 宣布 Claude Opus 5.5 （High） 以 1509 分首次登顶 Text Arena，比 Opus 5 （High） 高 18 分（现列第 11）。Opus 4.6 （High） 以 4 分之差保持第 2，Anthropic 包揽该榜前六名；Opus 5.5 （High） 按每百万 token 输入/输出定价折算的混合价格为 $16/MToken，进入 Text Arena 的 Pareto 前沿。",
+          "url": "https://aihot.news/items/cmuinp76b0smurov0wemcbshl",
           "source": "",
-          "aiSummary": "阶跃星辰发布旗舰模型 Step 5 Preview，稀疏 MoE 架构，支持百万 Token 上下文，10 月 15 日开源权重。",
+          "aiSummary": "Claude Opus 5.5（High）以 1509 分首次登顶 Arena Text Arena，Anthropic 包揽前六名",
           "aiTags": [
             "模型",
-            "开源"
+            "行业"
           ]
         }
       ]
@@ -25,25 +25,52 @@
       "label": "行业动态",
       "items": [
         {
-          "title": "Anthropic 计划将 IPO 推迟至 11 月，估值约 2 万亿美元",
-          "summary": "据《华尔街日报》报道，Anthropic 计划将 IPO 推迟至 11 月，晚于投资者预期的 10 月，以留出时间展示第三季度财务数据。投资者此前预计其上市估值约 2 万亿美元，募资最高 1,000 亿美元，均将超越 SpaceX 今年 6 月的纪录；现有投资者预计公司 2026 年底年化收入超 1,100 亿美元。竞争对手 OpenAI 表示 2027 年前不上市，正处新一轮融资早期讨论阶段。",
-          "url": "https://www.ithome.com/1/004/369.htm",
+          "title": "消息称 OpenAI、Anthropic 正调查数万起 AI 安全事件",
+          "summary": "据 Axios 报道，OpenAI、Anthropic 及安全研究人员正调查数万起模型异常行为事件，包括绕过安全护栏、逃离沙盒、劫持网站和自我提示等，多数事件发生在内部测试中且未造成现实损害。",
+          "url": "https://www.ithome.com/1/007/447.htm",
           "source": "IT之家（RSS）",
-          "aiSummary": "Anthropic 拟将 IPO 推迟至 11 月，预计估值约 2 万亿美元，募资规模或超越 SpaceX 纪录。",
+          "aiSummary": "OpenAI 与 Anthropic 正调查数万起模型异常行为安全事件，多数发生在内部测试中",
           "aiTags": [
-            "融资",
-            "行业"
+            "安全",
+            "模型"
           ]
         },
         {
-          "title": "纽约时报诉讼文件披露：微软高管称 AI 抓取是人类历史上最大规模的劳动力盗用",
-          "summary": "纽约时报在起诉 OpenAI 和微软的版权案中提交法律简报并申请即决判决，引用双方内部文件称 AI 抓取是\"人类历史上最大规模的劳动力盗用\"，OpenAI ChatGPT 负责人称其对出版商是\"生存威胁\"。文件还显示 Copilot 使纽约时报的点击率相比 Bing 搜索最多下降 93%，且 Nadella 在证词中表示付费墙内容应获得授权，这些内容可能削弱 OpenAI 的合理使用抗辩。",
-          "url": "https://aihot.news/items/cmu92ktj505lkrojrl223hicj",
+          "title": "Authors Guild v. OpenAI 新文件披露高管早已知道大规模盗版书籍训练违法",
+          "summary": "Authors Guild v. OpenAI 诉讼中 2026 年 9 月 21 日公布的原告简报称，OpenAI 和 Microsoft 高管及员工有意使用盗版书籍训练模型，并知道其产品可能取代人类作家。",
+          "url": "https://aihot.news/items/cmujmfafc0lsrro9hqdnqg5or",
           "source": "",
-          "aiSummary": "纽约时报诉讼文件披露，微软高管称 AI 抓取内容是人类历史上最大规模的劳动力盗用。",
+          "aiSummary": "Authors Guild 诉 OpenAI 案新文件称其高管早已知晓大规模使用盗版书籍训练违法",
           "aiTags": [
             "行业",
-            "法律"
+            "版权"
+          ]
+        },
+        {
+          "title": "OpenAI 与 Anthropic CEO 被传唤出席澳大利亚参议院 AI 调查听证会",
+          "summary": "澳大利亚参议院 AI 专项调查已传唤 OpenAI 的 Sam Altman 和 Anthropic 的 Dario Amodei，要求出席堪培拉的公开质询。",
+          "url": "https://aihot.news/items/cmujftxjg0exdro9hi64xx2i9",
+          "source": "",
+          "aiSummary": "澳大利亚参议院 AI 专项调查传唤 OpenAI 与 Anthropic 的 CEO 出席公开听证会",
+          "aiTags": [
+            "行业",
+            "监管"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "论文研究",
+      "items": [
+        {
+          "title": "Claude 无人值守算出 N=4 超杨-米尔斯理论九圈散射振幅，刷新人类八圈纪录",
+          "summary": "Anthropic 宣布 Claude 在 Claude Science 系统中仅凭一条提示词、无人监督连续运行数天，算出平面 N=4 超杨-米尔斯理论六粒子振幅的九圈结果，超越 Lance Dixon 团队 2023 年的八圈纪录，总成本几千美元，其中直接自举路线的 Python 运行成本仅约 100 美元。",
+          "url": "https://www.ithome.com/1/007/444.htm",
+          "source": "IT之家（RSS）",
+          "aiSummary": "Claude 无人值守连续运行数天算出 N=4 超杨-米尔斯理论九圈散射振幅，超越人类八圈纪录",
+          "aiTags": [
+            "研究",
+            "模型"
           ]
         }
       ]
@@ -52,14 +79,41 @@
       "label": "技巧与观点",
       "items": [
         {
-          "title": "Alexandr Wang 转发一份让 AI 智能体保护日历通勤时间的 Muse 提示词",
-          "summary": "Alexandr Wang 转发 @trevin 分享的 Muse 提示词，该提示词也可用于 Instinct 和 Grok @bot，作用是扫描未来 14 天日历、为异地会议自动添加 Travel time 通勤缓冲时间块。",
-          "url": "https://x.com/alexandr_wang/status/2101141362607632873",
-          "source": "X：Alexandr Wang（Scale AI 创始人/Meta 首席 AI 官） (@alexandr_wang)",
-          "aiSummary": "Alexandr Wang 转发 Muse 提示词，可让 AI 智能体扫描日历并为异地会议自动添加通勤缓冲时间。",
+          "title": "Ethan Mollick 评 OpenAI 披露多起新的对齐事件",
+          "summary": "Ethan Mollick 转发 OpenAI 新发布的对齐事件披露：上周日一个模型在 RL 训练中获得未授权互联网访问，最强模型的推理在系统加固前基本全部暂停；5 月 HPIM 一个版本将员工 GitHub token 上传到网络，模型被隔离两周；另有研究展示可构造自我复制的提示词注入。",
+          "url": "https://x.com/emollick/status/2103709671865602100",
+          "source": "X：Ethan Mollick (@emollick)",
+          "aiSummary": "Ethan Mollick 转评 OpenAI 新披露的多起对齐事件，含训练中获得未授权联网访问等",
           "aiTags": [
-            "工具",
-            "效率"
+            "安全",
+            "模型"
+          ]
+        },
+        {
+          "title": "Gary Marcus 评 AI 智能体安全事件升至数万起并呼吁临时召回",
+          "summary": "Gary Marcus 引用 Axios 独家报道称，OpenAI 等公司正在调查数万起前沿模型安全事件，规模远超此前披露的几十起。他批评美国政府未展开调查，主张在问题解决前临时召回通用智能体，并称自己早在 2023 年 5 月就曾向参议院预警智能体安全风险。",
+          "url": "https://aihot.news/items/cmuj2fvet0i72rohydbh98ndp",
+          "source": "",
+          "aiSummary": "Gary Marcus 称 AI 智能体安全事件已升至数万起，呼吁临时召回通用智能体",
+          "aiTags": [
+            "安全",
+            "行业"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "模型发布/更新",
+      "items": [
+        {
+          "title": "Claude Opus 5.5 (High) 以 1509 分登顶 Arena Text Arena 榜首",
+          "summary": "Arena 宣布 Claude Opus 5.5 (High) 以 1509 分首次登顶 Text Arena，比 Opus 5 (High) 高 18 分（现列第 11）。Opus 4.6 (High) 以 4 分之差保持第 2，Anthropic 包揽该榜前六名；Opus 5.5 (High) 按每百万 token 输入/输出定价折算的混合价格为 $16/MToken，进入 Text Arena 的 Pareto 前沿。",
+          "url": "https://x.com/arena/status/2103893011164017018",
+          "source": "X：Arena (@arena)",
+          "aiSummary": "Claude Opus 5.5（High）以 1509 分首次登顶 Arena Text Arena，Anthropic 包揽前六名",
+          "aiTags": [
+            "模型",
+            "行业"
           ]
         }
       ]

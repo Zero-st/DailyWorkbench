@@ -1,11 +1,13 @@
 // 核心工具层（ES Module）：纯工具函数 + 自定义弹窗 + 复制/撤销。
 // 从原 app.js 抽出，行为完全一致。
-// 经典子脚本（schedule.js/kb.js/model-manager.js）仍通过 window.WB.* 惰性取用，
+// 既有跨模块处理器通过 window.WB.* 惰性取用，
 // 内联 onclick 仍靠 window.cmd/cmdtext/... 找人；故本模块求值时把常用工具挂到
 // window.WB 与 window.*（见文件末尾「兼容桥接」）。
 
 // ---------- 线条图标库（Feather Icons，MIT，统一 stroke 风格） ----------
 export var ICONS = {
+  copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+  info: '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
   zap: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
   checkSquare: '<polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
   fileText: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',

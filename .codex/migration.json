@@ -1,0 +1,1445 @@
+{
+  "schema_version": 1,
+  "source_commit": "41a523a58e0b0b01bb1bc4ef0d271a7ed7058f1f",
+  "hash_rule": "SHA-256; UTF-8 text CRLF normalized to LF; binary unchanged",
+  "skill_count": 25,
+  "source_roots": [
+    "CLAUDE.md",
+    ".claude/settings.json",
+    ".claude/hooks",
+    ".claude/skills"
+  ],
+  "target_roots": [
+    "AGENTS.md",
+    ".agents/skills",
+    ".codex/hooks",
+    ".codex/hooks.json",
+    "scripts/check_codex_migration.py",
+    "scripts/build_codex_manifest.ps1",
+    "test_codex_migration.py",
+    "docs/guides/Codex项目迁移-指南.md"
+  ],
+  "files": [
+    {
+      "source": ".claude/skills/brainstorming/scripts/frame-template.html",
+      "source_sha256": "6a8a4e58bd6a44b904e2e3c57de774481d909204597e1498de53f1b2fecc4c4e",
+      "target": ".agents/skills/brainstorming/scripts/frame-template.html",
+      "target_sha256": "6a8a4e58bd6a44b904e2e3c57de774481d909204597e1498de53f1b2fecc4c4e",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/brainstorming/scripts/helper.js",
+      "source_sha256": "43c6d69954a46ec34a2a262bcc62a9a7e83e839c739f199cb72646d397c686e3",
+      "target": ".agents/skills/brainstorming/scripts/helper.js",
+      "target_sha256": "43c6d69954a46ec34a2a262bcc62a9a7e83e839c739f199cb72646d397c686e3",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/brainstorming/scripts/server.cjs",
+      "source_sha256": "2d2961ea8d11f56c5f4c3a1a68d22709efa5d7601a2246d8c880774e7e9e8412",
+      "target": ".agents/skills/brainstorming/scripts/server.cjs",
+      "target_sha256": "2d2961ea8d11f56c5f4c3a1a68d22709efa5d7601a2246d8c880774e7e9e8412",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/brainstorming/scripts/start-server.sh",
+      "source_sha256": "a4e5ae84275bcaacd2f84345afeabe59cf7b00ba080e123da7cc1fb226f12847",
+      "target": ".agents/skills/brainstorming/scripts/start-server.sh",
+      "target_sha256": "a4e5ae84275bcaacd2f84345afeabe59cf7b00ba080e123da7cc1fb226f12847",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/brainstorming/scripts/stop-server.sh",
+      "source_sha256": "0b5ccbbd57f62d3ed88993f7940b5ee0e5c0fc9b21c550c623da4f6292e47daf",
+      "target": ".agents/skills/brainstorming/scripts/stop-server.sh",
+      "target_sha256": "0b5ccbbd57f62d3ed88993f7940b5ee0e5c0fc9b21c550c623da4f6292e47daf",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/brainstorming/SKILL.md",
+      "source_sha256": "6b7eb19252a479bc9664e356f79f5f5ff9e49898faa2ecd1912e7872fa632b71",
+      "target": ".agents/skills/brainstorming/SKILL.md",
+      "target_sha256": "110c2c6cb22f959efbb9d003e21169f43d990d12b8de7c8adb9e681259fc9c18",
+      "note": "Codex adaptation; see migration guide"
+    },
+    {
+      "source": ".claude/skills/brainstorming/spec-document-reviewer-prompt.md",
+      "source_sha256": "95a0a195de9d984be2fffa95bab16fc8c563bc296a9cfc5e9c29cb3ece0d7457",
+      "target": ".agents/skills/brainstorming/spec-document-reviewer-prompt.md",
+      "target_sha256": "95a0a195de9d984be2fffa95bab16fc8c563bc296a9cfc5e9c29cb3ece0d7457",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/brainstorming/visual-companion.md",
+      "source_sha256": "3321a044c777d03d7177df41c77bb83155ff2a6d0c16b8a3d752426d29f14ea8",
+      "target": ".agents/skills/brainstorming/visual-companion.md",
+      "target_sha256": "3321a044c777d03d7177df41c77bb83155ff2a6d0c16b8a3d752426d29f14ea8",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/.gitignore",
+      "source_sha256": "682aa2f72a85e9e2e02ccee8908c729ad7897a2c5b8aaf6cf0f80a2955182879",
+      "target": ".agents/skills/cangjie-skill/.gitignore",
+      "target_sha256": "682aa2f72a85e9e2e02ccee8908c729ad7897a2c5b8aaf6cf0f80a2955182879",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/CHANGELOG.md",
+      "source_sha256": "f90293414c2b898ff3b77a0f38c90a80aa083e038c16a8d5e4080e0ab1aac32f",
+      "target": ".agents/skills/cangjie-skill/CHANGELOG.md",
+      "target_sha256": "f90293414c2b898ff3b77a0f38c90a80aa083e038c16a8d5e4080e0ab1aac32f",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/CONTRIBUTING.md",
+      "source_sha256": "0a668c979b5a7601b84327955603ca8b4c43c1563b80b663f7859798b70f845e",
+      "target": ".agents/skills/cangjie-skill/CONTRIBUTING.md",
+      "target_sha256": "0a668c979b5a7601b84327955603ca8b4c43c1563b80b663f7859798b70f845e",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/docs/migrations/2026-08-25-v2.0-to-v2.1.md",
+      "source_sha256": "d534a133311f34c25175be1e2a401c9f6c8578905b929f0941ec44a302a12496",
+      "target": ".agents/skills/cangjie-skill/docs/migrations/2026-08-25-v2.0-to-v2.1.md",
+      "target_sha256": "d534a133311f34c25175be1e2a401c9f6c8578905b929f0941ec44a302a12496",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/docs/plans/2026-07-13-agent-install-detail-redesign.md",
+      "source_sha256": "a56c351dbca343f0ffe292e5bc98f5c29336c85a1d27b7d201294f0901ee4b5b",
+      "target": ".agents/skills/cangjie-skill/docs/plans/2026-07-13-agent-install-detail-redesign.md",
+      "target_sha256": "a56c351dbca343f0ffe292e5bc98f5c29336c85a1d27b7d201294f0901ee4b5b",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/docs/plans/2026-07-13-cangjie-skill-official-website-design.md",
+      "source_sha256": "3b6f0a2e141473a301b7166cd63dd93248a2d24e67c839df584bdb988da726b0",
+      "target": ".agents/skills/cangjie-skill/docs/plans/2026-07-13-cangjie-skill-official-website-design.md",
+      "target_sha256": "3b6f0a2e141473a301b7166cd63dd93248a2d24e67c839df584bdb988da726b0",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/docs/plans/2026-07-13-cangjie-skill-website-mvp-functional-spec.md",
+      "source_sha256": "eab411719959e778af904649ddc2e59e90eab1e8ca45759cf1180e93668b4cfd",
+      "target": ".agents/skills/cangjie-skill/docs/plans/2026-07-13-cangjie-skill-website-mvp-functional-spec.md",
+      "target_sha256": "eab411719959e778af904649ddc2e59e90eab1e8ca45759cf1180e93668b4cfd",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/docs/plans/2026-07-13-cangjie-skill-website-mvp-implementation.md",
+      "source_sha256": "00eae99cefa7460b5a6da9042891a6860bd5b7a1918313dc744ac4c23b233aac",
+      "target": ".agents/skills/cangjie-skill/docs/plans/2026-07-13-cangjie-skill-website-mvp-implementation.md",
+      "target_sha256": "00eae99cefa7460b5a6da9042891a6860bd5b7a1918313dc744ac4c23b233aac",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/docs/plans/2026-08-23-cangjie-skill-optimization-plan.md",
+      "source_sha256": "7490a1c21f234ae5b8900aec7a543830fee54d5187d286356c4534ae4ece5cac",
+      "target": ".agents/skills/cangjie-skill/docs/plans/2026-08-23-cangjie-skill-optimization-plan.md",
+      "target_sha256": "7490a1c21f234ae5b8900aec7a543830fee54d5187d286356c4534ae4ece5cac",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/docs/releases/v2.5.0.md",
+      "source_sha256": "618b1af92756d5455db9abf4d49cc47344a2b96f3527ac5361ef847d5c113682",
+      "target": ".agents/skills/cangjie-skill/docs/releases/v2.5.0.md",
+      "target_sha256": "618b1af92756d5455db9abf4d49cc47344a2b96f3527ac5361ef847d5c113682",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/docs/reports/2026-08-25-v2.1-implementation-report.md",
+      "source_sha256": "5c28d96179bf0d4cc92085235bc81c345d8f1b5f59a5646899526f082c286e72",
+      "target": ".agents/skills/cangjie-skill/docs/reports/2026-08-25-v2.1-implementation-report.md",
+      "target_sha256": "5c28d96179bf0d4cc92085235bc81c345d8f1b5f59a5646899526f082c286e72",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/docs/requirements/2026-07-21-cangjie-skill-website-prd.md",
+      "source_sha256": "81fe30eb9a02186fbf4db93f211ae3a0275ea2d54552824f6505530e612e8e0d",
+      "target": ".agents/skills/cangjie-skill/docs/requirements/2026-07-21-cangjie-skill-website-prd.md",
+      "target_sha256": "81fe30eb9a02186fbf4db93f211ae3a0275ea2d54552824f6505530e612e8e0d",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/extractors/case-extractor.md",
+      "source_sha256": "e02d9cdc96884c22f7a5e39db46b69ce0332de61f1027378b2aaa11f74fb909a",
+      "target": ".agents/skills/cangjie-skill/extractors/case-extractor.md",
+      "target_sha256": "e02d9cdc96884c22f7a5e39db46b69ce0332de61f1027378b2aaa11f74fb909a",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/extractors/counter-example-extractor.md",
+      "source_sha256": "b926fb35a9c75de4c3a085ba48346ab88cf977f0a3760d2ffd2afc8c6aca0e84",
+      "target": ".agents/skills/cangjie-skill/extractors/counter-example-extractor.md",
+      "target_sha256": "b926fb35a9c75de4c3a085ba48346ab88cf977f0a3760d2ffd2afc8c6aca0e84",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/extractors/framework-extractor.md",
+      "source_sha256": "41a27a44bcdbd86071082b4533e4ae0593b6e9619f74736368a88c01698030cc",
+      "target": ".agents/skills/cangjie-skill/extractors/framework-extractor.md",
+      "target_sha256": "41a27a44bcdbd86071082b4533e4ae0593b6e9619f74736368a88c01698030cc",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/extractors/glossary-extractor.md",
+      "source_sha256": "00a8d0d36d9e206cd3759aa3f324812cbce8e17d1944e90d984e1c671212d824",
+      "target": ".agents/skills/cangjie-skill/extractors/glossary-extractor.md",
+      "target_sha256": "00a8d0d36d9e206cd3759aa3f324812cbce8e17d1944e90d984e1c671212d824",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/extractors/principle-extractor.md",
+      "source_sha256": "1d4144aa5339c7a6ad0c4877080ff3ed424d8cb055149a299770c9303a714511",
+      "target": ".agents/skills/cangjie-skill/extractors/principle-extractor.md",
+      "target_sha256": "1d4144aa5339c7a6ad0c4877080ff3ed424d8cb055149a299770c9303a714511",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/GITHUB_REPO.md",
+      "source_sha256": "2e5bd9a2edbcb2c942417124567e9550e2a428d7fcc07b1820e9160948ff01ae",
+      "target": ".agents/skills/cangjie-skill/GITHUB_REPO.md",
+      "target_sha256": "2e5bd9a2edbcb2c942417124567e9550e2a428d7fcc07b1820e9160948ff01ae",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/LICENSE",
+      "source_sha256": "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685",
+      "target": ".agents/skills/cangjie-skill/LICENSE",
+      "target_sha256": "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/methodology/00-overview.md",
+      "source_sha256": "849a40ca94fa214da1d0390f8143842d097a7e7fd84a74f500b322d444f3618f",
+      "target": ".agents/skills/cangjie-skill/methodology/00-overview.md",
+      "target_sha256": "849a40ca94fa214da1d0390f8143842d097a7e7fd84a74f500b322d444f3618f",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/methodology/01-stage0-adler.md",
+      "source_sha256": "90d3f7cdae19808c8766e4e232b08359cabfa626eee7a101050e9cb2f2f3b45f",
+      "target": ".agents/skills/cangjie-skill/methodology/01-stage0-adler.md",
+      "target_sha256": "90d3f7cdae19808c8766e4e232b08359cabfa626eee7a101050e9cb2f2f3b45f",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/methodology/02-stage1-parallel-extract.md",
+      "source_sha256": "9a6cefeae96b14b75e976127fe3fde84025617dc553709aee52ccfedfa616777",
+      "target": ".agents/skills/cangjie-skill/methodology/02-stage1-parallel-extract.md",
+      "target_sha256": "5075fdf1d8f8ee1a8d094f5f8b85a32af2d295fa6b53d004cf178c3443324cdb",
+      "note": "Codex adaptation; see migration guide"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/methodology/03b-stage1.6-promotion-gate.md",
+      "source_sha256": "82059cb2b298f340384f6b355064ff5e2abe9b7811d670ea7b638cb4d368c099",
+      "target": ".agents/skills/cangjie-skill/methodology/03b-stage1.6-promotion-gate.md",
+      "target_sha256": "82059cb2b298f340384f6b355064ff5e2abe9b7811d670ea7b638cb4d368c099",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/methodology/03-stage1.5-triple-verify.md",
+      "source_sha256": "3b721654a18f4da3a82d0fc45a20d5400d7ec8f10243ae2b516cbd2b89918059",
+      "target": ".agents/skills/cangjie-skill/methodology/03-stage1.5-triple-verify.md",
+      "target_sha256": "3b721654a18f4da3a82d0fc45a20d5400d7ec8f10243ae2b516cbd2b89918059",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/methodology/04-stage2-ria-plus.md",
+      "source_sha256": "6f43835518e0e138d3f1caea3fc89582cd5c5ebc0e0c5124522f8889317f3be1",
+      "target": ".agents/skills/cangjie-skill/methodology/04-stage2-ria-plus.md",
+      "target_sha256": "6f43835518e0e138d3f1caea3fc89582cd5c5ebc0e0c5124522f8889317f3be1",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/methodology/05-stage3-zettelkasten.md",
+      "source_sha256": "0edf07e2940a0cfadd753a38e92451d9aaa71599c1e0440da13e13046e549a0d",
+      "target": ".agents/skills/cangjie-skill/methodology/05-stage3-zettelkasten.md",
+      "target_sha256": "0edf07e2940a0cfadd753a38e92451d9aaa71599c1e0440da13e13046e549a0d",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/methodology/06-stage4-pressure-test.md",
+      "source_sha256": "ace40a831b5f02b3ca6bdbef3f97428d5b929708ea8b29d6809f165beba4fab0",
+      "target": ".agents/skills/cangjie-skill/methodology/06-stage4-pressure-test.md",
+      "target_sha256": "ace40a831b5f02b3ca6bdbef3f97428d5b929708ea8b29d6809f165beba4fab0",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/methodology/07-stage5-deliver.md",
+      "source_sha256": "22411940543a71ad3ff10964a8a7ad9fbcf3910320c1b0a46102f50523adbf07",
+      "target": ".agents/skills/cangjie-skill/methodology/07-stage5-deliver.md",
+      "target_sha256": "e88ab4f0f8a4f3c124fb1f408120f4427b95704081af78a84965d28833db16c5",
+      "note": "Codex adaptation; see migration guide"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/README.ja.md",
+      "source_sha256": "9391c81011c54a0adb1efabce43e484db35b1fa94b9ceb08f40f48b2d0e76bdf",
+      "target": ".agents/skills/cangjie-skill/README.ja.md",
+      "target_sha256": "9391c81011c54a0adb1efabce43e484db35b1fa94b9ceb08f40f48b2d0e76bdf",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/README.md",
+      "source_sha256": "42fbce66febb2f7e7545a75f87389a4a4888f9a9801abe7248e0dc7001e20373",
+      "target": ".agents/skills/cangjie-skill/README.md",
+      "target_sha256": "42fbce66febb2f7e7545a75f87389a4a4888f9a9801abe7248e0dc7001e20373",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/README.zh-CN.md",
+      "source_sha256": "f6f1512bb4dbf3963af5d397615de46625cf0dbc4450ba31bed46676bbfc24d4",
+      "target": ".agents/skills/cangjie-skill/README.zh-CN.md",
+      "target_sha256": "f6f1512bb4dbf3963af5d397615de46625cf0dbc4450ba31bed46676bbfc24d4",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/schemas/capability.schema.json",
+      "source_sha256": "16f56d937c9f7917e07fabaf09b819d90bf1eb589136818493a0662c27878104",
+      "target": ".agents/skills/cangjie-skill/schemas/capability.schema.json",
+      "target_sha256": "16f56d937c9f7917e07fabaf09b819d90bf1eb589136818493a0662c27878104",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/schemas/capability-bundle.schema.json",
+      "source_sha256": "defb7807916bb9b7a6caad9686570d1e1352b25495abf1dd97513d2949990181",
+      "target": ".agents/skills/cangjie-skill/schemas/capability-bundle.schema.json",
+      "target_sha256": "defb7807916bb9b7a6caad9686570d1e1352b25495abf1dd97513d2949990181",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/schemas/change-set.schema.json",
+      "source_sha256": "be1bb385fe36c42fa8911909c24a1307a2625efed77420a6f82ae6c229aacbaf",
+      "target": ".agents/skills/cangjie-skill/schemas/change-set.schema.json",
+      "target_sha256": "be1bb385fe36c42fa8911909c24a1307a2625efed77420a6f82ae6c229aacbaf",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/schemas/contracts/chunk.schema.json",
+      "source_sha256": "c06ba57632aeb933c791f9f264ecb015e8b16f0c3ee3d30c89238b073433d211",
+      "target": ".agents/skills/cangjie-skill/schemas/contracts/chunk.schema.json",
+      "target_sha256": "c06ba57632aeb933c791f9f264ecb015e8b16f0c3ee3d30c89238b073433d211",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/schemas/contracts/source-document.schema.json",
+      "source_sha256": "75f01d240c012839430302afd0a3f9b0c6c4c197e87f0a8c88b46c73e7ec6641",
+      "target": ".agents/skills/cangjie-skill/schemas/contracts/source-document.schema.json",
+      "target_sha256": "75f01d240c012839430302afd0a3f9b0c6c4c197e87f0a8c88b46c73e7ec6641",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/schemas/dependency-graph.schema.json",
+      "source_sha256": "86295872221b5bd8a2d6d87ca38e5c6175ad8b792ddeaff74f56e52624741344",
+      "target": ".agents/skills/cangjie-skill/schemas/dependency-graph.schema.json",
+      "target_sha256": "86295872221b5bd8a2d6d87ca38e5c6175ad8b792ddeaff74f56e52624741344",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/schemas/eval-suite.schema.json",
+      "source_sha256": "4ca697b9a0a46f4ac7255589db1077cc36b84bed587a15a7c840acd0d04233a0",
+      "target": ".agents/skills/cangjie-skill/schemas/eval-suite.schema.json",
+      "target_sha256": "4ca697b9a0a46f4ac7255589db1077cc36b84bed587a15a7c840acd0d04233a0",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/schemas/failure-case.schema.json",
+      "source_sha256": "a9584160758e689a9943d4436892ad5b1155c484938cae049f91a232d1592be0",
+      "target": ".agents/skills/cangjie-skill/schemas/failure-case.schema.json",
+      "target_sha256": "a9584160758e689a9943d4436892ad5b1155c484938cae049f91a232d1592be0",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/schemas/output-decision.schema.json",
+      "source_sha256": "78a399819b0b80ef07f3fb27ad25b10a795d2b29e8b4095087aea18bbfeec207",
+      "target": ".agents/skills/cangjie-skill/schemas/output-decision.schema.json",
+      "target_sha256": "78a399819b0b80ef07f3fb27ad25b10a795d2b29e8b4095087aea18bbfeec207",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/schemas/registry-entry.schema.json",
+      "source_sha256": "a4521d0ae7932ea84fb60023a4c37128c00f624954297fa7eefa6fddf4aedd43",
+      "target": ".agents/skills/cangjie-skill/schemas/registry-entry.schema.json",
+      "target_sha256": "a4521d0ae7932ea84fb60023a4c37128c00f624954297fa7eefa6fddf4aedd43",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/schemas/registry-entry-v1.schema.json",
+      "source_sha256": "0d7c34f7a9bc96957eb18a15341c5bee341132cd187aa67644abe60bf2a8c35c",
+      "target": ".agents/skills/cangjie-skill/schemas/registry-entry-v1.schema.json",
+      "target_sha256": "0d7c34f7a9bc96957eb18a15341c5bee341132cd187aa67644abe60bf2a8c35c",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/schemas/registry-entry-v2.schema.json",
+      "source_sha256": "3f09403cbf3d9e65dacb29ee031b30da8db16a5e5b7d2c9bf480e1d5cd0d06de",
+      "target": ".agents/skills/cangjie-skill/schemas/registry-entry-v2.schema.json",
+      "target_sha256": "3f09403cbf3d9e65dacb29ee031b30da8db16a5e5b7d2c9bf480e1d5cd0d06de",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/schemas/source-manifest.schema.json",
+      "source_sha256": "2a7fff8c73021dc242d91634d1146d70d1371f50239ebe58d6c5e2c3b8d385ed",
+      "target": ".agents/skills/cangjie-skill/schemas/source-manifest.schema.json",
+      "target_sha256": "2a7fff8c73021dc242d91634d1146d70d1371f50239ebe58d6c5e2c3b8d385ed",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/scripts/apply_skill_patch.py",
+      "source_sha256": "2e36b9b947df716f3dbebf5a0b762ab9aeb69d2de2ac3d4c6dd25ce4a849fe55",
+      "target": ".agents/skills/cangjie-skill/scripts/apply_skill_patch.py",
+      "target_sha256": "2e36b9b947df716f3dbebf5a0b762ab9aeb69d2de2ac3d4c6dd25ce4a849fe55",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/scripts/benchmark.py",
+      "source_sha256": "70b0dfa11558208ea790180df00544dc9dca90ef129fe7df174da36889e506ea",
+      "target": ".agents/skills/cangjie-skill/scripts/benchmark.py",
+      "target_sha256": "70b0dfa11558208ea790180df00544dc9dca90ef129fe7df174da36889e506ea",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/scripts/build_chunks.py",
+      "source_sha256": "67b45f170dc9da6aa63c957b48ccf611175c73114d647fbb462125f0504af3fb",
+      "target": ".agents/skills/cangjie-skill/scripts/build_chunks.py",
+      "target_sha256": "67b45f170dc9da6aa63c957b48ccf611175c73114d647fbb462125f0504af3fb",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/scripts/build_index.py",
+      "source_sha256": "de0f860d9bde8b6580c7fc07c9334e4a8cd87865d28d742a8dbacc829dec6896",
+      "target": ".agents/skills/cangjie-skill/scripts/build_index.py",
+      "target_sha256": "de0f860d9bde8b6580c7fc07c9334e4a8cd87865d28d742a8dbacc829dec6896",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/scripts/cangjie.py",
+      "source_sha256": "8cbd3cae7d18e7d25bf5f9c3d47249006fce4ad0b3a346fcd72b6df5ee1646c9",
+      "target": ".agents/skills/cangjie-skill/scripts/cangjie.py",
+      "target_sha256": "8cbd3cae7d18e7d25bf5f9c3d47249006fce4ad0b3a346fcd72b6df5ee1646c9",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/scripts/cangjie_common.py",
+      "source_sha256": "bea665f47c2d6dd56dc99373f49f2d97d5b9516c3ad565dbcc4178518ea808d5",
+      "target": ".agents/skills/cangjie-skill/scripts/cangjie_common.py",
+      "target_sha256": "bea665f47c2d6dd56dc99373f49f2d97d5b9516c3ad565dbcc4178518ea808d5",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/scripts/compile_pack.py",
+      "source_sha256": "0531458bc1baae00d32d4f409738def25afaf51c38a57dec49511d87de8987b9",
+      "target": ".agents/skills/cangjie-skill/scripts/compile_pack.py",
+      "target_sha256": "0531458bc1baae00d32d4f409738def25afaf51c38a57dec49511d87de8987b9",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/scripts/compile_single.py",
+      "source_sha256": "5c5f316892783d76ceb5080c8a7e1112536b71924271798f6fa28f5d6261e3af",
+      "target": ".agents/skills/cangjie-skill/scripts/compile_single.py",
+      "target_sha256": "5c5f316892783d76ceb5080c8a7e1112536b71924271798f6fa28f5d6261e3af",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/scripts/count_tokens.py",
+      "source_sha256": "f15744ea6332e866b0e1880847e0ac42f02582ae64d75070d1df33c086959a6c",
+      "target": ".agents/skills/cangjie-skill/scripts/count_tokens.py",
+      "target_sha256": "f15744ea6332e866b0e1880847e0ac42f02582ae64d75070d1df33c086959a6c",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/scripts/diff_sources.py",
+      "source_sha256": "c2dc99661626d2ccd58813e5422f8911b50a14bcd608c68fda6dac533e699fff",
+      "target": ".agents/skills/cangjie-skill/scripts/diff_sources.py",
+      "target_sha256": "c2dc99661626d2ccd58813e5422f8911b50a14bcd608c68fda6dac533e699fff",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/scripts/generate_star_history.py",
+      "source_sha256": "6d9e201fd7e801eb9a2e9951fd68dae5dc487ae70cc1a6a27e292f7132d03604",
+      "target": ".agents/skills/cangjie-skill/scripts/generate_star_history.py",
+      "target_sha256": "6d9e201fd7e801eb9a2e9951fd68dae5dc487ae70cc1a6a27e292f7132d03604",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/scripts/impact_analysis.py",
+      "source_sha256": "338676d2c48a084d6e707c743b965358d74eb9a11dbbec12733d63cf17410d81",
+      "target": ".agents/skills/cangjie-skill/scripts/impact_analysis.py",
+      "target_sha256": "338676d2c48a084d6e707c743b965358d74eb9a11dbbec12733d63cf17410d81",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/scripts/repair_flow.py",
+      "source_sha256": "ca59d0b052ff2367bfbd2a6b235a94e7b3f5a569f02a3da745619986b9f3bdc8",
+      "target": ".agents/skills/cangjie-skill/scripts/repair_flow.py",
+      "target_sha256": "ca59d0b052ff2367bfbd2a6b235a94e7b3f5a569f02a3da745619986b9f3bdc8",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/scripts/run_output_evals.py",
+      "source_sha256": "99631ce29a1994b2ab292ebf503d70bc1eeaeb4ede06034444fb4d130537a75d",
+      "target": ".agents/skills/cangjie-skill/scripts/run_output_evals.py",
+      "target_sha256": "99631ce29a1994b2ab292ebf503d70bc1eeaeb4ede06034444fb4d130537a75d",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/scripts/run_trigger_evals.py",
+      "source_sha256": "06dadfc102fbe94ee0bbc637e433428062af9d0f5f29f81ee48367072a0b64e7",
+      "target": ".agents/skills/cangjie-skill/scripts/run_trigger_evals.py",
+      "target_sha256": "06dadfc102fbe94ee0bbc637e433428062af9d0f5f29f81ee48367072a0b64e7",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/scripts/select_output_strategy.py",
+      "source_sha256": "422702d52fa935d76b827eee564ae798aa1f3a0fde6031f160f1fd6b66e71d74",
+      "target": ".agents/skills/cangjie-skill/scripts/select_output_strategy.py",
+      "target_sha256": "422702d52fa935d76b827eee564ae798aa1f3a0fde6031f160f1fd6b66e71d74",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/scripts/update_flow.py",
+      "source_sha256": "ad838e38d26d2e31d7e90d23a4354cb9f88932645f80161d855303feaf98ddf2",
+      "target": ".agents/skills/cangjie-skill/scripts/update_flow.py",
+      "target_sha256": "ad838e38d26d2e31d7e90d23a4354cb9f88932645f80161d855303feaf98ddf2",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/scripts/validate_skill_pack.py",
+      "source_sha256": "7e93c1b0866dcc005a7634ba1b50833eb8ff57c69840618b40fd0e3f2c2c1d65",
+      "target": ".agents/skills/cangjie-skill/scripts/validate_skill_pack.py",
+      "target_sha256": "7e93c1b0866dcc005a7634ba1b50833eb8ff57c69840618b40fd0e3f2c2c1d65",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/SKILL.md",
+      "source_sha256": "b2320a6e1b15a2aa139dcc4742f48a5a05a85445265f655597d074661a5914ad",
+      "target": ".agents/skills/cangjie-skill/SKILL.md",
+      "target_sha256": "f5acac0124e72e24bc7933a8ba3d73e16f1020f09fc2eb05d2ee73e009216568",
+      "note": "Codex adaptation; see migration guide"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/templates/BOOK_OVERVIEW.md.template",
+      "source_sha256": "1ceaa8815674a53588a07f6bd06294bde70f0808a6c69bdb4a0876bffafc8c75",
+      "target": ".agents/skills/cangjie-skill/templates/BOOK_OVERVIEW.md.template",
+      "target_sha256": "1ceaa8815674a53588a07f6bd06294bde70f0808a6c69bdb4a0876bffafc8c75",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/templates/DIGEST.md.template",
+      "source_sha256": "34ec8d597cc7b5202080de0a4449802b19ba69c76575fcee91150a937f08fee1",
+      "target": ".agents/skills/cangjie-skill/templates/DIGEST.md.template",
+      "target_sha256": "34ec8d597cc7b5202080de0a4449802b19ba69c76575fcee91150a937f08fee1",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/templates/INDEX.md.template",
+      "source_sha256": "ce0a277ba4a0dfe12ecdf6beead5ee249ed1ff7661fcb6fd153dad76925c0f46",
+      "target": ".agents/skills/cangjie-skill/templates/INDEX.md.template",
+      "target_sha256": "ce0a277ba4a0dfe12ecdf6beead5ee249ed1ff7661fcb6fd153dad76925c0f46",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/templates/SKILL.md.template",
+      "source_sha256": "226c65a559187ddaf913460f81f32eff0fb4bd66fcbb6b70748d658929fb7311",
+      "target": ".agents/skills/cangjie-skill/templates/SKILL.md.template",
+      "target_sha256": "226c65a559187ddaf913460f81f32eff0fb4bd66fcbb6b70748d658929fb7311",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/templates/test-prompts.json.template",
+      "source_sha256": "3acd11a781f2e2c6ab2051cea0d9a3994429cb89f487d5d8c95ad59570928be3",
+      "target": ".agents/skills/cangjie-skill/templates/test-prompts.json.template",
+      "target_sha256": "3acd11a781f2e2c6ab2051cea0d9a3994429cb89f487d5d8c95ad59570928be3",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/tests/test_compile_resources.py",
+      "source_sha256": "a444a5e98e202258f1fbd5e20c7828ec0596b5a34e60e392a94536f03015cff5",
+      "target": ".agents/skills/cangjie-skill/tests/test_compile_resources.py",
+      "target_sha256": "a444a5e98e202258f1fbd5e20c7828ec0596b5a34e60e392a94536f03015cff5",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/tests/test_output_evals.py",
+      "source_sha256": "5dfc5c941e1564d5a81161b1c82ca1606e0ccc3b6251cbaf9214119349bbd2fb",
+      "target": ".agents/skills/cangjie-skill/tests/test_output_evals.py",
+      "target_sha256": "5dfc5c941e1564d5a81161b1c82ca1606e0ccc3b6251cbaf9214119349bbd2fb",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/cangjie-skill/tests/test_quality_contracts.py",
+      "source_sha256": "3a6a9ae872e562c94f74ba97e32683477039ab5afa34fb07c513fcf956c57524",
+      "target": ".agents/skills/cangjie-skill/tests/test_quality_contracts.py",
+      "target_sha256": "3a6a9ae872e562c94f74ba97e32683477039ab5afa34fb07c513fcf956c57524",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/chrome-walkthrough-flow/profiles/_TEMPLATE.md",
+      "source_sha256": "16366e7fe21666beb6b66400fedee8c74aa858ff5755d90291be1efed13a38ab",
+      "target": ".agents/skills/chrome-walkthrough-flow/profiles/_TEMPLATE.md",
+      "target_sha256": "16366e7fe21666beb6b66400fedee8c74aa858ff5755d90291be1efed13a38ab",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/chrome-walkthrough-flow/profiles/DailyWorkbench.md",
+      "source_sha256": "5f5fb261719230d1b2a13333f080527704a72ed8ea265d82b3c8abc0b0bf85ed",
+      "target": ".agents/skills/chrome-walkthrough-flow/profiles/DailyWorkbench.md",
+      "target_sha256": "afe0e9432a8f3fbc05abadd3d0e1ba5dde4ec99720543fd43512d8eaaa0f33cc",
+      "note": "Codex adaptation; see migration guide"
+    },
+    {
+      "source": ".claude/skills/chrome-walkthrough-flow/SKILL.md",
+      "source_sha256": "34ed004f2f6f5f796d8ca49a8808ffc66672e4a3f8cb964f0602c745bc48139f",
+      "target": ".agents/skills/chrome-walkthrough-flow/SKILL.md",
+      "target_sha256": "244b8fb60f304b336a7099f583eb4073b3cbede114636fd4e07dc36d6de2a88f",
+      "note": "Codex adaptation; see migration guide"
+    },
+    {
+      "source": ".claude/skills/codebase-design/DEEPENING.md",
+      "source_sha256": "5d8dc7beb023956db785e44b0e15706c1b548fa77ff45c1392bb62909f442b85",
+      "target": ".agents/skills/codebase-design/DEEPENING.md",
+      "target_sha256": "5d8dc7beb023956db785e44b0e15706c1b548fa77ff45c1392bb62909f442b85",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/codebase-design/DESIGN-IT-TWICE.md",
+      "source_sha256": "dee35d86847002dc32e9fe92c230048ee0073d7177d4444888b9dd77698f8661",
+      "target": ".agents/skills/codebase-design/DESIGN-IT-TWICE.md",
+      "target_sha256": "56d01de3a5355891323905b0f9b6fa88c5b428ba270a879b145067c4b3eff8a4",
+      "note": "Codex adaptation; see migration guide"
+    },
+    {
+      "source": ".claude/skills/codebase-design/SKILL.md",
+      "source_sha256": "750d341600c25db0bca2bae6b371cbb9a7f6a0a85ace343e7fc5b4e7d0a31d06",
+      "target": ".agents/skills/codebase-design/SKILL.md",
+      "target_sha256": "750d341600c25db0bca2bae6b371cbb9a7f6a0a85ace343e7fc5b4e7d0a31d06",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/diagnosing-bugs/scripts/hitl-loop.template.sh",
+      "source_sha256": "70dd4a531bd0e356ae87869c7c33503718630178031b9993ab9ed6c0b68256c3",
+      "target": ".agents/skills/diagnosing-bugs/scripts/hitl-loop.template.sh",
+      "target_sha256": "70dd4a531bd0e356ae87869c7c33503718630178031b9993ab9ed6c0b68256c3",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/diagnosing-bugs/SKILL.md",
+      "source_sha256": "dc9437a73750ca11270779f2b942fa06021084ec2f01188b33ccb5cd56eb6124",
+      "target": ".agents/skills/diagnosing-bugs/SKILL.md",
+      "target_sha256": "d11273d221822dfc8dd1893f4f4d5b56ecc74e37ba0630f0c57e9d7b46619194",
+      "note": "Codex adaptation; reviewed 2026-10-30 automatic diagnosis and recovery; general skill reuse plus project fallback; B006"
+    },
+    {
+      "source": ".claude/skills/doc-filing/SKILL.md",
+      "source_sha256": "bda4221e7fda49a5673859128fedffaf5440258b9c82fa454f303984cd4ab969",
+      "target": ".agents/skills/doc-filing/SKILL.md",
+      "target_sha256": "bda4221e7fda49a5673859128fedffaf5440258b9c82fa454f303984cd4ab969",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/domain-modeling/ADR-FORMAT.md",
+      "source_sha256": "ff7e396c9f0d64b7696f88305b526bbc7502e82262eb4867d66839661d40b799",
+      "target": ".agents/skills/domain-modeling/ADR-FORMAT.md",
+      "target_sha256": "ff7e396c9f0d64b7696f88305b526bbc7502e82262eb4867d66839661d40b799",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/domain-modeling/CONTEXT-FORMAT.md",
+      "source_sha256": "7416aa94c927328b52f1e7ca5bf0329c0eadc273b87d7e23725e96e0d77f91ad",
+      "target": ".agents/skills/domain-modeling/CONTEXT-FORMAT.md",
+      "target_sha256": "7416aa94c927328b52f1e7ca5bf0329c0eadc273b87d7e23725e96e0d77f91ad",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/domain-modeling/SKILL.md",
+      "source_sha256": "d023b6b772ef59f42be5250f395c3d62638c090a37bffd1c9fbfce675c1ee61a",
+      "target": ".agents/skills/domain-modeling/SKILL.md",
+      "target_sha256": "6e481862f71cd0b82fa1996ab5fed845a4d1b04416001d7d83803dc169ba6049",
+      "note": "Codex adaptation; see migration guide"
+    },
+    {
+      "source": null,
+      "source_sha256": null,
+      "target": ".agents/skills/git-guardrails-claude-code/scripts/block-dangerous-git.py",
+      "target_sha256": "aa465906e44dbac494275f251a8bd310bf12abb99f39fd39f49ceabbda3c8720",
+      "note": "Codex addition"
+    },
+    {
+      "source": ".claude/skills/git-guardrails-claude-code/scripts/block-dangerous-git.sh",
+      "source_sha256": "0ebd19f3e66a2bb7f12eabfe442f789f6e2fab92ac605f198959ac7ecffeabc0",
+      "target": ".agents/skills/git-guardrails-claude-code/scripts/block-dangerous-git.sh",
+      "target_sha256": "0ebd19f3e66a2bb7f12eabfe442f789f6e2fab92ac605f198959ac7ecffeabc0",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/git-guardrails-claude-code/SKILL.md",
+      "source_sha256": "20944a9cf1b26eddf60fadaac4acefae71caf458aa635804cb129fd44807669b",
+      "target": ".agents/skills/git-guardrails-claude-code/SKILL.md",
+      "target_sha256": "b09b761ef2d39dd72de3157a12f8fb1844dc7bb31eaae0bedad6ccda97835650",
+      "note": "Codex adaptation; see migration guide"
+    },
+    {
+      "source": ".claude/skills/grilling/SKILL.md",
+      "source_sha256": "6da8135d23e26d16b668195bb9f57212fd5bfc99982601f796a1748c9de63215",
+      "target": ".agents/skills/grilling/SKILL.md",
+      "target_sha256": "6da8135d23e26d16b668195bb9f57212fd5bfc99982601f796a1748c9de63215",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": null,
+      "source_sha256": null,
+      "target": ".agents/skills/grill-me/agents/openai.yaml",
+      "target_sha256": "a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94",
+      "note": "Codex addition"
+    },
+    {
+      "source": ".claude/skills/grill-me/SKILL.md",
+      "source_sha256": "37a365271b2ef7d8ff8ebf0b0a5dd9bf469272389ee3bf1b60342bc091aeb06a",
+      "target": ".agents/skills/grill-me/SKILL.md",
+      "target_sha256": "2dbb7a4d5968d6ee1fd954be7b8b82b2bec849ed7ed9015fbbb36fff9132fca3",
+      "note": "Codex adaptation; see migration guide"
+    },
+    {
+      "source": null,
+      "source_sha256": null,
+      "target": ".agents/skills/handoff/agents/openai.yaml",
+      "target_sha256": "a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94",
+      "note": "Codex addition"
+    },
+    {
+      "source": ".claude/skills/handoff/SKILL.md",
+      "source_sha256": "1e5df59e61558360f39f3ec9e2c203326242b53e658e65b21e2f0abf7cbcab61",
+      "target": ".agents/skills/handoff/SKILL.md",
+      "target_sha256": "75d7796686fdfd38cc774e1b80a511ff173f34942dd8ea56ef145245d4453429",
+      "note": "Codex adaptation; see migration guide"
+    },
+    {
+      "source": null,
+      "source_sha256": null,
+      "target": ".agents/skills/improve-codebase-architecture/agents/openai.yaml",
+      "target_sha256": "a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94",
+      "note": "Codex addition"
+    },
+    {
+      "source": ".claude/skills/improve-codebase-architecture/HTML-REPORT.md",
+      "source_sha256": "38bf130363740af3ba12de0d0a8dbe67c4a2497364ea42bab961928b50f3b522",
+      "target": ".agents/skills/improve-codebase-architecture/HTML-REPORT.md",
+      "target_sha256": "38bf130363740af3ba12de0d0a8dbe67c4a2497364ea42bab961928b50f3b522",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/improve-codebase-architecture/SKILL.md",
+      "source_sha256": "cb55246ea1f2536488cee7c6e025b740488f1b71e48908c0691002c22c0fe853",
+      "target": ".agents/skills/improve-codebase-architecture/SKILL.md",
+      "target_sha256": "6bad700dfbcfbecdea3c099a69005cb2b79e37d80c136736fe18f2a51c7d5fdd",
+      "note": "Codex adaptation; see migration guide"
+    },
+    {
+      "source": ".claude/skills/jev/assets/batch-triage.json",
+      "source_sha256": "1e0bfa9e27b88ead48f855c8c619870412d6692330efac083dfc4fb609e62153",
+      "target": ".agents/skills/jev/assets/batch-triage.json",
+      "target_sha256": "1e0bfa9e27b88ead48f855c8c619870412d6692330efac083dfc4fb609e62153",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev/assets/browser-route.json",
+      "source_sha256": "0d840d4fe03f1cf092dda17e9f21a45d35f84961191b4cc3efa8c2d75786920d",
+      "target": ".agents/skills/jev/assets/browser-route.json",
+      "target_sha256": "0d840d4fe03f1cf092dda17e9f21a45d35f84961191b4cc3efa8c2d75786920d",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev/assets/checkpoint.json",
+      "source_sha256": "7c4282bef5a9dd6bbd0b540774751ae7a3e8f2de892e244aa66d4c5e9e9cb1af",
+      "target": ".agents/skills/jev/assets/checkpoint.json",
+      "target_sha256": "7c4282bef5a9dd6bbd0b540774751ae7a3e8f2de892e244aa66d4c5e9e9cb1af",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev/assets/completion.json",
+      "source_sha256": "0943a5deaba41f850d52e173ac590874f7a353e84b7c713cc1472fd10b56f8c6",
+      "target": ".agents/skills/jev/assets/completion.json",
+      "target_sha256": "0943a5deaba41f850d52e173ac590874f7a353e84b7c713cc1472fd10b56f8c6",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev/assets/context.json",
+      "source_sha256": "27b55353002413b6c646cbacb0bb3a557b6ce999cfea396b5132c9b6cf61d188",
+      "target": ".agents/skills/jev/assets/context.json",
+      "target_sha256": "27b55353002413b6c646cbacb0bb3a557b6ce999cfea396b5132c9b6cf61d188",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev/assets/document-block.json",
+      "source_sha256": "08515a6fa2b9fdf0c3c659b31a20ec78883792ee5defb6ac9e5dcae440612c4b",
+      "target": ".agents/skills/jev/assets/document-block.json",
+      "target_sha256": "08515a6fa2b9fdf0c3c659b31a20ec78883792ee5defb6ac9e5dcae440612c4b",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev/assets/prompt_to_jev.py",
+      "source_sha256": "87a6498e3c93d95917a0e0b615bcf0e053ab5a209fcfc3714aa5258c067dfaf6",
+      "target": ".agents/skills/jev/assets/prompt_to_jev.py",
+      "target_sha256": "87a6498e3c93d95917a0e0b615bcf0e053ab5a209fcfc3714aa5258c067dfaf6",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev/assets/prompt-conversion-cases.json",
+      "source_sha256": "db3bf432b39a7c402a8294fbf83125923d7c917b109fa26ad86de17aec9e9005",
+      "target": ".agents/skills/jev/assets/prompt-conversion-cases.json",
+      "target_sha256": "db3bf432b39a7c402a8294fbf83125923d7c917b109fa26ad86de17aec9e9005",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev/assets/prompt-to-jev.json",
+      "source_sha256": "672757de7304c1656cb91ef75030f875fe953ed9b9cc5ac8921817af75c6d7a5",
+      "target": ".agents/skills/jev/assets/prompt-to-jev.json",
+      "target_sha256": "672757de7304c1656cb91ef75030f875fe953ed9b9cc5ac8921817af75c6d7a5",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev/assets/routing.json",
+      "source_sha256": "96202f64c031e88c8d34d751720ea39504f62a27923f5ef6182694fbd10ebd6d",
+      "target": ".agents/skills/jev/assets/routing.json",
+      "target_sha256": "96202f64c031e88c8d34d751720ea39504f62a27923f5ef6182694fbd10ebd6d",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev/assets/rubric.json",
+      "source_sha256": "2e1a730d06da7aa4eba257a3ccad66080bdd70d53a474a530b3ace92a4986b76",
+      "target": ".agents/skills/jev/assets/rubric.json",
+      "target_sha256": "2e1a730d06da7aa4eba257a3ccad66080bdd70d53a474a530b3ace92a4986b76",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev/assets/semantic-rules.json",
+      "source_sha256": "de5c5717382c3ece8010154f3e0b6813028c3b7a9ff981d62a2e3fa4855f8514",
+      "target": ".agents/skills/jev/assets/semantic-rules.json",
+      "target_sha256": "de5c5717382c3ece8010154f3e0b6813028c3b7a9ff981d62a2e3fa4855f8514",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev/assets/span-selection.json",
+      "source_sha256": "e9132d1cd4b163ce7fea8a4edbd3c04a4fd6e424759364df7b1d49a6e7fe8b35",
+      "target": ".agents/skills/jev/assets/span-selection.json",
+      "target_sha256": "e9132d1cd4b163ce7fea8a4edbd3c04a4fd6e424759364df7b1d49a6e7fe8b35",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev/assets/support-labels.json",
+      "source_sha256": "44e57d1437e5916bdcd00fc1eb9429c99a93db60230eaf6e04e0e56e5915e6db",
+      "target": ".agents/skills/jev/assets/support-labels.json",
+      "target_sha256": "44e57d1437e5916bdcd00fc1eb9429c99a93db60230eaf6e04e0e56e5915e6db",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev/assets/triage.json",
+      "source_sha256": "43ad5761ae88b9ef19572e02fe432b717335851cf2bdb2020b74c5849463bf7a",
+      "target": ".agents/skills/jev/assets/triage.json",
+      "target_sha256": "43ad5761ae88b9ef19572e02fe432b717335851cf2bdb2020b74c5849463bf7a",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev/assets/voice-style.json",
+      "source_sha256": "e3fd0b59a8a6ddf13022711ced7a868b6d320fd027ae8fc8a76927526d048e94",
+      "target": ".agents/skills/jev/assets/voice-style.json",
+      "target_sha256": "e3fd0b59a8a6ddf13022711ced7a868b6d320fd027ae8fc8a76927526d048e94",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev/LICENSE",
+      "source_sha256": "a4bcb840162082bbe27b63e6d7984596984e48d0d30630a664e213317b3474e1",
+      "target": ".agents/skills/jev/LICENSE",
+      "target_sha256": "a4bcb840162082bbe27b63e6d7984596984e48d0d30630a664e213317b3474e1",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev/references/agent-recipes.md",
+      "source_sha256": "cb24cd5e7fc6f9483f0fe39351523fdec77b783d6a9e0d4e830773a8bc6aef36",
+      "target": ".agents/skills/jev/references/agent-recipes.md",
+      "target_sha256": "cb24cd5e7fc6f9483f0fe39351523fdec77b783d6a9e0d4e830773a8bc6aef36",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev/references/api.md",
+      "source_sha256": "a6b1149d5adc27edc20a8c0c96135c5c3223c58b2c8a83c07d0cad6e6f666112",
+      "target": ".agents/skills/jev/references/api.md",
+      "target_sha256": "a6b1149d5adc27edc20a8c0c96135c5c3223c58b2c8a83c07d0cad6e6f666112",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev/references/calibration.md",
+      "source_sha256": "a1de547d9cfe287c865f995a7967f729c482c7e88df1fe78cac8d263a3a63164",
+      "target": ".agents/skills/jev/references/calibration.md",
+      "target_sha256": "a1de547d9cfe287c865f995a7967f729c482c7e88df1fe78cac8d263a3a63164",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev/references/checkpoints.md",
+      "source_sha256": "41810f3bfe8fde4c8463bfd9d686e5cec10b0818b9b8e655a23b8d0709938f27",
+      "target": ".agents/skills/jev/references/checkpoints.md",
+      "target_sha256": "41810f3bfe8fde4c8463bfd9d686e5cec10b0818b9b8e655a23b8d0709938f27",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev/references/community.md",
+      "source_sha256": "d18f10151350606f8e1b58a58e8cb7cc9d153e30d17ec518747d2af231f02e25",
+      "target": ".agents/skills/jev/references/community.md",
+      "target_sha256": "d18f10151350606f8e1b58a58e8cb7cc9d153e30d17ec518747d2af231f02e25",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev/references/context.md",
+      "source_sha256": "d6cf35171070fb5b4f7a7377470b61c7338c84890aa676b46b963262ee2d8ce9",
+      "target": ".agents/skills/jev/references/context.md",
+      "target_sha256": "d6cf35171070fb5b4f7a7377470b61c7338c84890aa676b46b963262ee2d8ce9",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev/references/context-and-throughput.md",
+      "source_sha256": "086bbac71159a14038a9fc6d64fc9ba45499c8f30582e1a89333c029d9b7fa1a",
+      "target": ".agents/skills/jev/references/context-and-throughput.md",
+      "target_sha256": "086bbac71159a14038a9fc6d64fc9ba45499c8f30582e1a89333c029d9b7fa1a",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev/references/customization.md",
+      "source_sha256": "dfd6774e56efdf43e0196f72e344c63fb00a40e208bea2fc7ed8ff7f1b0414e1",
+      "target": ".agents/skills/jev/references/customization.md",
+      "target_sha256": "dfd6774e56efdf43e0196f72e344c63fb00a40e208bea2fc7ed8ff7f1b0414e1",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev/references/decision-datasets.md",
+      "source_sha256": "c26cfb1af777f4e24f76abb4cd4ef0d1ef37d51d6b1afd9e46c5594ed70f782f",
+      "target": ".agents/skills/jev/references/decision-datasets.md",
+      "target_sha256": "c26cfb1af777f4e24f76abb4cd4ef0d1ef37d51d6b1afd9e46c5594ed70f782f",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev/references/ecosystem.md",
+      "source_sha256": "7f1199018e8b6af3c0910faa2feb85b98c33f52298f51eaefa7668e4537e33bf",
+      "target": ".agents/skills/jev/references/ecosystem.md",
+      "target_sha256": "7f1199018e8b6af3c0910faa2feb85b98c33f52298f51eaefa7668e4537e33bf",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev/references/guide.md",
+      "source_sha256": "ea0ff617e1bb521d2df408d1ef06e9a226d25de686748806cfaf820d4e2fc5d7",
+      "target": ".agents/skills/jev/references/guide.md",
+      "target_sha256": "ea0ff617e1bb521d2df408d1ef06e9a226d25de686748806cfaf820d4e2fc5d7",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev/references/human-recipes.md",
+      "source_sha256": "5453deff9d9ba3e348a81d4c947c261c367928261090ebde8d9f7d276e06a422",
+      "target": ".agents/skills/jev/references/human-recipes.md",
+      "target_sha256": "5453deff9d9ba3e348a81d4c947c261c367928261090ebde8d9f7d276e06a422",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev/references/implementation-patterns.md",
+      "source_sha256": "288ea46b6f751f8a83b7fcf91875f1acbe3a856e2273a3df5244e309b8609623",
+      "target": ".agents/skills/jev/references/implementation-patterns.md",
+      "target_sha256": "288ea46b6f751f8a83b7fcf91875f1acbe3a856e2273a3df5244e309b8609623",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev/references/index.md",
+      "source_sha256": "8b505da21f488a47be4229105575971c74771bd5352fe0cdcefdeeb57f7d9687",
+      "target": ".agents/skills/jev/references/index.md",
+      "target_sha256": "8b505da21f488a47be4229105575971c74771bd5352fe0cdcefdeeb57f7d9687",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev/references/intake-2026-09-21.md",
+      "source_sha256": "d4b3055c9713a92ab25fc4b32603d63811b071be78453b6f0c97eac2437fa194",
+      "target": ".agents/skills/jev/references/intake-2026-09-21.md",
+      "target_sha256": "d4b3055c9713a92ab25fc4b32603d63811b071be78453b6f0c97eac2437fa194",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev/references/intake-2026-09-22.md",
+      "source_sha256": "6d9add6239a6226916b9933b54d85fd46e431fdf32555f429a9b7e6c99e8c645",
+      "target": ".agents/skills/jev/references/intake-2026-09-22.md",
+      "target_sha256": "6d9add6239a6226916b9933b54d85fd46e431fdf32555f429a9b7e6c99e8c645",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev/references/pitfalls.md",
+      "source_sha256": "1c783a56d31734d6b03175e2b20aae8703c1cd10967b1f132042f8996d2c5453",
+      "target": ".agents/skills/jev/references/pitfalls.md",
+      "target_sha256": "1c783a56d31734d6b03175e2b20aae8703c1cd10967b1f132042f8996d2c5453",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev/references/prompt-to-jev.md",
+      "source_sha256": "6d725c50f6c86c271c174c83ec308db758d324c647bd03ca44e73e17cfd12acc",
+      "target": ".agents/skills/jev/references/prompt-to-jev.md",
+      "target_sha256": "6d725c50f6c86c271c174c83ec308db758d324c647bd03ca44e73e17cfd12acc",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev/references/question-design.md",
+      "source_sha256": "1c509436d86f96e7c753fa26186c7e45e3a4807e6ec3e24d4c5fc6a3bd3fef96",
+      "target": ".agents/skills/jev/references/question-design.md",
+      "target_sha256": "1c509436d86f96e7c753fa26186c7e45e3a4807e6ec3e24d4c5fc6a3bd3fef96",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev/references/routing.md",
+      "source_sha256": "656c56b192656beb2c854705b45ca098c24740791c9882bace9c948202299dc1",
+      "target": ".agents/skills/jev/references/routing.md",
+      "target_sha256": "656c56b192656beb2c854705b45ca098c24740791c9882bace9c948202299dc1",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev/references/scenarios.md",
+      "source_sha256": "affb5dacd3a3f46a0dfa6f3281145337083b98ed1ace2421d577dee5e4be19a7",
+      "target": ".agents/skills/jev/references/scenarios.md",
+      "target_sha256": "affb5dacd3a3f46a0dfa6f3281145337083b98ed1ace2421d577dee5e4be19a7",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev/references/setup.md",
+      "source_sha256": "3a6199941248c1ab550dfa37e29ae27dfee3f364c4407bda8fe48ee7741b49ca",
+      "target": ".agents/skills/jev/references/setup.md",
+      "target_sha256": "3a6199941248c1ab550dfa37e29ae27dfee3f364c4407bda8fe48ee7741b49ca",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev/references/simulation.md",
+      "source_sha256": "3c9aa080762035f1f3c30dfa3968ef622cd5a56b92d4335914c80ceadf2b38c1",
+      "target": ".agents/skills/jev/references/simulation.md",
+      "target_sha256": "3c9aa080762035f1f3c30dfa3968ef622cd5a56b92d4335914c80ceadf2b38c1",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev/references/twitter-workflows.md",
+      "source_sha256": "2020f43a7696ecbf711de4c507725c49758cfcef3750edc5cd9e288f9e221c14",
+      "target": ".agents/skills/jev/references/twitter-workflows.md",
+      "target_sha256": "2020f43a7696ecbf711de4c507725c49758cfcef3750edc5cd9e288f9e221c14",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev/references/x-intake-2026-09-20.md",
+      "source_sha256": "332b264c51b9415904ec076f3077f0aa1b874a9d645706a7bc0c6c50c028725f",
+      "target": ".agents/skills/jev/references/x-intake-2026-09-20.md",
+      "target_sha256": "332b264c51b9415904ec076f3077f0aa1b874a9d645706a7bc0c6c50c028725f",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev/scripts/jev.py",
+      "source_sha256": "59420f89b5e2ccd0322e55367302f0bb68cf5beeccb3bcef7218afacc8b5b6d0",
+      "target": ".agents/skills/jev/scripts/jev.py",
+      "target_sha256": "59420f89b5e2ccd0322e55367302f0bb68cf5beeccb3bcef7218afacc8b5b6d0",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev/SKILL.md",
+      "source_sha256": "62bdf83ec20442b96102c43697ec30886d134eafd7d06410f8fa8773eaa14a4a",
+      "target": ".agents/skills/jev/SKILL.md",
+      "target_sha256": "62bdf83ec20442b96102c43697ec30886d134eafd7d06410f8fa8773eaa14a4a",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev-act/assets/example.json",
+      "source_sha256": "382398c91a1c8b3aa65f43e795116c14d761609ecaa71d47cf34414cd1960f47",
+      "target": ".agents/skills/jev-act/assets/example.json",
+      "target_sha256": "382398c91a1c8b3aa65f43e795116c14d761609ecaa71d47cf34414cd1960f47",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev-act/assets/world.json",
+      "source_sha256": "f9cc4729246387a12cda9964127d607394deb4a5375319771fcd7c9335af4c27",
+      "target": ".agents/skills/jev-act/assets/world.json",
+      "target_sha256": "f9cc4729246387a12cda9964127d607394deb4a5375319771fcd7c9335af4c27",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev-act/LICENSE",
+      "source_sha256": "a4bcb840162082bbe27b63e6d7984596984e48d0d30630a664e213317b3474e1",
+      "target": ".agents/skills/jev-act/LICENSE",
+      "target_sha256": "a4bcb840162082bbe27b63e6d7984596984e48d0d30630a664e213317b3474e1",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev-act/references/scenarios.md",
+      "source_sha256": "bc8d77af8b661b86d8f8c871519771bad473c21d8d088394f2f90f8fbc9e2d35",
+      "target": ".agents/skills/jev-act/references/scenarios.md",
+      "target_sha256": "bc8d77af8b661b86d8f8c871519771bad473c21d8d088394f2f90f8fbc9e2d35",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev-act/references/ui.md",
+      "source_sha256": "d9870a868b87e298de1cf2db2e095bb069f407e039551e27b4e0a240cefd3aa1",
+      "target": ".agents/skills/jev-act/references/ui.md",
+      "target_sha256": "d9870a868b87e298de1cf2db2e095bb069f407e039551e27b4e0a240cefd3aa1",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev-act/references/world.md",
+      "source_sha256": "f0de29cd4957d19532f6dc9e4408c1d1c013758a218931701caedbc56ce5f0e2",
+      "target": ".agents/skills/jev-act/references/world.md",
+      "target_sha256": "f0de29cd4957d19532f6dc9e4408c1d1c013758a218931701caedbc56ce5f0e2",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev-act/SKILL.md",
+      "source_sha256": "63486f4a74760b379bb4cbcf704d6648d9452d7e714fc689d48d0dc91d2b28b1",
+      "target": ".agents/skills/jev-act/SKILL.md",
+      "target_sha256": "63486f4a74760b379bb4cbcf704d6648d9452d7e714fc689d48d0dc91d2b28b1",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev-documents/assets/example.json",
+      "source_sha256": "ccbab1ae70d2c65a22303bb54af9f404dbf262893846e5d7813a5129b10d4fc2",
+      "target": ".agents/skills/jev-documents/assets/example.json",
+      "target_sha256": "ccbab1ae70d2c65a22303bb54af9f404dbf262893846e5d7813a5129b10d4fc2",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev-documents/assets/find-code.json",
+      "source_sha256": "86b0be2dec70c7e732d059d05be8850d84275f648bc8eeb075c558b5dfbba62b",
+      "target": ".agents/skills/jev-documents/assets/find-code.json",
+      "target_sha256": "86b0be2dec70c7e732d059d05be8850d84275f648bc8eeb075c558b5dfbba62b",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev-documents/LICENSE",
+      "source_sha256": "a4bcb840162082bbe27b63e6d7984596984e48d0d30630a664e213317b3474e1",
+      "target": ".agents/skills/jev-documents/LICENSE",
+      "target_sha256": "a4bcb840162082bbe27b63e6d7984596984e48d0d30630a664e213317b3474e1",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev-documents/references/find-code.md",
+      "source_sha256": "ee85cbc9bc5a98a7fba0de69da54e80edba83105e37929622fccb8835c78a300",
+      "target": ".agents/skills/jev-documents/references/find-code.md",
+      "target_sha256": "ee85cbc9bc5a98a7fba0de69da54e80edba83105e37929622fccb8835c78a300",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev-documents/references/scenarios.md",
+      "source_sha256": "f68ade92944c5b54bd9c17e15d8c25afbf7dec8fb34a9e3cfa0306b739b9c369",
+      "target": ".agents/skills/jev-documents/references/scenarios.md",
+      "target_sha256": "f68ade92944c5b54bd9c17e15d8c25afbf7dec8fb34a9e3cfa0306b739b9c369",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev-documents/SKILL.md",
+      "source_sha256": "cc5c779e689249fdcaf62f19513133c285ed6045fc0748ea308c99f0f22c16b0",
+      "target": ".agents/skills/jev-documents/SKILL.md",
+      "target_sha256": "cc5c779e689249fdcaf62f19513133c285ed6045fc0748ea308c99f0f22c16b0",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev-eval/agents/openai.yaml",
+      "source_sha256": "e74c8fcca8f30aed2ae57a277431de5fc5269fc4995b27180bf026c2f36a0e37",
+      "target": ".agents/skills/jev-eval/agents/openai.yaml",
+      "target_sha256": "e74c8fcca8f30aed2ae57a277431de5fc5269fc4995b27180bf026c2f36a0e37",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev-eval/assets/code-review.json",
+      "source_sha256": "1b08891603232eed3a11570c925baac1db58b59f6b8edeb4eb945381d993551f",
+      "target": ".agents/skills/jev-eval/assets/code-review.json",
+      "target_sha256": "1b08891603232eed3a11570c925baac1db58b59f6b8edeb4eb945381d993551f",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev-eval/assets/example.json",
+      "source_sha256": "ee2cf58ccb3d452b83c54013324566597fc81769fd03112dd2471d0e4cdc956b",
+      "target": ".agents/skills/jev-eval/assets/example.json",
+      "target_sha256": "ee2cf58ccb3d452b83c54013324566597fc81769fd03112dd2471d0e4cdc956b",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev-eval/assets/transcripts.jsonl",
+      "source_sha256": "f4b9b8357635cc6f68bb3a74223266318108047f5d5823c47abe220619c0029e",
+      "target": ".agents/skills/jev-eval/assets/transcripts.jsonl",
+      "target_sha256": "f4b9b8357635cc6f68bb3a74223266318108047f5d5823c47abe220619c0029e",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev-eval/LICENSE",
+      "source_sha256": "a4bcb840162082bbe27b63e6d7984596984e48d0d30630a664e213317b3474e1",
+      "target": ".agents/skills/jev-eval/LICENSE",
+      "target_sha256": "a4bcb840162082bbe27b63e6d7984596984e48d0d30630a664e213317b3474e1",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev-eval/references/code-review.md",
+      "source_sha256": "868b28a29e228f6a358c5869b237cf361a82b36fcc4f04d87221698a9d6e8d80",
+      "target": ".agents/skills/jev-eval/references/code-review.md",
+      "target_sha256": "868b28a29e228f6a358c5869b237cf361a82b36fcc4f04d87221698a9d6e8d80",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev-eval/references/safety.md",
+      "source_sha256": "0de166961baad2f5abf22faa61b4c0f83bac269279404d28d214e357cf8c69a8",
+      "target": ".agents/skills/jev-eval/references/safety.md",
+      "target_sha256": "0de166961baad2f5abf22faa61b4c0f83bac269279404d28d214e357cf8c69a8",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev-eval/references/scenarios.md",
+      "source_sha256": "81310a9de745ac4343d1e60c0bfb27d2ec2f42374d86c888caefd7ff38fbfc9b",
+      "target": ".agents/skills/jev-eval/references/scenarios.md",
+      "target_sha256": "81310a9de745ac4343d1e60c0bfb27d2ec2f42374d86c888caefd7ff38fbfc9b",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev-eval/references/workflows.md",
+      "source_sha256": "a325ec903a8dc168a561966bc1e5d88a75d3c9eb3255c476aebb6110894feacf",
+      "target": ".agents/skills/jev-eval/references/workflows.md",
+      "target_sha256": "a325ec903a8dc168a561966bc1e5d88a75d3c9eb3255c476aebb6110894feacf",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev-eval/scripts/prepare.py",
+      "source_sha256": "8bd08734ba17d8ed2d3c4868ca3f1c657a9114e94e7fbe8e9e9a96895d065d1a",
+      "target": ".agents/skills/jev-eval/scripts/prepare.py",
+      "target_sha256": "8bd08734ba17d8ed2d3c4868ca3f1c657a9114e94e7fbe8e9e9a96895d065d1a",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev-eval/SKILL.md",
+      "source_sha256": "512b4836f03edca88e879f24dbfdeb830e1bb5aa32fa5d4527dc52f7c2380cd4",
+      "target": ".agents/skills/jev-eval/SKILL.md",
+      "target_sha256": "512b4836f03edca88e879f24dbfdeb830e1bb5aa32fa5d4527dc52f7c2380cd4",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev-triage/assets/example.json",
+      "source_sha256": "d8bf841647e84b89b77aee10a03a339d312243586bf0211eaef20a5ce79148ce",
+      "target": ".agents/skills/jev-triage/assets/example.json",
+      "target_sha256": "d8bf841647e84b89b77aee10a03a339d312243586bf0211eaef20a5ce79148ce",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev-triage/LICENSE",
+      "source_sha256": "a4bcb840162082bbe27b63e6d7984596984e48d0d30630a664e213317b3474e1",
+      "target": ".agents/skills/jev-triage/LICENSE",
+      "target_sha256": "a4bcb840162082bbe27b63e6d7984596984e48d0d30630a664e213317b3474e1",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev-triage/references/scenarios.md",
+      "source_sha256": "aad58a68106e93d424e843452aff04926bc40008b05fc1811f9248a19afb978d",
+      "target": ".agents/skills/jev-triage/references/scenarios.md",
+      "target_sha256": "aad58a68106e93d424e843452aff04926bc40008b05fc1811f9248a19afb978d",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev-triage/references/smoke-test.md",
+      "source_sha256": "889acdbde5b329f62a6bca1cddb31b3597dbd80e134856c180988aafcdeb95d0",
+      "target": ".agents/skills/jev-triage/references/smoke-test.md",
+      "target_sha256": "889acdbde5b329f62a6bca1cddb31b3597dbd80e134856c180988aafcdeb95d0",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/jev-triage/SKILL.md",
+      "source_sha256": "686906ada7902701ea959ae4857256d3f6bb7181cdb35b0a89132c13aa507df6",
+      "target": ".agents/skills/jev-triage/SKILL.md",
+      "target_sha256": "686906ada7902701ea959ae4857256d3f6bb7181cdb35b0a89132c13aa507df6",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": null,
+      "source_sha256": null,
+      "target": ".agents/skills/judgment-practice/agents/openai.yaml",
+      "target_sha256": "a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94",
+      "note": "Codex addition"
+    },
+    {
+      "source": ".claude/skills/judgment-practice/data/decisions.md",
+      "source_sha256": "d576ddcc37911caf2dfeb494be47eaefde981ef64be0cda0c9d0c9c848818983",
+      "target": ".agents/skills/judgment-practice/data/decisions.md",
+      "target_sha256": "d576ddcc37911caf2dfeb494be47eaefde981ef64be0cda0c9d0c9c848818983",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/judgment-practice/data/predictions.md",
+      "source_sha256": "e31e6b4d69d2efd317649a698b4f802f5bd7361040d8dd9560c4809f56159cb8",
+      "target": ".agents/skills/judgment-practice/data/predictions.md",
+      "target_sha256": "e31e6b4d69d2efd317649a698b4f802f5bd7361040d8dd9560c4809f56159cb8",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/judgment-practice/SKILL.md",
+      "source_sha256": "fb8ab0c95891c71dc864db51fff4b5ebbf3d83106789dc1101597e5277959fb6",
+      "target": ".agents/skills/judgment-practice/SKILL.md",
+      "target_sha256": "02457450acca788739f6ee99c1f29265c02c7f4a8452d3b390240df578744181",
+      "note": "Codex adaptation; see migration guide"
+    },
+    {
+      "source": ".claude/skills/judgment-practice/templates/decision-entry.md",
+      "source_sha256": "58f957191b65572a828117d52b81fc5ea18f7142003e660715bb321fedd66822",
+      "target": ".agents/skills/judgment-practice/templates/decision-entry.md",
+      "target_sha256": "58f957191b65572a828117d52b81fc5ea18f7142003e660715bb321fedd66822",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/judgment-practice/templates/prediction-entry.md",
+      "source_sha256": "8945377c35ac6ca0ac58b59659a3a64647e82a14da4b047abe7269f1c55a0d19",
+      "target": ".agents/skills/judgment-practice/templates/prediction-entry.md",
+      "target_sha256": "8945377c35ac6ca0ac58b59659a3a64647e82a14da4b047abe7269f1c55a0d19",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/prompt-refine/evals/evals.json",
+      "source_sha256": "4c610cc7577b0869cd56d7d59e7aab3b70669a209f122ad403509fdd73508c98",
+      "target": ".agents/skills/prompt-refine/evals/evals.json",
+      "target_sha256": "4c610cc7577b0869cd56d7d59e7aab3b70669a209f122ad403509fdd73508c98",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/prompt-refine/SKILL.md",
+      "source_sha256": "8ff7722a779a9d02e1493545b58b53665f2196397800d1548a35395b70200ec7",
+      "target": ".agents/skills/prompt-refine/SKILL.md",
+      "target_sha256": "d15d092361921e2e0d622cffddac683e5b5b7bc1aaa3ca3819c6c3db32a5e057",
+      "note": "Codex adaptation; see migration guide"
+    },
+    {
+      "source": ".claude/skills/research/SKILL.md",
+      "source_sha256": "20ad1c91404959551a5ec78b8b2ccc8c4ac4f90f24d778c8f5958214c0fa90af",
+      "target": ".agents/skills/research/SKILL.md",
+      "target_sha256": "4e4d3101c5efbc3978a6c600b84d91c6944daa22701dcdd30d8c287b5d50061d",
+      "note": "Codex adaptation; see migration guide"
+    },
+    {
+      "source": ".claude/skills/resolving-merge-conflicts/SKILL.md",
+      "source_sha256": "ccf213ac56928d81be10c9ecef31553bb16cd43a747807f57d63447e9914847a",
+      "target": ".agents/skills/resolving-merge-conflicts/SKILL.md",
+      "target_sha256": "ccf213ac56928d81be10c9ecef31553bb16cd43a747807f57d63447e9914847a",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": null,
+      "source_sha256": null,
+      "target": ".agents/skills/retro/agents/openai.yaml",
+      "target_sha256": "a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94",
+      "note": "Codex addition"
+    },
+    {
+      "source": ".claude/skills/retro/SKILL.md",
+      "source_sha256": "a8ed3de8258b0d3c449e210528e40893097025d8bdb4cddc1132cd23f64174de",
+      "target": ".agents/skills/retro/SKILL.md",
+      "target_sha256": "15867fbfc58be0e133cea69b8e18ed01eac77a32b08d61ee6daa7b7cae52124a",
+      "note": "Codex adaptation; see migration guide"
+    },
+    {
+      "source": ".claude/skills/tdd/mocking.md",
+      "source_sha256": "1fbb14e2866f508d6706ba73e20da4372a0ef506ffa29d9a6271df1a5aff3d82",
+      "target": ".agents/skills/tdd/mocking.md",
+      "target_sha256": "1fbb14e2866f508d6706ba73e20da4372a0ef506ffa29d9a6271df1a5aff3d82",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/tdd/SKILL.md",
+      "source_sha256": "5da083596be67f6c79cf1ad21697307793a5db713405d5a54bd02c6186c78ed3",
+      "target": ".agents/skills/tdd/SKILL.md",
+      "target_sha256": "55edc86c267e5515e4e28d84edfe45c99a7bb8d14539a62af927fdbccd6ff92e",
+      "note": "Codex adaptation; see migration guide"
+    },
+    {
+      "source": ".claude/skills/tdd/tests.md",
+      "source_sha256": "89f7075018b5eaf8abd4802d1c4fa2adf35088d4ae92ab2052d983bad61d89a6",
+      "target": ".agents/skills/tdd/tests.md",
+      "target_sha256": "89f7075018b5eaf8abd4802d1c4fa2adf35088d4ae92ab2052d983bad61d89a6",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/wizard/SKILL.md",
+      "source_sha256": "5b408c9544f7c44a2498be71621e42deceeb8a1b2cd19eaf23d7127d58a27464",
+      "target": ".agents/skills/wizard/SKILL.md",
+      "target_sha256": "5b408c9544f7c44a2498be71621e42deceeb8a1b2cd19eaf23d7127d58a27464",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/wizard/template.sh",
+      "source_sha256": "24b9f4cc8c0f92a989c027cf610acfbefca5677e0561c9c88ac4ee2ab2b51559",
+      "target": ".agents/skills/wizard/template.sh",
+      "target_sha256": "24b9f4cc8c0f92a989c027cf610acfbefca5677e0561c9c88ac4ee2ab2b51559",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/writing-for-agents/SKILL.md",
+      "source_sha256": "a18001754b900227db216898a4d8e3e8e84c6a3d51ceaf561c66645d09116c24",
+      "target": ".agents/skills/writing-for-agents/SKILL.md",
+      "target_sha256": "a18001754b900227db216898a4d8e3e8e84c6a3d51ceaf561c66645d09116c24",
+      "note": "Complete resource copy"
+    },
+    {
+      "source": ".claude/skills/writing-for-agents/SKILL-MECHANICS.md",
+      "source_sha256": "d99e304a30e4b8550ef6c7a458e50bfb0734ca7c9052fa7017ac105913c73352",
+      "target": ".agents/skills/writing-for-agents/SKILL-MECHANICS.md",
+      "target_sha256": "35c14d8bdda958fbf745bc009efcaad13e6ef51d039dc7286a91cf702c5be2ec",
+      "note": "Codex adaptation; see migration guide"
+    },
+    {
+      "source": ".claude/settings.json",
+      "source_sha256": "fd047fd03020cd4c6153a8f2c1ba92a5c1531c83a103190c2b186edc5eb4730e",
+      "target": ".codex/hooks.json",
+      "target_sha256": "016bb8dea53c1bc13908511ac31600ad3a2d2d2d6379a06035852a81b368d276",
+      "note": "Codex adaptation; see migration guide"
+    },
+    {
+      "source": ".claude/hooks/gate.sh",
+      "source_sha256": "28bc405976403b74c53e5ff108f6a626fc99bca2c38692ed0c2c0386e5476161",
+      "target": ".codex/hooks/gate.ps1",
+      "target_sha256": "290c6c2ee4b26ec890fac08fd0deb72a3affdc2769878364345cf8ab69626f4a",
+      "note": "Codex adaptation; see migration guide"
+    },
+    {
+      "source": ".claude/hooks/gate.py",
+      "source_sha256": "fc3347a20d9a36c3c558d8c391081a80ead26002e7ea9223b357c7fd56132eea",
+      "target": ".codex/hooks/gate.py",
+      "target_sha256": "f50ec33f68ea3cd499f8a7259eb402bedb9d60ec45a51f0f3cdbb189d5dc7663",
+      "note": "Codex adaptation; see migration guide"
+    },
+    {
+      "source": ".claude/hooks/gate.sh",
+      "source_sha256": "28bc405976403b74c53e5ff108f6a626fc99bca2c38692ed0c2c0386e5476161",
+      "target": ".codex/hooks/gate.sh",
+      "target_sha256": "ec10e1a498733d9c1cd3f4e86d35c8fa21adc4d87f6814fe85534151c1bc3a89",
+      "note": "Codex adaptation; see migration guide"
+    },
+    {
+      "source": "CLAUDE.md",
+      "source_sha256": "e71db996bf14e3cd13b8f8059bb049752d39363a9b86cea2f4bc49614ed8288a",
+      "target": "AGENTS.md",
+      "target_sha256": "862229b1cbc3b02e35a9a5278663d063de2f62061e34826048c57308083789f0",
+      "note": "Codex adaptation; reviewed 2026-10-30 prior approved dedicated browser entry pointer only; B005"
+    },
+    {
+      "source": null,
+      "source_sha256": null,
+      "target": "docs/guides/Codex项目迁移-指南.md",
+      "target_sha256": "7d810286e4e933afc4494f7e111faafe5dfdba73e835ad4928b527a20d084cf5",
+      "note": "Codex addition"
+    },
+    {
+      "source": null,
+      "source_sha256": null,
+      "target": "scripts/build_codex_manifest.ps1",
+      "target_sha256": "e2bbd68305bb25acf61f2041ef8d1713b60e9a4c0c60175ae0f732f39df8deea",
+      "note": "Codex addition"
+    },
+    {
+      "source": null,
+      "source_sha256": null,
+      "target": "scripts/check_codex_migration.py",
+      "target_sha256": "3ea7d9708ea5258bf765fbf2f1aacdb3a239dfb3ac209f21f0e936be27c0f2c9",
+      "note": "Codex addition"
+    },
+    {
+      "source": null,
+      "source_sha256": null,
+      "target": "test_codex_migration.py",
+      "target_sha256": "a0b73807de63df34dd0dee4e17a4432cbaea367126a009bb5b46e2311c7f7b35",
+      "note": "Codex addition"
+    }
+  ]
+}

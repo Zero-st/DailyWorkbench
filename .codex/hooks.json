@@ -1,0 +1,18 @@
+{
+  "description": "DailyWorkbench Codex 收尾门禁；清单真源是 check_all.py",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$(git rev-parse --show-toplevel)/.codex/hooks/gate.sh\"",
+            "commandWindows": "powershell.exe -NoProfile -ExecutionPolicy Bypass -Command \"& (Join-Path (git rev-parse --show-toplevel) '.codex/hooks/gate.ps1')\"",
+            "timeout": 150,
+            "statusMessage": "检查 DailyWorkbench 收尾门禁"
+          }
+        ]
+      }
+    ]
+  }
+}

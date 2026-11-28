@@ -1,5 +1,11 @@
 # 0009 · 页面驱动 agent：后端 subprocess 拉起无头 `claude -p` + SSE 流式回页面（只读白名单）
 
+> 历史设计（2026-10-28）：本文对应的工作台运行模块已按 [ADR 0018](../adr/0018-retire-content-and-ai-tools.md) 退役，原设计与验证保留，不再作为当前操作入口。
+
+> 2026-09-26 适用更新：Claude 默认与只读边界不变；集成层拆出引擎路由、Claude adapter 和公共进程管理。
+> Codex 仅完成事件转换准备，因 P0 工具/技能隔离及网页能力未通过而禁用。
+> 实施证据与未验证项见 [双兼容计划](../../.claude/plan/codex-runtime-compatibility.md)，操作见 [Codex 指南](../guides/Codex项目迁移-指南.md)。
+
 - 状态：**已接受（Phase 2 落地）**
 - 日期：2026-09-09
 - 关联：[0008 MCP 集成层](0008-mcp-integration-layer.md)（**本 ADR 是其「何时重估·Phase 2」的兑现**）、[0007 OpenCLI 取数层](0007-opencli-ingestion-source.md)（同源心法：重运行时工具经 subprocess 关在集成层 + 优雅劣化）、[0001 零构建北极星](0001-zero-build-north-star.md)、[TECH_CHARTER](../TECH_CHARTER.md)、`.claude/plan/agent-mcp-sidecar.md`（路线图 + 落地记录）
